@@ -1,0 +1,44 @@
+Scout 4 analytical backports for Lean 4.34.0-rc2
+Apache License, Version 2.0. Keep this notice, the source headers and LICENSE.
+The modifications are provided under Apache-2.0. No endorsement by any upstream author.
+
+Scout4.lean
+  mathlib4, PR #44677 (Altabeh), real Beta integral, lines 546–582.
+  Copyright (c) 2023 David Loeffler. All rights reserved. Authors: David Loeffler.
+  https://github.com/Altabeh/mathlib4/blob/940e138d01ff07fe681cd877eec502136a2dc7c0/Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean
+  mathlib4, PR #43904 (t4v1), polar integration, lines 328–361.
+  Copyright (c) 2023 Yury Kudryashov. All rights reserved. Authors: Yury Kudryashov.
+  https://github.com/t4v1/mathlib4/blob/ebe9faadce2659f8dcb0c3e077ada4db3807b7b2/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean
+  Lean-FunctionSpaces. Copyright (c) 2026 Mario Ullrich. All rights reserved.
+  https://github.com/mario-ullrich/Lean-FunctionSpaces/blob/5eadda557e3db231987b9def755695b4a83a89d2/FunctionSpaces/Analysis/Lp/LintegralForm.lean
+  https://github.com/mario-ullrich/Lean-FunctionSpaces/blob/5eadda557e3db231987b9def755695b4a83a89d2/FunctionSpaces/Analysis/Lp/Young.lean
+  https://github.com/mario-ullrich/Lean-FunctionSpaces/blob/5eadda557e3db231987b9def755695b4a83a89d2/FunctionSpaces/Analysis/Lp/SchurTest.lean
+  Excerpts repackaged and namespaced. Changed scalar type to RCLike, adjusted
+  measurability, norm notation and endpoint API for this mathlib revision.
+  TauCeti. Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+  https://github.com/TauCetiProject/TauCeti/blob/70fb755e0776a053b84cda67f170d87bb5b361d8/TauCeti/Analysis/Calculus/RealCharts.lean#L44
+  https://github.com/TauCetiProject/TauCeti/blob/70fb755e0776a053b84cda67f170d87bb5b361d8/TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean
+  https://github.com/TauCetiProject/TauCeti/blob/70fb755e0776a053b84cda67f170d87bb5b361d8/TauCeti/MeasureTheory/Integral/RpowLaplace.lean#L74
+  Extracts of the real chart, Beta integral and Euler integrals. Changed algebra,
+  hypotheses, namespace and proof of the real Beta integral.
+  Google DeepMind formal-papers-2026, arXiv:2604.00714.
+  https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2604.00714/Papers/arxiv_2604_00714/RieszKernel.lean
+  Adapted from Daniel Cao Labora and Marc Jornet, Characterizations of fractional
+  operators via integral transforms, https://arxiv.org/abs/2604.00714 .
+  Original paper copyright (c) 2026 the authors, CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/ . See also the source header.
+  Changed the local power and Gaussian integrability proofs, imports, theorem selection,
+  namespace and API calls. Omits the Gaussian witness and some uniqueness lemmas. Added the project normalization bridge.
+
+Scout4Clarkson.lean
+  Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+  https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/MeasureTheory/Function/Lp/Clarkson.lean
+  Reworked the Lp-norm bridge and namespaces, removed external dependencies.
+  Added local uniform convexity witnesses for unit spheres and finite Lp exponents.
+
+Scout4Fractional.lean
+  Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+  https://github.com/TauCetiProject/TauCeti/blob/70fb755e0776a053b84cda67f170d87bb5b361d8/TauCeti/Analysis/Distribution/SchwartzSpace/SingularWeight.lean
+  https://github.com/TauCetiProject/TauCeti/blob/70fb755e0776a053b84cda67f170d87bb5b361d8/TauCeti/Analysis/Fourier/RieszDerivative/Basic.lean
+  Namespaced singular-weight estimate and selected Riesz-derivative results.
+  Changed imports and field notation. No assertion of an L1 estimate in physical space.

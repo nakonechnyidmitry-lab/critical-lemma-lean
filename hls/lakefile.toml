@@ -1,0 +1,34 @@
+name = "hls-lean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["HlsLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc2"
+
+[[lean_lib]]
+name = "HlsLean"
+moreLeanArgs = ["-j", "2"]
+
+[[lean_lib]]
+name = "Scout1"
+moreLeanArgs = ["-j", "2"]
+
+[[lean_lib]]
+name = "Scout2"
+moreLeanArgs = ["-j", "2"]
+
+[[lean_lib]]
+name = "Scout3"
+moreLeanArgs = ["-j", "2"]
+
+[[lean_lib]]
+name = "Scout4"
+moreLeanArgs = ["-j", "2"]
