@@ -4,6 +4,8 @@ import Scout3.Bridges
 import Scout3.PhysParam
 import Scout3.NormPower
 import Scout3.Integration
+import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.Data.Real.Sign
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
@@ -22,7 +24,7 @@ at the reference parameters. No pointwise derivative at an infinite endpoint is 
 `solutionOfPolarEnergy` supplies the two endpoint fields of `Secant.Solution`.
 `compact_tails` gives sharp two-sided bounds on compact solution families.
 `positive_root` derives spatial regularity and removes the multiplier.
-`spherical_halfLine` constructs the physical chart along an inhabited spherical
+`subcritical_halfLine` constructs the physical chart along a subcritical Haar
 path given the zeroth-order identification `RadialLaw` and `ChartEstimates`
 at the spectral locus. The open analytic step is to verify the scalar derivative
 estimates for the normalized rows and phase on an ambient open neighborhood.
@@ -4124,6 +4126,36 @@ theorem spherical_path [CompactSpace I] {E : Type*}
       simp_rw [shape_rev]
       exact (hrow (-z) (neg_ne_zero.mpr hz)).1
 
+private theorem shape_sphericalLag {n : ℕ} (e : Global.Space n) (l a b z : ℝ) :
+    shape a b (MovingPlanes.sphericalLag l a b e) z =
+      ∫ v, ‖e - exp (-|z|) • (v : Global.Space n)‖ ^ (-l)
+        ∂(volume : Measure (Global.Space n)).toSphere := by
+  rw [shape,MovingPlanes.sphericalLag,← mul_assoc,← Real.exp_add,
+    show b * max z 0 + a * max (-z) 0 + (-b * max z 0 - a * max (-z) 0) = 0 by ring,
+    Real.exp_zero,one_mul]
+  rfl
+
+/-- The Haar specialization with an arbitrary representative at lag zero. -/
+theorem spherical_path_of_integrals [CompactSpace I] {n : ℕ}
+    {e : Global.Space n} {p : I → Cylinder} {l : I → ℝ} (s : I)
+    (hA : ∀ i, 0 < (p i).A) (hB : ∀ i, 0 < (p i).B)
+    (hr : ∀ i, 0 < (p i).P ∧ 0 < (p i).Q ∧ 1 < (p i).P * (p i).Q)
+    (ha : ContinuousAt (fun i => (p i).A) s) (hb : ContinuousAt (fun i => (p i).B) s)
+    (hp : ContinuousAt (fun i => (p i).P) s) (hq : ContinuousAt (fun i => (p i).Q) s)
+    (hl : ∀ i, 0 < l i) (hc : Continuous l) (he : ‖e‖ = 1)
+    (hG : ∀ i z, z ≠ 0 → (p i).G z =
+      MovingPlanes.sphericalLag (l i) (p i).A (p i).B e z)
+    (hi : ∀ i, Integrable (p i).G) : PathKernels p s := by
+  let σ := (volume : Measure (Global.Space n)).toSphere
+  have : Nontrivial (Global.Space n) := ⟨e,0,norm_ne_zero_iff.mp (he.trans_ne one_ne_zero)⟩
+  have : NeZero σ := ⟨Measure.toSphere_ne_zero _⟩
+  refine spherical_path (σ := σ) (y := fun v => (v : Global.Space n))
+    s hA hB hr ha hb hp hq hl hc he (fun v => by simp)
+    (fun r => Continuous.measurable (by fun_prop)) measureReal_univ_pos hi ?_
+  intro i z hz
+  rw [shape,hG i z hz]
+  exact shape_sphericalLag e (l i) (p i).A (p i).B z
+
 /-- For the actual Haar angular kernel, the positive equation controls
 its diagonal singularity via MovingPlanes.kernel_of_row. Thus no separate
 integrability estimate, including at the extremal parameter, is needed. -/
@@ -4137,35 +4169,25 @@ theorem spherical_path_of_solutions [CompactSpace I] {n : ℕ}
     (hG : ∀ i z, z ≠ 0 → (p i).G z =
       MovingPlanes.sphericalLag (l i) (p i).A (p i).B e z)
     (hsol : ∀ i, ∃ U, physicalSolution (p i) U) : PathKernels p s := by
-  let σ := (volume : Measure (Global.Space n)).toSphere
-  have : Nontrivial (Global.Space n) := ⟨e,0,norm_ne_zero_iff.mp (he.trans_ne one_ne_zero)⟩
-  have : NeZero σ := ⟨Measure.toSphere_ne_zero _⟩
-  refine spherical_path (σ := σ) (y := fun v => (v : Global.Space n))
-    s hA hB hr ha hb hp hq hl hc he (fun v => by simp)
-    (fun r => Continuous.measurable (by fun_prop)) measureReal_univ_pos ?_ ?_
-  · intro i
-    obtain ⟨U,hu⟩ := hsol i
-    let f := power (p i).Q U.2
-    let K := MovingPlanes.sphericalLag (l i) (p i).A (p i).B e
-    have hK : K =ᵐ[volume] (p i).G :=
-      (volume.ae_ne 0).mono fun z hz => (hG i z hz).symm
-    have h₀ : U.1 0 = conv (p i).G f 0 := by
-      have h := congrFun (congrArg Prod.fst hu.1.1) 0
-      change U.1 0 = conv (p i).G (fun y => U.2 y ^ (p i).Q) 0
-      simpa only [T,zero_mul,Real.exp_zero,one_mul] using h
-    have hh : MovingPlanes.lag K f 0 = U.1 0 := by
-      rw [h₀,MovingPlanes.lag,conv,← integral_sub_left_eq_self
-        (fun z => K (0-z) * f z) volume 0]
-      simp only [sub_sub_cancel]
-      exact integral_congr_ae (hK.mono fun z hz => congrArg (fun a => a * f (0-z)) hz)
-    have hrow : 0 < MovingPlanes.lag K f 0 := hh.symm ▸ hu.2.1.pos 0
-    exact (MovingPlanes.kernel_of_row he (hl i) (hA i) (hB i)
-      (hu.2.2.1.power_cont _) (fun t => Real.rpow_pos_of_pos (hu.2.2.1.pos t) _) hrow).congr hK
-  · intro i z hz
-    rw [shape,hG i z hz,MovingPlanes.sphericalLag,← mul_assoc,← Real.exp_add,
-      show (p i).B * max z 0 + (p i).A * max (-z) 0 +
-        (-(p i).B * max z 0 - (p i).A * max (-z) 0) = 0 by ring,Real.exp_zero,one_mul]
-    rfl
+  refine spherical_path_of_integrals s hA hB hr ha hb hp hq hl hc he hG ?_
+  intro i
+  obtain ⟨U,hu⟩ := hsol i
+  let f := power (p i).Q U.2
+  let K := MovingPlanes.sphericalLag (l i) (p i).A (p i).B e
+  have hK : K =ᵐ[volume] (p i).G :=
+    (volume.ae_ne 0).mono fun z hz => (hG i z hz).symm
+  have h₀ : U.1 0 = conv (p i).G f 0 := by
+    have h := congrFun (congrArg Prod.fst hu.1.1) 0
+    change U.1 0 = conv (p i).G (fun y => U.2 y ^ (p i).Q) 0
+    simpa only [T,zero_mul,Real.exp_zero,one_mul] using h
+  have hh : MovingPlanes.lag K f 0 = U.1 0 := by
+    rw [h₀,MovingPlanes.lag,conv,← integral_sub_left_eq_self
+      (fun z => K (0-z) * f z) volume 0]
+    simp only [sub_sub_cancel]
+    exact integral_congr_ae (hK.mono fun z hz => congrArg (fun a => a * f (0-z)) hz)
+  have hrow : 0 < MovingPlanes.lag K f 0 := hh.symm ▸ hu.2.1.pos 0
+  exact (MovingPlanes.kernel_of_row he (hl i) (hA i) (hB i)
+    (hu.2.2.1.power_cont _) (fun t => Real.rpow_pos_of_pos (hu.2.2.1.pos t) _) hrow).congr hK
 
 end AngularPath
 
@@ -5655,6 +5677,37 @@ structure ChartEstimates (C : H → Cylinder) (r : H) (U : Raw) where
 
 def fiber (p : Cylinder) : Set Fields := {x | physicalSolution p (fields x)}
 
+private def halfLine_of_kernels [CompleteSpace H] {n : ℕ} {e : Global.Space n}
+    (C : H → Cylinder) (path : Global.Segment → H) (l : Global.Segment → ℝ)
+    (radial : Global.Segment → Fields → Global.RadialData)
+    (he : ‖e‖ = 1) (hp : Continuous path)
+    (hA : ∀ i, 0 < (C (path i)).A) (hB : ∀ i, 0 < (C (path i)).B)
+    (hr : ∀ i, 0 < (C (path i)).P ∧ 0 < (C (path i)).Q ∧
+      1 < (C (path i)).P * (C (path i)).Q)
+    (hl : ∀ i, 0 < l i)
+    (hG : ∀ i z, z ≠ 0 → (C (path i)).G z =
+      MovingPlanes.sphericalLag (l i) (C (path i)).A (C (path i)).B e z)
+    (hk : ∀ i, PathKernels (C ∘ path) i)
+    (hlaw : ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      Nonempty (RadialLaw (radial i x) (C (path i)) (fields x)))
+    (hest : ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      ChartEstimates C (path i) (fields x)) :
+    ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      Secant.Chart (fun j => fiber (C (path j))) i x := by
+  refine halfLine _ (fun i => (C (path i)).P * (C (path i)).Q) radial C path fields
+    (fun i => (hr i).2.2) (fun _ => rfl) ?_
+  intro i x hx h₂ h₃
+  let est := hest i x hx h₂ h₃
+  exact ⟨fields_space,fun _ _ => Iff.rfl,hp.continuousAt,hk i,
+    fun j => spherical_separated he (hl j) (hA j) (hB j) (hG j),
+    est.first,est.second,est.phase,Classical.choice (hlaw i x hx h₂ h₃)⟩
+
 /-- Specialization to a segment of Haar kernels. The path requires one
 physical solution at each parameter (for instance by attainment and Euler).
 The law records the realization of D, with exactly the two probability
@@ -5685,13 +5738,8 @@ def spherical_halfLine [CompleteSpace H] {n : ℕ} {e : Global.Space n}
       (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
       (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
       Secant.Chart (fun j => fiber (C (path j))) i x := by
-  refine halfLine _ (fun i => (C (path i)).P * (C (path i)).Q) radial C path fields
-    (fun i => (hr i).2.2) (fun _ => rfl) ?_
-  intro i x hx h₂ h₃
-  let est := hest i x hx h₂ h₃
-  refine ⟨fields_space,fun _ _ => Iff.rfl,hp.continuousAt,?_,
-    fun j => spherical_separated he (hl j) (hA j) (hB j) (hG j),
-    est.first,est.second,est.phase,Classical.choice (hlaw i x hx h₂ h₃)⟩
+  refine halfLine_of_kernels C path l radial he hp hA hB hr hl hG ?_ hlaw hest
+  intro i
   exact spherical_path_of_solutions (p := C ∘ path) i hA hB hr ha.continuousAt
     hb.continuousAt hP.continuousAt hQ.continuousAt hl hc he hG
     (fun j => (hsol j).elim (fun z hz => ⟨fields z,hz⟩))
@@ -6057,6 +6105,199 @@ theorem compact_tails [FirstCountableTopology I] [CompactSpace I] {p : I → Cyl
 
 end UniformEnds
 
+/-! ## Subcritical spherical kernels without a solution hypothesis -/
+
+section Subcritical
+
+variable {n : ℕ} {l A B : ℝ} {e : Global.Space n}
+
+private def testSource (n : ℕ) (r : ℝ) := (1+r) ^ (-((n : ℝ)+1))
+
+/-- Integrate against a strictly positive radial test function. After translation,
+the unit ball is controlled by the local Riesz power and its complement by the
+integrable test function. -/
+private theorem test_pole [NeZero n] (hl : 0 < l) (hn : l < n) (e : Global.Space n) :
+    Integrable (fun y => OddReflection.riesz l e y * testSource n ‖y‖) ∧
+    0 < ∫ y, OddReflection.riesz l e y * testSource n ‖y‖ := by
+  let H := fun x : Global.Space n => ‖x‖ ^ (-l) * testSource n ‖e-x‖
+  have hd : Module.finrank ℝ (Global.Space n) = n := by simp [Global.Space]
+  have hm : Measurable H := by unfold H testSource; fun_prop
+  have hp (x : Global.Space n) : 0 < testSource n ‖x‖ :=
+    Real.rpow_pos_of_pos (by positivity) _
+  have hN (x : Global.Space n) : 0 ≤ H x :=
+    mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (hp _).le
+  have hnear : IntegrableOn H (Metric.ball 0 1) := by
+    apply integrableOn_ball_of_norm_le_rpow (C := 1) (α := l)
+      (by rw [hd]; exact NeZero.one_le) (by rwa [hd]) _ hm.aestronglyMeasurable
+    filter_upwards with x
+    rw [Real.norm_of_nonneg (hN x),one_mul]
+    exact mul_le_of_le_one_right (Real.rpow_nonneg (norm_nonneg _) _)
+      (Real.rpow_le_one_of_one_le_of_nonpos (le_add_of_nonneg_right (norm_nonneg _))
+        (by exact neg_nonpos.mpr (by positivity)))
+  have ht : Integrable (fun y : Global.Space n => testSource n ‖y‖) :=
+    integrable_one_add_norm (by rw [hd]; linarith)
+  have hfar : IntegrableOn H (Metric.ball 0 1)ᶜ := by
+    refine (ht.comp_sub_left e).integrableOn.mono' hm.aestronglyMeasurable.restrict ?_
+    filter_upwards [ae_restrict_mem measurableSet_ball.compl] with x hx
+    have h : 1 ≤ ‖x‖ := le_of_not_gt (mt mem_ball_zero_iff.mpr hx)
+    rw [Real.norm_of_nonneg (hN x)]
+    exact mul_le_of_le_one_left (hp _).le (Real.rpow_le_one_of_one_le_of_nonpos h
+      (neg_nonpos.mpr hl.le))
+  have hi : Integrable H := by
+    rw [← integrableOn_univ,← union_compl_self (Metric.ball (0 : Global.Space n) 1)]
+    exact hnear.union hfar
+  have hi' : Integrable (fun y => OddReflection.riesz l e y * testSource n ‖y‖) := by
+    simpa only [H,OddReflection.riesz,sub_sub_cancel] using hi.comp_sub_left e
+  have hz : ∀ᵐ y, 0 < OddReflection.riesz l e y * testSource n ‖y‖ := by
+    filter_upwards [volume.ae_ne e] with y hy
+    exact mul_pos (Real.rpow_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hy.symm)) _) (hp _)
+  have h₀ : 0 ≤ᵐ[volume] (fun y => OddReflection.riesz l e y * testSource n ‖y‖) :=
+    hz.mono fun _ h => h.le
+  refine ⟨hi',lt_of_le_of_ne (integral_nonneg_of_ae h₀) ?_⟩
+  intro h
+  obtain ⟨_,hp',hze⟩ := (hz.and ((integral_eq_zero_iff_of_nonneg_ae h₀ hi').mp h.symm)).exists
+  exact hp'.ne' hze
+
+private theorem test_lag [NeZero n] (he : ‖e‖ = 1) (hl : 0 < l) (hn : l < n) :
+    Integrable (MovingPlanes.sphericalLag l (l-l/2) (l/2) e) := by
+  let f (s : ℝ) := exp (-((l/2-(n:ℝ))*s)) * testSource n (exp s)
+  have hs (s) : testSource n (exp s) = exp ((l/2-(n:ℝ))*s) * f s := by
+    unfold f
+    rw [← mul_assoc,← Real.exp_add,add_neg_cancel,Real.exp_zero,one_mul]
+  obtain ⟨hi,hp⟩ := test_pole hl hn e
+  refine MovingPlanes.kernel_of_row (f := f) he hl (by linarith) (half_pos hl) ?_ ?_ ?_
+  · unfold f testSource
+    fun_prop (disch := intros; positivity)
+  · intro t
+    unfold f testSource
+    positivity
+  · rw [← MovingPlanes.B_eq_lag he hs 0 (by simpa using hi)]
+    simpa only [MovingPlanes.B,mul_zero,Real.exp_zero,one_mul,one_smul] using hp
+
+/-- The full Haar lag is integrable at every subcritical angular exponent.
+The auxiliary balanced rates l/2 are removed before choosing A and B. -/
+theorem spherical_subcritical (he : ‖e‖ = 1) (hl : 0 < l) (hn : l < n)
+    (hA : 0 < A) (hB : 0 < B) :
+    Integrable (MovingPlanes.sphericalLag l A B e) := by
+  have hn' : 0 < n := by exact_mod_cast hl.trans hn
+  have : NeZero n := ⟨hn'.ne'⟩
+  let σ := (volume : Measure (Global.Space n)).toSphere
+  have : NeZero σ := ⟨Measure.toSphere_ne_zero _⟩
+  have hσ : 0 < σ.real univ := measureReal_univ_pos
+  have hshape (a b z : ℝ) :
+      shape a b (MovingPlanes.sphericalLag l a b e) z =
+        ∫ v, ‖e - exp (-|z|) • (v : Global.Space n)‖ ^ (-l) ∂σ := by
+    exact shape_sphericalLag _ _ _ _ _
+  obtain ⟨hb,hi⟩ := spherical_shape (σ := σ) (y := fun v => (v : Global.Space n))
+    (show 0 < l-l/2 by linarith) (half_pos hl) hl he (fun v => by simp)
+    (fun r => Continuous.measurable (by fun_prop)) (test_lag he hl hn)
+    (fun z _ => hshape _ _ z)
+  simp_rw [hshape] at hb hi
+  refine (kernel_of_shape hA hB hσ (mul_pos hσ (Real.rpow_pos_of_pos zero_lt_two (-l)))
+    (G := MovingPlanes.sphericalLag l A B e) ?_ ?_).integrable
+  · simp_rw [hshape]
+    exact hb
+  · simp_rw [hshape]
+    exact hi
+
+end Subcritical
+
+/-- Subcriticality at each parameter supplies the singular majorant at the
+largest angular exponent on the compact family, independently of existence. -/
+theorem subcritical_path {I : Type*} [TopologicalSpace I] [FirstCountableTopology I] [CompactSpace I]
+    {n : ℕ} {e : Global.Space n} {p : I → Cylinder} {l : I → ℝ} (s : I)
+    (hA : ∀ i, 0 < (p i).A) (hB : ∀ i, 0 < (p i).B)
+    (hr : ∀ i, 0 < (p i).P ∧ 0 < (p i).Q ∧ 1 < (p i).P * (p i).Q)
+    (ha : ContinuousAt (fun i => (p i).A) s) (hb : ContinuousAt (fun i => (p i).B) s)
+    (hp : ContinuousAt (fun i => (p i).P) s) (hq : ContinuousAt (fun i => (p i).Q) s)
+    (hl : ∀ i, 0 < l i) (hn : ∀ i, l i < n) (hc : Continuous l) (he : ‖e‖ = 1)
+    (hG : ∀ i z, z ≠ 0 → (p i).G z =
+      MovingPlanes.sphericalLag (l i) (p i).A (p i).B e z) : PathKernels p s := by
+  refine spherical_path_of_integrals s hA hB hr ha hb hp hq hl hc he hG (fun i => ?_)
+  exact (spherical_subcritical he (hl i) (hn i) (hA i) (hB i)).congr
+    ((volume.ae_ne 0).mono fun z hz => (hG i z hz).symm)
+
+/-- Exact equivalents for each solution (with the actual Haar surface mass)
+and one pair of comparison constants across a compact continuous family.
+The case split in Oriented includes both directions of slow decay and equality. -/
+theorem spherical_tails {I : Type*} [TopologicalSpace I] [FirstCountableTopology I]
+    [CompactSpace I] {n : ℕ} {e : Global.Space n} {p : I → Cylinder} {l : I → ℝ}
+    {Z : I → Fields} (he : ‖e‖ = 1)
+    (hA : ∀ i, 0 < (p i).A) (hB : ∀ i, 0 < (p i).B)
+    (hr : ∀ i, 0 < (p i).P ∧ 0 < (p i).Q ∧ 1 < (p i).P * (p i).Q)
+    (ha : Continuous (fun i => (p i).A)) (hb : Continuous (fun i => (p i).B))
+    (hp : Continuous (fun i => (p i).P)) (hq : Continuous (fun i => (p i).Q))
+    (hl : ∀ i, 0 < l i) (hn : ∀ i, l i < n) (hc : Continuous l)
+    (hG : ∀ i z, z ≠ 0 → (p i).G z =
+      MovingPlanes.sphericalLag (l i) (p i).A (p i).B e z)
+    (hz : Continuous Z) (h : ∀ i, Z i ∈ fiber (p i)) :
+    let ω := (volume : Measure (Global.Space n)).toSphere.real univ
+    (∀ i, let q := p i
+          let U := fields (Z i)
+          Oriented q.A q.B q.Q q.P ω (rev q.G) q.G (rev U.1) (rev U.2) ∧
+          Oriented q.B q.A q.Q q.P ω q.G (rev q.G) U.1 U.2) ∧
+    ∃ a > 0, ∃ B > 0, ∀ i, TailBounds a B (p i) (fields (Z i)) := by
+  intro ω
+  refine ⟨?_,compact_tails (fun i => subcritical_path i hA hB hr ha.continuousAt
+    hb.continuousAt hp.continuousAt hq.continuousAt hl hn hc he hG) hz h⟩
+  intro i
+  let σ := (volume : Measure (Global.Space n)).toSphere
+  have : Nontrivial (Global.Space n) := ⟨e,0,norm_ne_zero_iff.mp (he.trans_ne one_ne_zero)⟩
+  have : NeZero σ := ⟨Measure.toSphere_ne_zero _⟩
+  have hi : Integrable (p i).G :=
+    (spherical_subcritical he (hl i) (hn i) (hA i) (hB i)).congr
+      ((volume.ae_ne 0).mono fun z hz => (hG i z hz).symm)
+  have hj (z : ℝ) (h₀ : z ≠ 0) :
+      shape (p i).A (p i).B (p i).G z =
+        ∫ v, ‖e - exp (-|z|) • (v : Global.Space n)‖ ^ (-l i) ∂σ := by
+    rw [shape,hG i z h₀]
+    exact shape_sphericalLag e (l i) (p i).A (p i).B z
+  have k := spherical_kernel (σ := σ) (y := fun v => (v : Global.Space n))
+    (hA i) (hB i) (hl i) he (fun v => by simp) (fun r => Continuous.measurable (by fun_prop))
+    measureReal_univ_pos hi hj
+  have u : physicalSolution (p i) (fields (Z i)) := h i
+  exact both_ends (p := p i) (Z := fields (Z i)) k.1 k.2 u.2.1 u.2.2.1 u.2.2.2.1
+    u.2.2.2.2 (hr i).1 (hr i).2.1 (hr i).2.2 u.1.1
+
+section FinalChart
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+/-- The half-line chart on a subcritical Haar path, with no solution or kernel
+integrability required away from the base point. RadialLaw and ChartEstimates
+are needed only on the indicated spectral locus. -/
+def subcritical_halfLine [CompleteSpace H] {n : ℕ} {e : Global.Space n}
+    (C : H → Cylinder) (path : Global.Segment → H) (l : Global.Segment → ℝ)
+    (radial : Global.Segment → Fields → Global.RadialData)
+    (he : ‖e‖ = 1) (hp : Continuous path)
+    (hA : ∀ i, 0 < (C (path i)).A) (hB : ∀ i, 0 < (C (path i)).B)
+    (hr : ∀ i, 0 < (C (path i)).P ∧ 0 < (C (path i)).Q ∧
+      1 < (C (path i)).P * (C (path i)).Q)
+    (ha : Continuous (fun i => (C (path i)).A)) (hb : Continuous (fun i => (C (path i)).B))
+    (hP : Continuous (fun i => (C (path i)).P)) (hQ : Continuous (fun i => (C (path i)).Q))
+    (hl : ∀ i, 0 < l i) (hc : Continuous l)
+    (hG : ∀ i z, z ≠ 0 → (C (path i)).G z =
+      MovingPlanes.sphericalLag (l i) (C (path i)).A (C (path i)).B e z)
+    (hn : ∀ i, l i < n)
+    (hlaw : ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      Nonempty (RadialLaw (radial i x) (C (path i)) (fields x)))
+    (hest : ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      ChartEstimates C (path i) (fields x)) :
+    ∀ i, ∀ x ∈ fiber (C (path i)),
+      (C (path i)).P * (C (path i)).Q * (radial i x).second = 1 →
+      (C (path i)).P * (C (path i)).Q * (radial i x).third < 1 →
+      Secant.Chart (fun j => fiber (C (path j))) i x := by
+  refine halfLine_of_kernels C path l radial he hp hA hB hr hl hG ?_ hlaw hest
+  intro i
+  exact subcritical_path (p := C ∘ path) i hA hB hr ha.continuousAt hb.continuousAt
+    hP.continuousAt hQ.continuousAt hl hn hc he hG
+
+end FinalChart
+
 /-! ## Dependency audit -/
 
 #print axioms J
@@ -6336,6 +6577,8 @@ end UniformEnds
 #print axioms lag_limit_of_shape
 #print axioms angular_dominated
 #print axioms spherical_path
+#print axioms shape_sphericalLag
+#print axioms spherical_path_of_integrals
 #print axioms spherical_path_of_solutions
 #print axioms Variation
 #print axioms Varies
@@ -6393,6 +6636,7 @@ end UniformEnds
 #print axioms halfLine
 #print axioms ChartEstimates
 #print axioms fiber
+#print axioms halfLine_of_kernels
 #print axioms spherical_halfLine
 #print axioms fast_ray
 #print axioms past_mass
@@ -6408,5 +6652,12 @@ end UniformEnds
 #print axioms TailBounds.relax
 #print axioms uniform_ends
 #print axioms compact_tails
+#print axioms testSource
+#print axioms test_pole
+#print axioms test_lag
+#print axioms spherical_subcritical
+#print axioms subcritical_path
+#print axioms spherical_tails
+#print axioms subcritical_halfLine
 
 end HlsLean.TailsAndChart
