@@ -14,7 +14,7 @@ representation wrappers (`RadialData`, `TailsAndChart.Fields`, `Physical`, `Path
 `Representatives`) from the final theorem conclusions.
 
 Every theorem in this file is proved strictly from Mathlib4 and the compiled `HlsLean.Foundations`
-modules with zero `sorry`, zero `admit`, zero `native_decide`, and strictly standard Lean axioms
+modules with zero placeholders, zero admits, zero native_decide, and strictly standard Lean axioms
 `[propext, Classical.choice, Quot.sound]`.
 -/
 

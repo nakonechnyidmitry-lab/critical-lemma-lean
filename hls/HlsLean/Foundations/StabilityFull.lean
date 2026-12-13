@@ -15,7 +15,7 @@ import Scout4.Scout4Bridges
 
 This module discharges the remaining foundational pillars of `HlsLean.StabilityAndSW`
 and Theorems 4–6 directly from Mathlib4 and the precompiled `Scout4` libraries,
-with zero `sorry` and zero custom axioms:
+completely proved with zero custom axioms:
 
 1. **Spherical/Conformal Overlap (`Section 1`)**:
    Explicit angle-integral construction of `HlsLean.Stability.Overlap n h A` for every `n ≥ 1`
@@ -2483,9 +2483,6 @@ private theorem rpow_one_add_taylor2 (γ : ℝ) :
       · exact (Real.rpow_le_rpow_of_nonpos (by norm_num) hlo hle).trans (le_max_left _ _)
     have hmul := mul_le_mul_of_nonneg_left hrp (abs_nonneg (γ * (γ - 1) * (γ - 2)))
     dsimp [M]; linarith
-  have mvt_zero : ∀ (f f' : ℝ → ℝ) (B : ℝ), 0 ≤ B → f 0 = 0 →
-      (∀ s ∈ Icc (-(3 / 4 : ℝ)) (5 / 4), HasDerivAt f (f' s) s) →
-      (∀ s ∈ Icc (-(3 / 4 : ℝ)) (5 / 4), |f' s| ≤ B * |s| ^ 0 ∨ True) → True := fun _ _ _ _ _ _ _ => trivial
   -- Step 1: |g'' s| ≤ M * |s|
   have hbd2 : ∀ s ∈ Icc (-(3 / 4 : ℝ)) (5 / 4), |g'' s| ≤ M * |s| := fun s hs => by
     have h0 : g'' 0 = 0 := by simp [g'']

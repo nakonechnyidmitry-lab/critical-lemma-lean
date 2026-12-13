@@ -32,3 +32,4 @@ moreLeanArgs = ["-j", "2"]
 [[lean_lib]]
 name = "Scout4"
 moreLeanArgs = ["-j", "2"]
+

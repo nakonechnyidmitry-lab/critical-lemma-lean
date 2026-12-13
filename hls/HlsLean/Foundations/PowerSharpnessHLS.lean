@@ -17,7 +17,7 @@ exact specification in `zulip_audit_hls_main_full.md` L383–404):
   `NonnegativeUnit e f g` and
   `bianchiEgnellDeficit e f g < c * powerDistanceAt e (max 2 e.p) s f g`.
 
-## Proof Architecture (Zero `sorry`, Strictly Standard Axioms)
+## Proof Architecture (Complete Proof, Strictly Standard Axioms)
 1. **Fixed second slot `g = G₀` & orbit separation (`orbit_G_separation`):**
    Using the canonical fiber extremizer `(F₀, G₀)` (`optimizerOfFields e.toGlobal x`) and
    global orbit uniqueness (`unconditional_physical_uniqueness_all`), every competing

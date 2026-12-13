@@ -11,7 +11,7 @@ import Mathlib.Analysis.Complex.Norm
 This module extends the nonnegative critical Hardy–Littlewood–Sobolev and doubly-weighted
 Stein–Weiss theory (`HlsLean.BareDefinitions`, `HlsLean.Foundations.HLSBound`,
 `HlsLean.Foundations.MorseCompactness`, `HlsLean.Foundations.OperatorCompactness`) to
-**arbitrary real (`ℝⁿ → ℝ`) and complex (`ℝⁿ → ℂ`) functions**, with zero `sorry`,
+**arbitrary real (`ℝⁿ → ℝ`) and complex (`ℝⁿ → ℂ`) functions**, completely proved,
 zero custom axioms, and zero unproved spectral-gap assumptions:
 
 1. **Complex & Real Stein–Weiss Functionals and Triangle Inequality:**

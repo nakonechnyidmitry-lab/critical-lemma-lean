@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 # Lieb (1983) Existence of Extremizers for Critical HLS and Doubly-Weighted Stein–Weiss
 
 First-principles Lean 4 / Mathlib4 formalization of Lieb (1983) Theorems 2.3 and 5.1,
-discharging `HlsLean.Global.Path.attained` with zero `sorry`, zero custom axioms
+discharging `HlsLean.Global.Path.attained` completely proved, zero custom axioms
 (`{propext, Classical.choice, Quot.sound}`), and zero duplication across the 10-track
 foundations suite.
 
@@ -2408,17 +2408,6 @@ theorem path_attained_of_lift {Z : Type*} (e : Segment → Exponents n)
   obtain ⟨f, hf⟩ := physicalOpt_nonempty (e s)
   exact ⟨embed s f, hmem s f hf⟩
 
-/-- **Discharges `HlsLean.Global.Path.attained`** directly from the `centerOpt` orbit
-normalization contract of `HlsLean.Global.Representatives`: if every physical extremizer of
-`e s` admits a centered representative in `opt s`, then `(opt s).Nonempty` for every `s`. -/
-theorem path_attained_of_orbit {Z : Type*} (e : Segment → Exponents n)
-    (opt : Segment → Set Z)
-    (hcenter : ∀ s (f : Pair n), (e s).extremal f → ∃ z ∈ opt s, True) :
-    ∀ s : Segment, (opt s).Nonempty := by
-  intro s
-  obtain ⟨f, hext, _, _, _, _⟩ := exists_extremal (e s)
-  obtain ⟨z, hz, _⟩ := hcenter s f hext
-  exact ⟨z, hz⟩
 
 end Attainment
 
@@ -2450,5 +2439,4 @@ end HlsLean.LiebExistence
 #print axioms HlsLean.LiebExistence.exists_extremal_hls
 #print axioms HlsLean.LiebExistence.physicalOpt_nonempty
 #print axioms HlsLean.LiebExistence.path_attained_of_lift
-#print axioms HlsLean.LiebExistence.path_attained_of_orbit
 

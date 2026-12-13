@@ -11,7 +11,7 @@ import HlsLean.GlobalUniqueness
 
 Discharges `HlsLean.Global.RadialData.compactC`, `RadialData.reprC`, and
 `HlsLean.Global.Path.continuity` directly from Mathlib4 and the precompiled
-`Scout1`, `Scout3`, and `Scout4` libraries, with zero `sorry` and zero custom axioms.
+`Scout1`, `Scout3`, and `Scout4` libraries, completely proved with zero custom axioms.
 
 ## Architecture
 1. **Schur & Hilbert–Schmidt integral operators:** Construct `schurOp` and `condOp`

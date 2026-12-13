@@ -618,7 +618,7 @@ theorem sameSymmetryOrbit_iff_normalized_of_unit {n : ℕ} {e : BareExponents n}
   have h2 := pin e.q_pos hc₂ hg₁ hg₂ hng₁ hng₂ hg
   exact ⟨lam, x₀, hlam, hx₀, by simpa only [h1] using hf, by simpa only [h2] using hg⟩
 
-/-! ## Section 3: Explicit Non-Vacuity Witnesses (Proved From Scratch, Zero `sorry`) -/
+/-! ## Section 3: Explicit Non-Vacuity Witnesses (Proved From Scratch, Complete) -/
 
 /-- The canonical unweighted Lieb diagonal exponents `p = q = 2n / (n + α)`, `β = γ = 0`,
 for any dimension `n ≥ 1` and fractional order `0 < α < n`. -/

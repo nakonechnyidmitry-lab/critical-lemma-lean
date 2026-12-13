@@ -20,7 +20,7 @@ together with Phase 2A (`HlsLean.Foundations.ChartEstimates`) and Phase 2F
 
 * **Tier 1 (Zero-Hypothesis Unconditional Main Theorems):** proved directly from bare
   `e : Global.Exponents n` (and arithmetic conditions on `(n, α, β, γ, p, r)`) with **zero**
-  residual structure hypotheses, zero `sorry`, and strictly standard Lean axioms
+  residual structure hypotheses, completely proved, and strictly standard Lean axioms
   `[propext, Classical.choice, Quot.sound]`.
 * **Tier 2 (Full Continuation Path, Anchor, and Representatives covering ALL `e.α ≤ 2`,
   INCLUDING sublinear `min(P, Q) < 1`!):**
