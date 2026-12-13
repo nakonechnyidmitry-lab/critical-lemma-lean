@@ -1,0 +1,1206 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,68,82}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Sharp polyhedral classification of optimal transport singular sets in higher dimensions},
+  pdfauthor={Dmitry Nakonechnyi},
+  pdfsubject={Singular sets of optimal transport maps to polyhedral targets in dimensions n >= 3}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small D. Nakonechnyi}
+\fancyhead[R]{\small\itshape Polyhedral optimal transport singular sets}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sp}{\mathbb{S}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\co}{co}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Area}{Area}
+
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sharp polyhedral classification of optimal transport\\[2pt]
+singular sets in higher dimensions\par}
+\vspace{12pt}
+{\large Dmitry Nakonechnyi\par}
+\vspace{6pt}
+{\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $V\subset\R^n$, $n\ge3$, be a bounded regular open polyhedron with connected
+components $V_1,\dots,V_M$. We resolve a question of McCann and Rakshit
+(\arX{2611.03950}) by establishing an exact four-way equivalence governing the
+$(n-1)$-dimensional Hausdorff measure of the singular set of optimal transport
+maps onto $V$. The density-independent bound
+$\HH^{n-1}(\Sigma\cap U)\le C_V\diam(U)^{n-1}$ over all bounded open sources
+$U$ and bounded positive measurable densities holds if and only if the same
+bound holds on a fixed Euclidean ball with $C^\infty$ source densities and
+uniform target density, if and only if $\HH^{n-1}(S_{\bar u}\cap U)<\infty$ for
+every bounded open source $U$ of volume $|V|$ under equal constant densities,
+and if and only if every component $V_\alpha$ is convex and all pairwise
+intersections $\overline{V_\alpha}\cap\overline{V_\beta}$ ($\alpha\ne\beta$)
+have dimension at most zero. For connected polyhedra this reveals a sharp
+dimensional transition: whereas McCann and Rakshit proved the global length
+bound for every planar polygon, in dimensions $n\ge3$ it holds if and only if
+$V$ is convex. We also establish a connected three-dimensional accordion at
+rate $K^{3/4}$, structural inequalities on the L-shaped target, a connected
+near-uniform corrugated ribbon, and a two-dimensional Monge--Amp\`ere boundary
+trace obstruction.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $U,V\subset\R^n$ be bounded open sets, and let $f,g$ be probability
+densities on $U,V$ satisfying
+\begin{equation}\label{eq:density-bounds}
+  0<\lambda\le f,g\le\Lambda<\infty \qquad\text{almost everywhere.}
+\end{equation}
+By Brenier~\cite{Br91} and McCann~\cite{McC95}, there exists a convex function
+$u\colon\R^n\to\R$ whose gradient pushes $f\ind_U\,dx$ forward to
+$g\ind_V\,dy$, uniquely determined almost everywhere on $U$. Following McCann
+and Rakshit~\cite{MR26}, define the minimal convex extension of $u|_U$,
+\[
+  \bar u(x):=\sup_{z\in U,\; p\in\partial u(z)}\{u(z)+p\cdot(x-z)\},
+\]
+its nondifferentiability set $S_{\bar u}:=\{x\in\R^n:\bar u\text{ is not
+differentiable at }x\}$, and $\Sigma:=\overline{S_{\bar u}}$. Since any two
+convex Brenier potentials differ by a constant on each connected component of
+$U$, the subdifferential $\partial\bar u(x)=\partial u(x)$ at every $x\in U$,
+and hence both $S_{\bar u}\cap U$ and
+$\Sigma\cap U=\overline{S_{\bar u}\cap U}\cap U$, are independent of the choice
+of potential and convex extension, even when $U$ is disconnected.
+
+When $V$ is convex, Caffarelli's regularity theory~\cite{Caf92} gives
+$u\in C^{1,\alpha}_{\mathrm{loc}}(U)$ and $\Sigma\cap U=\emptyset$; for
+nonconvex targets, discontinuities of $\nabla u$ occur in general
+\cite{Caf92,Fig10,KM19,CL25}. A bounded open set $V\subset\R^n$ is a
+\emph{bounded regular open polyhedron} if $V=\inte(\overline{V})$ and
+$\overline{V}$ is a finite union of closed full-dimensional convex polytopes
+(regular openness excludes codimension-one slits invisible to Lebesgue
+measure). For polyhedral targets in $\R^n$ ($n\ge2$) with constant densities,
+or with $f\in C^\infty(U)$ and $g$ extending to a positive smooth function on a
+neighborhood of $\overline{V}$ satisfying \eqref{eq:density-bounds}, Chen, Li,
+Li, Liu, and Wu~\cite[Theorem~1.1 and Remark~1.3]{CLLLW26} proved that
+$\Sigma\cap U$ is locally a smooth $(n-1)$-dimensional hypersurface outside a
+relatively closed set of Hausdorff dimension at most $n-2$, extending the
+planar result of Chen, Li, and Liu~\cite{CLL26}.
+
+In dimension two, McCann and Rakshit~\cite[Theorem~1.7]{MR26} established a
+global quantitative estimate: for every bounded open $U\subset\R^2$, every
+polygonal target $V\subset\R^2$, and all densities satisfying
+\eqref{eq:density-bounds},
+\[
+  \HH^1(\Sigma\cap U)\le C_V\diam(U),
+\]
+with $C_V$ depending solely on $V$ and independent of $\lambda,\Lambda$. In
+\cite[Section~6]{MR26}, they asked whether the analogous estimate
+$\HH^{n-1}(\Sigma\cap U)\le C_V\diam(U)^{n-1}$ extends to nonconvex polyhedra
+in dimensions $n\ge3$, and more generally which geometric hypotheses on $V$
+guarantee $\HH^{n-1}(\Sigma\cap U)<\infty$. Our main result classifies all
+bounded regular open polyhedra in dimensions $n\ge3$.
+
+\begin{theorem}\label{thm:classification}
+Let $n\ge3$, and let $V=\bigsqcup_{\alpha=1}^M V_\alpha\subset\R^n$ be a bounded
+regular open polyhedron with connected components $V_1,\dots,V_M$. The
+following four statements are equivalent:
+\begin{enumerate}
+\item[(1)] \emph{(Quantitative density-independent bound)} There exists
+$C_V<\infty$, depending only on $V$, such that for every bounded open
+$U\subset\R^n$ and all measurable probability densities $f$ on $U$ and $g$ on
+$V$ satisfying \eqref{eq:density-bounds},
+\[
+  \HH^{n-1}(\Sigma\cap U)\le C_V\diam(U)^{n-1}.
+\]
+\item[(2)] \emph{(Fixed-ball $C^\infty$ bound)} There exist $R_0=R_0(V)>0$ and
+$C(V,R_0)<\infty$ such that for every strictly positive probability density
+$f\in C^\infty(\overline{B_{R_0}(0)})$ transporting to $g=|V|^{-1}\ind_V$, one
+has $\HH^{n-1}(S_{\bar u}\cap B_{R_0}(0))\le C(V,R_0)$.
+\item[(3)] \emph{(Qualitative finiteness for equal constant densities)} For
+every bounded open set $U\subset\R^n$ with $|U|=|V|$, the Brenier potential $u$
+pushing $f=|V|^{-1}\ind_U$ forward to $g=|V|^{-1}\ind_V$ satisfies
+$\HH^{n-1}(S_{\bar u}\cap U)<\infty$.
+\item[(4)] \emph{(Geometric condition)} Every connected component $V_\alpha$ is
+convex, and $\dim(\overline{V_\alpha}\cap\overline{V_\beta})\le0$ for all
+$\alpha\ne\beta$ (each pairwise closure intersection is empty or a single
+point).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:connected}
+Let $V\subset\R^n$ be a connected bounded regular open polyhedron. For $n=2$,
+property~(1) holds for every polygon \cite[Theorem~1.7]{MR26}. For $n\ge3$,
+properties~(1), (2), and~(3) are each equivalent to convexity of $V$.
+\end{corollary}
+
+The dimensional transition stems from a single geometric distinction. At a
+planar reentrant corner, a crease between two edges is a one-dimensional
+Lipschitz graph whose length is bounded by a multiple of $\diam(U)$ depending
+only on the corner angle, giving $C_V\diam(U)$. In dimensions $n\ge3$, any
+nonconvex component---or any pair of convex components meeting in dimension
+$k\ge1$---provides a free target direction along the reflex ridge or contact
+stratum, allowing the singular interface to corrugate or stack across
+infinitely many scales at bounded diameter cost. When every component is convex
+and pairwise contacts are at most isolated points, no shared free direction
+exists: componentwise restriction confines singularities to multi-component
+contacts, point-contact sets lie in hyperplanes, and even non-vertex point
+contacts separate into finitely many angular sectors of radial directions.
+
+\paragraph{Relation to previous work.}
+Infinite or unbounded singular area is already known when the target is not a
+fixed polyhedron. In the plane, Figalli~\cite[Remark~3.6]{Fig10} constructed a
+Brenier map onto a rough, image-defined target with infinite singular length;
+taking a product with $(-1,1)$ produces infinite singular area in $\R^3$. More
+recently, Rakshit and Sen~\cite[Theorem~1.8]{RS26} constructed planar
+uniform-density optimal transport maps whose singular set on $(-1,1)$ is any
+prescribed graph $\Psi$ extending real-analytically past both endpoints of
+$[-1,1]$; taking $\Psi_m(t)=\sin(m\pi t)$ and a product with $(-1,1)$ gives
+arbitrarily large local singular area in $\R^3$ at uniform densities, but with
+varying curved targets. By contrast, Theorems~\ref{thm:accordion},
+\ref{thm:uniform}, and~\ref{thm:universal} fix the regular open polyhedron $V$
+throughout. On the positive side, Alberti, Ambrosio, and
+Cannarsa~\cite[Theorem~4.1]{AAC92} bound the $(n-1)$-dimensional Hausdorff
+measure of jump strata weighted by jump size $|p-q|$ for uniformly Lipschitz
+potentials, explaining why our negative constructions necessarily exploit
+shrinking jumps along a nonconvex ridge or positive-dimensional contact
+stratum. For strictly separated convex components
+($\dist(\overline{V_\alpha},\overline{V_\beta})>0$), Kitagawa and
+McCann~\cite[Theorem~2.3 and Proposition~5.1]{KM19} proved global
+difference-of-convex graph representations of the tear set; our sufficiency
+argument in Section~\ref{sec:positive} adapts the connecting-cone graph
+mechanism of McCann and Rakshit~\cite[Section~5]{MR26} to arbitrary finite
+point-contact configurations ($\dim(\overline{V_\alpha}\cap\overline{V_\beta})\le0$,
+including non-vertex contacts) under bounded measurable densities.
+
+\paragraph{Organization and notation.}
+The implications $(1)\Rightarrow(2)$ and $(1)\Rightarrow(3)$ are immediate.
+Section~\ref{sec:3d-accordion} constructs an explicit connected accordion on
+the three-dimensional L-shaped polyhedron at rate $K^{3/4}$ with contrast
+$\Lambda_K/\lambda_K\asymp K^3$ (Theorem~\ref{thm:accordion}) and smooths it
+onto $B_6(0)$ (Corollary~\ref{cor:ball-smoothing}). Section~\ref{sec:universal}
+normalizes any violating polyhedron in $\R^n$, $n\ge3$
+(Lemmas~\ref{lem:sliding} and~\ref{lem:norm}), constructs a single bounded open
+source $U$ of volume $|V|$ with $\HH^{n-1}(S_{\bar u}\cap U)=+\infty$ at equal
+constant densities (Theorem~\ref{thm:uniform}, proving $(3)\Rightarrow(4)$),
+and mollifies that source to establish fixed-ball $C^\infty$ blowup at every
+radius $R_0>0$ with uniformly bounded upper density (Theorem~\ref{thm:universal},
+proving $(2)\Rightarrow(4)$). Section~\ref{sec:positive} proves
+$(4)\Rightarrow(1)$ for all bounded measurable densities
+\eqref{eq:density-bounds}, completing Theorem~\ref{thm:classification} and
+Corollary~\ref{cor:connected}. Section~\ref{sec:structure} records structural
+laws on the L-shaped target, a connected near-uniform corrugated ribbon, a
+boundary trace obstruction, and two open problems.
+
+Throughout, $t_+:=\max(t,0)$, $|\cdot|$ denotes $n$-dimensional Lebesgue
+measure, and $\omega_k$ is the $k$-dimensional unit-ball volume.
+
+\section{The three-dimensional connected accordion}\label{sec:3d-accordion}
+
+Work first on $V:=V_0\times(0,1)\subset\R^3$, where
+$V_0:=(-1,1)^2\setminus[0,1)^2$ ($|V|=3$), with reentrant facets
+$F_1:=(0,1)\times\{0\}\times(0,1)$, $F_2:=\{0\}\times(0,1)\times(0,1)$, and
+pentagonal open convex hull
+\begin{equation}\label{eq:pentagon-hull}
+  C:=\co(V)=\bigl\{(y_1,y_2,y_3)\in\R^3:-1<y_1,y_2<1,\;y_1+y_2<1,\;0<y_3<1\bigr\}.
+\end{equation}
+
+\begin{theorem}\label{thm:accordion}
+Fix a bump $\eta\in C_c^{2,1}((0.5,1.5);[0,1])$ with $\int_{0.5}^{1.5}\eta>0$.
+There exist $K_0=K_0(\eta)\ge1$ and $c_0=c_0(\eta)>0$ such that for every
+$K\ge K_0$ there exist a connected bounded open set
+$U_K\Subset[-1.3,3.1]^2\times[-0.1,1.1]\Subset B_6(0)$ (with $\diam(U_K)<6.4$),
+a bounded measurable probability density $f_K$ on $U_K$ with
+$\Lambda_K/\lambda_K\asymp K^3$, and a globally convex Brenier potential
+$\widetilde u_K\colon\R^3\to\R$ pushing $f_K\ind_{U_K}\,dx$ forward to
+$|V|^{-1}\ind_V\,dy$ such that $\widetilde u_K$ equals the minimal convex
+extension of $\widetilde u_K|_{U_K}$ and
+\[
+  \HH^2(S_{\widetilde u_K}\cap U_K)\ge c_0(\eta)\,K^{3/4}\longrightarrow+\infty
+  \qquad(K\to\infty).
+\]
+\end{theorem}
+
+One-sided convex ramps whose sum cancels the $C^{1,1}$ seam at the origin force
+$U_2-U_1$ to depend solely on comparing $x_2$ with a corrugated graph
+$g(x_1,z)$, eliminating secondary creases. Balancing $\delta=K^{-3/2}$ against
+frequency $\omega=K^{3/4}=\delta^{-1/2}$ at a fixed small amplitude
+$\varepsilon_0(\eta)$ keeps the normalized Hessian perturbations
+$O_\eta(\varepsilon_0)$ in adapted coframes while boosting singular area to
+$\Omega(K^{3/4})$ at the same contrast $\Lambda_K/\lambda_K\asymp K^3$.
+
+\begin{proof}
+Set $B:=(-2,3.5)^2\times(-0.5,1.5)$ and
+$B':=(-2.1,3.6)^2\times(-0.6,1.6)\Supset\overline{B}$. Fix
+$\varepsilon_0=\varepsilon_0(\eta)>0$ so that
+\begin{equation}\label{eq:eps0-choice}
+  \varepsilon_0\|\eta\|_\infty\le0.1,\qquad
+  \varepsilon_0\|\eta'\|_\infty\le\frac{1}{4},\qquad
+  5.3\bigl(4\|\eta''\|_\infty+4\|\eta'\|_\infty+\|\eta\|_\infty\bigr)\varepsilon_0\le\frac{1}{4}.
+\end{equation}
+For $K\ge1$, put $\delta:=K^{-3/2}$, $\omega:=K^{3/4}$ (so $\delta\omega^2=1$
+and $\sqrt{\delta}\,\omega=1$),
+$g(x_1,z):=x_1+\varepsilon_0\eta(x_1)\sin(\omega z)$, and
+$\Phi(x_1,x_2,z):=x_2-g(x_1,z)$. Define the one-sided $C^{1,1}_{\mathrm{loc}}$
+convex ramps
+\[
+  \beta(t):=\frac{\delta}{2}(t_+)^2+\frac{1}{4}\bigl((t-2)_+\bigr)^4,\qquad
+  \rho(t):=\frac{\delta}{2}\bigl((-t)_+\bigr)^2+\frac{1}{4}\bigl((-t)_+\bigr)^4,
+\]
+with the exact $C^{3,1}_{\mathrm{loc}}$ cancellation
+\begin{equation}\label{eq:ramp-cancel}
+  \beta(t)+\rho(t)=\frac{\delta}{2}t^2+\frac{1}{4}\bigl((t-2)_+\bigr)^4
+  +\frac{1}{4}\bigl((-t)_+\bigr)^4.
+\end{equation}
+Since $\operatorname{supp}\eta\Subset(0.5,1.5)$, we have $g(x_1,z)=x_1$ off
+$(0.5,1.5)$, so $\beta(g)+\rho(x_1)$ is $C^{3,1}$ across $x_1=0$. On $B'$ set
+\[
+  U_1(x):=\beta(g)+\rho(x_1)+\rho(x_2)+\frac{\delta}{2}\Phi^2+\frac{1}{2}z^2,\qquad
+  U_2(x):=\beta(x_2)+\rho(x_1)+\rho(x_2)+\frac{\delta}{2}\Phi^2+\frac{1}{2}z^2,
+\]
+and $F:=\max(U_1,U_2)$.
+
+\medskip
+\noindent\emph{Step 1: Exact crease, axial differentiability, and cavity avoidance.}
+By \eqref{eq:eps0-choice}, $g_1\in[\frac{3}{4},\frac{5}{4}]$, so $g(\cdot,z)$
+is strictly increasing with $g(0,z)=0$ and $g\in(0.4,1.6)\Subset(0,2)$ on
+$\{0.5<x_1<1.5\}$. Since $U_2-U_1=\beta(x_2)-\beta(g)$ and $\beta\equiv0$ on
+$(-\infty,0]$ while $\beta$ strictly increases on $[0,\infty)$, the equality
+set $\{U_1=U_2\}\cap B$ is the union of $\{x_1\le0,\,x_2\le0\}$ (where
+$U_1\equiv U_2$ is $C^{3,1}$) and
+$\Gamma_K:=\{x\in B:x_2=g(x_1,z),\;x_1>0\}$. On $\Gamma_K$,
+$\nabla U_2-\nabla U_1=\beta'(g)\nabla\Phi\ne0$, so $S_F\cap B=\Gamma_K$; on
+$L_0:=\{x_1=x_2=0\}\cap B$, both gradients equal $(0,0,z)$, giving
+$\overline{S_F}\cap B=\Gamma_K\cup L_0$. Off $\Gamma_K\cup L_0$, $\nabla F$
+avoids $[0,\infty)^2\times\R$: on $\{U_1>U_2\}$ ($x_1>0,\Phi<0$),
+$\partial_{x_2}U_1=\rho'(x_2)+\delta\Phi<0$; on $\{U_2>U_1\}$ ($x_2>0,\Phi>0$),
+$\partial_{x_1}U_2=\rho'(x_1)-\delta\Phi g_1<0$; and on
+$\{x_1,x_2\le0\}\setminus L_0$,
+$\partial_{x_1}F+\partial_{x_2}F=\delta(x_1+x_2)-(-x_1)^3-(-x_2)^3<0$. On
+$\Gamma_K$, $\partial F(x)=[(\beta'(g)g_1,0,z+\beta'(g)g_z),(0,\beta'(g),z)]$
+lies in $[0,\infty)^2\times\R$.
+
+\medskip
+\noindent\emph{Step 2: Uniform strong convexity via adapted coframes.}
+Off $\{0.5<x_1<1.5\}$, $g=x_1$ gives $\det D^2 U_i\ge\delta^2$ almost
+everywhere. On $B'\cap\{0.5<x_1<1.5\}$, $\beta(g)=\frac{\delta}{2}g^2$ and
+$\rho(x_1)=0$; using \eqref{eq:ramp-cancel} for $U_2$ and dropping nonnegative
+$dx_2^2$ terms yields almost everywhere
+\[
+  D^2 U_1\ge\delta\bigl((dg)^2+(d\Phi)^2\bigr)+dz^2+\delta A_1 D^2 g,\qquad
+  D^2 U_2\ge\delta\bigl((dx_2)^2+(d\Phi)^2\bigr)+dz^2+\delta A_2 D^2 g,
+\]
+where $A_1:=2g-x_2$ and $A_2:=g-x_2$ satisfy $|A_1|\le5.3$ and $|A_2|\le3.7$.
+Set $\theta^{(1)}=J_1\,dx:=(\sqrt{\delta}\,dg,\sqrt{\delta}\,d\Phi,dz)$ and
+$\theta^{(2)}=J_2\,dx:=(\sqrt{\delta}\,dx_2,\sqrt{\delta}\,d\Phi,dz)$, both
+with $\det J_i=\delta g_1$. Since $\delta\omega^2=1$ and
+$\sqrt{\delta}\,\omega=1$, we have $|g_{11}|\le\varepsilon_0\|\eta''\|_\infty$,
+$|\sqrt{\delta}\,g_{1z}|\le\varepsilon_0\|\eta'\|_\infty$, and
+$|\delta g_{zz}|,|\sqrt{\delta}\,g_z|\le\varepsilon_0\|\eta\|_\infty\le0.1$.
+From $dg=g_1\,dx_1+g_z\,dz=dx_2-d\Phi$,
+\[
+  \sqrt{\delta}\,dx_1
+  =g_1^{-1}\bigl(\theta^{(1)}_1-(\sqrt{\delta}\,g_z)\theta^{(1)}_3\bigr)
+  =g_1^{-1}\bigl(\theta^{(2)}_1-\theta^{(2)}_2-(\sqrt{\delta}\,g_z)\theta^{(2)}_3\bigr),
+\]
+so $g_1\ge\frac{3}{4}$ and Cauchy--Schwarz give
+$|\sqrt{\delta}\,dx_1|\le\frac{4}{3}\sqrt{2.01}\,|\theta^{(i)}|<2|\theta^{(i)}|$.
+Writing
+$\delta D^2 g=g_{11}(\sqrt{\delta}\,dx_1)^2+2(\sqrt{\delta}\,g_{1z})(\sqrt{\delta}\,dx_1)\,dz+(\delta g_{zz})\,dz^2$
+and applying \eqref{eq:eps0-choice} yields
+$|\delta A_i D^2 g[v,v]|\le\frac{1}{4}|\theta^{(i)}|^2$, hence
+$D^2 U_i\ge\frac{3}{4}J_i^T J_i$ and
+$\det D^2 U_i\ge(\frac{3}{4})^3\delta^2 g_1^2>\frac{1}{5}\delta^2$ almost
+everywhere on $B'$ for all $K\ge1$. Since every entry of $D^2 U_i$ is bounded
+uniformly in $K$ on $B'$, this gives $D^2 U_i\ge\alpha_K I$ almost everywhere;
+mollifying $U_i-\frac{\alpha_K}{2}|x|^2$ on $\overline{B}\Subset B'$ shows that
+$U_1,U_2$, and $F=\max(U_1,U_2)$ are $\alpha_K$-strongly convex on
+$\overline{B}$.
+
+\medskip
+\noindent\emph{Step 3: Containment, surjectivity, and connectedness.}
+The set $U_K:=\{x\in B:\partial F(x)\subset C\}$ is open by upper
+semicontinuity of $\partial F$, with
+$U_K\setminus(\Gamma_K\cup L_0)=\{x\in B\setminus(\Gamma_K\cup L_0):\nabla F(x)\in V\}$.
+For $x\in U_K$: $y_1+y_2>-2$ on $\{x_1,x_2\le0\}$ gives $x_1,x_2>-2^{1/3}>-1.3$;
+if $x_1>0>x_2$ (respectively $x_2>0>x_1$), $y_2<-(-x_2)^3$ gives $x_2>-1$
+(respectively $x_1>-1$); if $\max(x_1,x_2)\ge3.1$, the larger coordinate lies
+outside $(0.5,1.5)$ and yields an active subgradient exceeding
+$\beta'(3.1)>1.1^3>1$ (including at $x_1=x_2\ge3.1$), impossible; and
+$|\partial_z U_i-z|=|\delta A_i g_z|\le 5.3\varepsilon_0\|\eta\|_\infty K^{-3/4}$
+forces $z\in(-0.1,1.1)$ for $K\ge K_0(\eta)$. Thus
+$U_K\Subset[-1.3,3.1]^2\times[-0.1,1.1]\Subset B\Subset B_6(0)$ with
+$\diam(U_K)<6.4$.
+
+Fix $y\in V$ and let $x_*\in\overline{B}$ minimize $F_y(x):=F(x)-y\cdot x$ on
+$\overline{B}$. On $\{x_1=3.5,\,x_2<3.5\}$ (respectively
+$\{x_2=3.5,\,x_1<3.5\}$), $-e_1$ (respectively $-e_2$) decreases $F_y$ since
+$\beta'(3.5)-1>2.375>0$. Along the corner edge $\{x_1=x_2=3.5\}$,
+$d_0:=(-1,-1,0)$ decreases both branches simultaneously:
+$\max_{i=1,2}(\nabla U_i-y)\cdot d_0=-\beta'(3.5)+y_1+y_2<-2.375<0$. On
+$\{x_1=-2\}$ or $\{x_2=-2\}$, $\rho'(-2)<-8$ gives descent along $+e_1$ or
+$+e_2$; on $\{z=1.5\}$ and $\{z=-0.5\}$, $\partial_z U_i=z+O(K^{-3/4})$ gives
+descent along $\mp e_3$. Thus $x_*\in B$ and $y\in\partial F(x_*)$. Since
+$\min(y_1,y_2)<0$ whereas subgradients on $\Gamma_K\cup L_0$ have
+$y_1,y_2\ge0$, we have $x_*\in U_K\setminus(\Gamma_K\cup L_0)$ and
+$\nabla F(x_*)=y$. Strong convexity gives a Lipschitz inverse on $V$, so
+$\nabla F\colon U_K\setminus(\Gamma_K\cup L_0)\to V$ is a homeomorphism; hence
+$U_K\setminus(\Gamma_K\cup L_0)$ is connected and dense in $U_K$, proving $U_K$
+is connected.
+
+\medskip
+\noindent\emph{Step 4: Density ratio, minimal extension, and singular area.}
+Setting $f_K:=|V|^{-1}\det D^2 F$ on $U_K\setminus(\Gamma_K\cup L_0)$, the area
+formula on local bi-Lipschitz pieces gives
+$(\nabla F)_\#(f_K\ind_{U_K}\,dx)=|V|^{-1}\ind_V\,dy$ with
+$\frac{1}{15}\delta^2\le f_K\le C$ almost everywhere. Evaluating at
+$(0.3,0.2,0.5)\in U_K$ ($\det D^2 F=\delta^2$) and $(-0.5,-0.5,0.5)\in U_K$
+($\det D^2 F=3\delta^2+3\delta+9/16$) gives $\Lambda_K/\lambda_K\asymp K^3$.
+The minimal convex extension $\widetilde u_K$ of $F|_{U_K}$ satisfies
+$\widetilde u_K\equiv F$ on $U_K$ and $S_{\widetilde u_K}\cap U_K=\Gamma_K\cap U_K$.
+On $P:=\{(x_1,g(x_1,z),z):x_1\in[0.5,1.5],\;z\in[0.05,0.95]\}$, subgradients
+satisfy $0\le y_1,y_2\le y_1+y_2\le 2\delta<1$ and
+$y_3=z+O(K^{-3/4})\in(0.01,0.99)$ for $K\ge K_0(\eta)$, so
+$P\Subset\Gamma_K\cap U_K$ and
+\[
+  \HH^2(S_{\widetilde u_K}\cap U_K)
+  \ge\int_{0.5}^{1.5}\int_{0.05}^{0.95}|g_z|\,dz\,dx_1
+  =\Bigl(\frac{9}{5\pi}\varepsilon_0\int_{0.5}^{1.5}\eta\Bigr)K^{3/4}+O(1).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:ball-smoothing}
+In Theorem~\ref{thm:accordion}, one may replace $U_K$ by $B_6(0)$ and $f_K$ by
+strictly positive probability densities
+$f_{K,m}\in C^\infty(\overline{B_6(0)})$ (uniformly bounded above in $K,m$,
+without uniform $K^3$ contrast control as $m\to\infty$), keeping
+$g=|V|^{-1}\ind_V$, with
+$\HH^2(S_{\bar u_m}\cap B_6(0))\ge\frac{1}{2}c_0(\eta)\,K^{3/4}\to+\infty$.
+\end{corollary}
+
+\begin{proof}
+Fix $K\ge K_0(\eta)$. Extend $f_K$ by $0$ off $U_K\Subset B_6(0)$, mollify at
+radius $1/m$, add $1/m$ on $\overline{B_6(0)}$, and renormalize to mass $1$,
+obtaining strictly positive $f_{K,m}\in C^\infty(\overline{B_6(0)})$ converging
+to $f_K\ind_{U_K}$ in $L^1(B_6(0))$ with $\|f_{K,m}\|_\infty\le 2C$ for large
+$m$. Normalizing the Brenier potentials $u_m$ at $x_0\in U_K$, uniform
+Lipschitzness, stability of cyclically monotone plans, uniqueness of the
+optimal map on $U_K$, and connectedness of $U_K$ force $u_m\to\widetilde u_K$
+uniformly on compact subsets of $U_K$.
+
+With $\nu:=\nabla\Phi/|\nabla\Phi|$ pointing into $\{U_2>U_1\}$, form
+$N_\tau(P):=\{p+s\nu(p):p\in P,\;s\in[-\tau,\tau]\}\Subset U_K$ and end-caps
+$P^\pm:=\{p\pm\tau\nu(p):p\in P\}$. Since $|\nu(p)\cdot(q-p)|\le C_K|q-p|^2$ on
+$P$, $(x-x')\cdot(p-q)\ge(1-2C_K\tau)|p-q|^2$ on $N_\tau(P)$; taking $\tau>0$
+with $(1-2C_K\tau)^{-2}\le2$ makes the footpoint projection
+$\Pi\colon N_\tau(P)\to P$ well defined with $\Lip(\Pi)\le(1-2C_K\tau)^{-1}$.
+On $P$, $y_1+y_2\ge\min(\delta g g_1,\delta g)\ge0.3\delta=:2\eta_0>0$;
+shrinking $\tau$ and applying graph convergence of subdifferentials
+\cite[Theorem~24.5]{Roc70} gives, for large $m$,
+$\partial u_m(N_\tau(P))\subset\{y_1+y_2>\eta_0\}$,
+$\partial u_m(P^-)\subset\{y_1-y_2>0\}$, and
+$\partial u_m(P^+)\subset\{y_1-y_2<0\}$. Positivity of $f_{K,m}$ makes
+differentiability points mapping into $V$ dense in $B_6(0)$, so
+$\nabla u_m(x)\in\overline{V}$ on $B_6(0)\setminus S_{u_m}$. Because
+$\overline{V}\cap\{y_1+y_2>\eta_0\}\cap\{y_1=y_2\}=\emptyset$, continuity of
+$\nabla u_m$ off $S_{u_m}$ forces every normal fiber to meet $S_{u_m}$, whence
+$\Pi(S_{u_m}\cap N_\tau(P))=P$ and
+$\HH^2(S_{\bar u_m}\cap B_6(0))\ge\Lip(\Pi)^{-2}\HH^2(P)\ge\frac{1}{2}c_0(\eta)K^{3/4}$.
+\end{proof}
+
+\section{Universal polyhedral reduction and equal-density blowup}\label{sec:universal}
+
+We now treat every bounded regular open polyhedron $V\subset\R^n$ ($n\ge3$)
+violating condition~(4) of Theorem~\ref{thm:classification}. Local facet
+normalization reduces both nonconvexity and positive-dimensional component
+contact to a single exterior wedge model, on which a dual determinant-one shear
+packs infinitely many flat singular sheets strictly inside one bounded open
+source of volume $|V|$; mollifying that single source then yields fixed-ball
+$C^\infty$ blowup at every radius $R_0>0$.
+
+\subsection{Local polyhedral normalization}
+
+\begin{lemma}[Sliding-segment lemma]\label{lem:sliding}
+Every connected nonconvex component $V_\alpha$ of a bounded regular open
+polyhedron $V\subset\R^n$ ($n\ge3$) admits a point $y_0$ in the relative
+interior of an $(n-2)$-stratum $E\subset\partial V$ where two $(n-1)$-facets
+$F_1,F_2\subset\partial V$ meet along $E$ and bound an open exterior wedge of
+dihedral angle strictly less than $\pi$ disjoint from $\overline{V}$.
+\end{lemma}
+
+\begin{proof}
+Minimize the number of links $m\ge1$ over polygonal paths
+$p_0,\dots,p_{m+1}$ in $V_\alpha$ with $[p_0,p_{m+1}]\not\subset V_\alpha$. If
+$m\ge2$, either $[p_0,p_m]\not\subset V_\alpha$ or $[p_0,p_m]$ replaces the
+first $m$ links, contradicting minimality. Hence $m=1$, giving
+$[p_0,p_1]\cup[p_1,p_2]\subset V_\alpha$ with $[p_0,p_2]\not\subset V_\alpha$.
+By regular openness $V=\inte(\overline{V})$, arbitrarily small perturbations of
+$p_0,p_2$ inside $V_\alpha$ yield a chord meeting $\R^n\setminus\overline{V}$
+(otherwise $\inte(\co(B_\epsilon(p_0)\cup B_\epsilon(p_2)))\subset\inte(\overline{V})=V$).
+Since $\mathrm{Skel}_{n-3}(\partial V)$ has codimension at least $3$, perturb
+$(p_0,p_1,p_2)$ inside $V_\alpha$ to $(p_0',p_1',p_2')$ so that
+$[p_0',p_1']\cup[p_1',p_2']\subset V_\alpha$, $[p_0',p_2']$ meets
+$\R^n\setminus\overline{V}$, the $2$-plane $\Pi:=\aff(p_0',p_1',p_2')$ misses
+$\mathrm{Skel}_{n-3}(\partial V)$ and is transverse to all $(n-2)$- and
+$(n-1)$-strata, and $p_2'-p_0'$ is parallel to no facet hyperplane.
+
+Slide $I_t:=[(1-t)p_0'+tp_1',(1-t)p_2'+tp_1']\subset\Pi$ toward $p_1'$ and set
+$t_*:=\sup\{t\in[0,1]:I_t\cap(\Pi\setminus\overline{V})\ne\emptyset\}\in(0,1)$.
+Then $I_{t_*}\subset\overline{V}$, points of $\Pi$ near $I_{t_*}$ with $t>t_*$
+lie in $\overline{V}$, and $I_{t_*}$ contains an interior point
+$y_0\in\partial_\Pi(\Pi\setminus\overline{V})$. Since $p_2'-p_0'$ is parallel
+to no facet hyperplane, $y_0$ cannot lie on an open $(n-1)$-facet slice. Thus
+$y_0\in\relint(E)$ for an $(n-2)$-stratum $E\subset\partial V$, and the open
+exterior sector of $\Pi\setminus\overline{V}$ at $y_0$ lies in $\{t<t_*\}$
+between two facet rays from $F_1,F_2$ (neither parallel to $I_{t_*}$), hence
+has angle strictly less than $\pi$. Projection onto $\R^n/T_{y_0}E$ is a linear
+isomorphism on $\Pi$, transferring the exterior wedge to $\R^n$.
+\end{proof}
+
+\begin{lemma}[Volume-preserving local facet normalization]\label{lem:norm}
+Whenever $V\subset\R^n$ ($n\ge3$) violates condition~(4) of
+Theorem~\ref{thm:classification}, there exist $y_0\in\partial V$, an affine map
+$T(y)=A(y-y_0)$ with $|\det A|=1$, $r_0>0$, and $c_0\in(0,1]$ such that in
+coordinates $y=(a,b,p,t)\in\R\times\R\times\R^{n-3}\times\R$ ($p$ omitted if
+$n=3$):
+\begin{enumerate}
+\item[(i)] For every $\sigma\in(0,r_0)$ and $|t|<r_0$,
+\[
+  B_{c_0\sigma}(\sigma,0,0,t)\cap\{b<0\}\subset T(V)
+  \qquad\text{and}\qquad
+  B_{c_0\sigma}(0,\sigma,0,t)\cap\{a<0\}\subset T(V).
+\]
+\item[(ii)] $\{(a,b,p,t):a>0,\;b>0,\;a+b<r_0,\;|p|\le c_0(a+b),\;|t|<r_0\}\subset\R^n\setminus\overline{T(V)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If some component $V_\alpha$ is nonconvex, Lemma~\ref{lem:sliding} gives two
+bounding facet rays along $E$ for the $a,b$-axes and $T_{y_0}E\cong\R^{n-2}$
+for $(p,t)$; scalar rescaling sets $|\det A|=1$. Otherwise all components are
+convex and $E:=\overline{V_\alpha}\cap\overline{V_\beta}$ has dimension
+$k\ge1$ for some $\alpha\ne\beta$. Regular openness forces $k\le n-2$. Pick
+$y_0\in\relint(E)$ avoiding every supporting facet hyperplane of every
+component not containing $\aff(E)$; locally near $y_0$, only incident
+components appear and all active inequalities annihilate
+$L:=\operatorname{span}(E-E)$ ($\dim L=k$).
+
+In $\R^m:=\R^n/L$ ($m=n-k\ge2$), the incident components project to disjoint
+open convex cones $\widetilde C_1^\circ,\dots,\widetilde C_s^\circ$ whose
+pairwise closures meet in codimension at least $2$. Pick generic
+$q_\alpha\in\widetilde C_\alpha^\circ,q_\beta\in\widetilde C_\beta^\circ$ so
+$[q_\alpha,q_\beta]$ misses all codimension-$2$ strata and meets facets
+transversely. Let $p_1$ be the last exit from $\overline{\widetilde C_\alpha}$
+and $p_2$ the first subsequent entry into
+$\bigcup_\gamma\overline{\widetilde C_\gamma}$. Then $p_1,p_2$ lie in open
+facets with inward covectors $\nu_1,\nu_2\in(\R^m)^*$, $(p_1,p_2)$ misses
+$\bigcup_\gamma\overline{\widetilde C_\gamma}$, and exit/entry with
+$\nu_1(p_1)=\nu_2(p_2)=0$ yields $\nu_1(p_2)<0$ and $\nu_2(p_1)<0$. Hence
+$\nu_1,\nu_2$ are linearly independent, and $\{p_1,p_2\}$ together with a basis
+of $\ker\nu_1\cap\ker\nu_2$ forms a basis of $\R^m$ in which
+$\{\nu_1>0\}=\{b<0\}$, $\{\nu_2>0\}=\{a<0\}$, $p_1=(1,0,0)$, and $p_2=(0,1,0)$.
+Lifting to $\R^n$ and appending a basis of $L$ (one direction for $t$, the
+remaining $k-1$ combined with $\ker\nu_1\cap\ker\nu_2$ into $p$), cone
+homogeneity, open-facet half-balls, and positive distance from the compact
+middle of $(p_1,p_2)$ to all cones yield~(i) and~(ii); rescaling sets
+$|\det A|=1$.
+\end{proof}
+
+\subsection{Infinite interior singular area for equal constant densities}\label{sec:uniform}
+
+\begin{theorem}\label{thm:uniform}
+Let $n\ge3$ and let $V\subset\R^n$ be any bounded regular open polyhedron
+violating condition~(4) of Theorem~\ref{thm:classification}.
+\begin{enumerate}
+\item[(i)] There exists a bounded open set $U\subset\R^n$ with $|U|=|V|$ such
+that for $f=|V|^{-1}\ind_U$ and $g=|V|^{-1}\ind_V$, every convex Brenier
+potential $u$ (and its minimal convex extension $\bar u$) satisfies
+$\HH^{n-1}(S_{\bar u}\cap U)=+\infty$.
+\item[(ii)] For every $J\ge1$, truncating to $J$ cylinders yields a bounded
+open set $U^{(J)}\subset B_{R_0(V)}(0)$ ($R_0(V)$ independent of $J$) with
+$|U^{(J)}|=|V|$ such that the equal-density Brenier potential $u^{(J)}$
+satisfies $\HH^{n-1}(S_{\bar u^{(J)}}\cap U^{(J)})\ge c_V J$.
+\end{enumerate}
+\end{theorem}
+
+The construction works on the dual side. Along a short ridge interval of length
+$L$, shearing $t$ by $(b-a)/L$ yields a determinant-one quadratic whose two
+facet boundary limits coincide along a flat tilted source sheet over a common
+$(n-1)$-dimensional base independent of $L$. Gluing countably many such
+quadratics into a globally convex determinant-one background $O$ at dyadic
+heights $T_j\to0$ packs infinitely many disjoint flat sheets strictly inside
+one bounded open source $U$.
+
+\begin{proof}
+Apply Lemma~\ref{lem:norm} to obtain $T(y)=A(y-y_0)$ ($|\det A|=1$), $r_0>0$,
+and $c_0\in(0,1]$. Set $\widetilde V:=T(V)$ and write $y=(a,b,p,t)$,
+$Y:=(a,b,p)$, $r:=\|Y\|_1=|a|+|b|+\|p\|_1$, $s:=a+b$, $D:=b-a$ ($p$ omitted if
+$n=3$).
+
+\medskip
+\noindent\emph{Step 1: Global convex gluing.}
+Set $A_0:=4\sqrt{n}/c_0$ for all $n\ge3$, and define
+\begin{gather*}
+  N(Y):=\max\bigl(\{0,-a,-b\}\cup\{-2a-b\pm A_0 p_i:1\le i\le n-3\}\bigr),\\
+  O(y):=8r+\frac{4^{-1/(n-1)}}{2}|Y|^2+2t^2
+\end{gather*}
+(the extra linear forms in $N$ being empty when $n=3$). Pick $\tau>0$ small
+enough that $T_j:=\tau 2^{-j}$, $L_j:=T_j/16$, and $d_j:=L_j^2$ ($j\ge1$)
+satisfy $T_1+3L_1<r_0$, $d_1<\min(1,r_0)$, and $(2+A_0)^2 d_1^{n-1}\le1$. The
+intervals $[T_j-3L_j,T_j+3L_j]\subset(0,r_0)$ shrink to $\{0\}$ and are
+pairwise disjoint since $T_{j+1}+3L_{j+1}=\frac{19}{32}T_j<\frac{26}{32}T_j=T_j-3L_j$.
+On each cylinder $C_j:=\{r<d_j,\;|t-T_j|<3L_j\}$, put $q:=t-T_j$ and
+\[
+  I_j(y):=2T_j^2+4T_j q+d_j+\frac{s^2+|p|^2}{2d_j}
+          +\frac{d_j^{n-2}}{2}N(Y)^2+\frac{1}{2}\Bigl(q+\frac{D}{L_j}\Bigr)^2.
+\]
+Define $v^{(J)}:=\max(O,I_j)$ on $C_j$ ($1\le j\le J$) and $O$ elsewhere, and
+$v:=\max(O,I_j)$ on all $C_j$ ($j\ge1$) and $O$ outside $\bigcup_{j=1}^\infty C_j$.
+On $\overline{C_j}$, using $2T_j^2+4T_j q-2t^2=-2q^2$,
+$\frac{1}{2}(q+D/L_j)^2\le q^2+d_j$, $(s^2+|p|^2)/(2d_j)\le d_j/2$, and
+$\frac{1}{2}d_j^{n-2}N(Y)^2\le\frac{1}{2}(2+A_0)^2 d_j^{n-1}d_j\le d_j/2$ gives
+\begin{equation}\label{eq:gluing-rim}
+  I_j(y)-O(y)\le 3d_j-q^2-8r \qquad\text{on }\overline{C_j},
+\end{equation}
+which is at most $-5d_j<0$ on the lateral rim $r=d_j$ and $-6d_j<0$ on the end
+rims $|q|=3L_j$. Conversely, on the inner core $\{r\le d_j/64,\;|q|\le L_j/4\}$,
+\begin{equation}\label{eq:gluing-core}
+  I_j(y)-O(y)\ge d_j-2q^2-8r-\frac{1}{2}|Y|^2
+  \ge d_j-\frac{d_j}{8}-\frac{d_j}{8}-\frac{d_j}{8192}>\frac{1}{2}d_j>0.
+\end{equation}
+Thus each $v^{(J)}$ is locally, hence globally, convex on $\R^n$, and the
+increasing limit $v=\lim_{J\to\infty}v^{(J)}$ is globally convex with $v\ge O$.
+
+\medskip
+\noindent\emph{Step 2: Exact unit determinant and the open full-measure locus $G$.}
+We have $N(Y)>0$ on $C_j\cap\widetilde V$: if $N(Y)=0$ in $C_j$, then
+$a,b\ge0$ and (for $n\ge4$) $|p|\le\frac{2\sqrt{n-3}}{A_0}s\le\frac{1}{2}c_0 s$;
+for small $\epsilon>0$, $(a+\epsilon,b+\epsilon,p,t)$ satisfies
+$a+\epsilon,b+\epsilon>0$, $s+2\epsilon<r_0$, and $|p|<c_0(s+2\epsilon)$, lying
+in the excluded cavity of Lemma~\ref{lem:norm}(ii) and contradicting openness
+of $\widetilde V$. Wherever a single linear branch $\ell$ of $N$ strictly wins,
+$D^2 I_j=M^T\operatorname{diag}(d_j^{-1},\dots,d_j^{-1},d_j^{n-2},1)M$, where
+$M$ has rows $\nabla(a+b),e_3,\dots,e_{n-1},\nabla\ell,\nabla(q+D/L_j)$;
+expanding along the last column and the $p$-rows leaves
+$\det\left(\begin{smallmatrix}1&1\\\alpha&\beta\end{smallmatrix}\right)=\beta-\alpha\in\{\pm1\}$
+for $(\alpha,\beta)\in\{(-1,0),(0,-1),(-2,-1)\}$, so $D^2 I_j>0$ and
+$\det D^2 I_j=1$. Off $\{a=0\}$, $\{b=0\}$, and $\{p_k=0\}$,
+$D^2 O=\operatorname{diag}(4^{-1/(n-1)},\dots,4^{-1/(n-1)},4)$ also has
+$\det D^2 O=1$.
+
+Let $G\subset\widetilde V$ be the set of points having an open neighborhood on
+which $v$ is a single positive-definite quadratic polynomial (of determinant
+$1$). Because $\overline{C_j}$ are disjoint and converge to
+$0\notin\widetilde V$, every $y\in\widetilde V$ has a ball meeting at most one
+$\overline{C_j}$, inside which $\widetilde V\setminus G$ lies in finitely many
+hyperplanes and quadratic surfaces $\{I_j=O\}$ (each null since
+$\partial_{tt}(I_j-O)=-3\ne0$); note $\{p_k=0\}$ is not a seam inside
+$\{I_j>O\}$. Thus $G$ is open with $|\widetilde V\setminus G|=0$. Strict
+convexity on $G$ makes $\nabla v$ globally injective on $G$ and locally
+volume-preserving affine, so $W:=\nabla v(G)$ is open, $|W|=|\widetilde V|$,
+$(\nabla v)_\#(\ind_{\widetilde V}\,dy)=\ind_W\,dx$, and $W$ is uniformly
+bounded (on $G\cap C_j$, $|s|/d_j,|p|/d_j\le1$, $|(q+D/L_j)/L_j|\le4$,
+$d_j^{n-2}N|\nabla N|\le(2+A_0)^2 d_j^{n-1}\le1$, and
+$|4T_j+q+D/L_j|\le4r_0+4L_j$).
+
+\medskip
+\noindent\emph{Step 3: Common-base flat sheets, openness of $U$, and exact subdifferentials.}
+Set $\gamma:=(2048 A_0)^{-1}=c_0/(8192\sqrt{n})>0$ (valid for all $n\ge3$) and
+define the $j$-independent open base
+\[
+  \Omega_{\mathrm{base}}:=\Bigl\{\hat x=(\sigma-\theta,\;\sigma+\theta,\;P)\in\R^{n-1}:
+  \frac{1}{256}<\sigma<\frac{1}{128},\;|\theta|<\frac{1}{8},\;\|P\|_1<\gamma\Bigr\}
+\]
+($P$ omitted if $n=3$, with $\HH^0(\{\|P\|_1<\gamma\}):=1$). Writing
+$h=L_j\theta$, each sheet is the flat graph
+$E_j:=\{(\hat x,\psi_j(\hat x)):\hat x\in\Omega_{\mathrm{base}}\}$, where
+$\psi_j(\hat x):=4T_j+\frac{L_j}{2}(x_2-x_1)=4T_j+L_j\theta$. Fix $j\ge1$
+($T=T_j$, $L=L_j$, $d=d_j$) and $x=(\hat x,\psi_j(\hat x))\in E_j$. The points
+$y^+:=(d\sigma,0,dP,T+L(\theta+\sigma))$ and
+$y^-:=(0,d\sigma,dP,T+L(\theta-\sigma))$ span a segment inside the core
+\eqref{eq:gluing-core} ($r<\frac{17}{2048}d<\frac{d}{64}$,
+$|q|<\frac{17}{128}L<\frac{L}{4}$) where $v=I_j>O$, with $a,b\ge0$,
+$a+b=d\sigma$, $p=dP$, $q+D/L=L\theta$, and (for $n\ge4$)
+$-2a-b\pm A_0 p_i\le-d\sigma+A_0 d\gamma<-\frac{7}{2048}d<0$. Hence
+$N\equiv0$ on $[y^-,y^+]$, giving $\nabla v(y^\pm)=x$ and
+$x\cdot y^+-v(y^+)=x\cdot y^--v(y^-)$.
+
+Near $y^+$ on $N=-b>0$ (respectively near $y^-$ on $N=-a>0$), the interior
+affine gradient map $x'=\nabla I_j(y)$ is invertible and satisfies
+\begin{equation}\label{eq:sheet-side}
+  \Delta_j(x'):=x_2'-x_1'-\frac{2(x_n'-4T)}{L}
+  =\begin{cases}
+    d^{n-2}b<0 & \text{when }N=-b>0,\\
+    -d^{n-2}a>0 & \text{when }N=-a>0.
+  \end{cases}
+\end{equation}
+With $h':=x_n'-4T$, inverting gives $b=\Delta_j/d^{n-2}<0$,
+$a=d(x_1'+h'/L)-b$ when $\Delta_j<0$, and $a=-\Delta_j/d^{n-2}<0$,
+$b=d(x_2'-h'/L)-a$ when $\Delta_j>0$, with $p=dP'$ and
+$t=T+h'-(b-a)/L$. As $x'\to x$ from $\{\Delta_j<0\}$ (respectively
+$\{\Delta_j>0\}$), $y(x')\to y^+$ with $b<0$ (respectively $y(x')\to y^-$ with
+$a<0$). Strict margins ($|dP|<\frac{1}{32}c_0 d\sigma$,
+$-2d\sigma\pm A_0 dP_i<-\frac{15}{2048}d$ at $y^+$, and
+$-d\sigma\pm A_0 dP_i<-\frac{7}{2048}d$ at $y^-$) keep $y(x')$ inside
+$\{I_j>O\}$, inside the facet half-balls of Lemma~\ref{lem:norm}(i), and on the
+single quadratic branch $N=-b$ or $N=-a$, so $y(x')\in G$ and
+$x'=\nabla v(y(x'))\in W$. If $\Delta_j(x')=0$, nearby $x'$ stays in $E_j$.
+Hence $U:=W\cup\bigcup_{j=1}^\infty E_j$ is open, bounded, and satisfies
+$|U|=|W|=|\widetilde V|$.
+
+\medskip
+\noindent\emph{Step 4: Optimality, exact subdifferentials, and infinite area.}
+Set $u:=v^*$ (finite convex on $\R^n$ as $v\ge O$). On $W$,
+$\partial u(x)=\{(\nabla v|_G)^{-1}(x)\}$, so $\nabla u$ pushes $\ind_U$ to
+$\ind_{\widetilde V}$. On $E_j$, $\nabla v(y^\pm)=x$ gives
+$y^\pm\in\partial u(x)$, while $\nabla u(x')=y(x')\to y^\pm$ on the two sides
+of $E_j$ in $W$ forces $\ext\partial u(x)=\{y^-,y^+\}$
+\cite[Theorem~25.6]{Roc70}, so
+\begin{equation}\label{eq:exact-subdiff}
+  \partial u(x)=[y^-,y^+]\qquad\text{for every }x\in E_j.
+\end{equation}
+Thus $E_j\subset S_u\cap U=S_{\bar u}\cap U$, and since
+$(\sigma,\theta,P)\mapsto(\sigma-\theta,\sigma+\theta,P)$ has Jacobian $2$,
+\[
+  \HH^{n-1}(E_j)>\HH^{n-1}(\Omega_{\mathrm{base}})
+  =\frac{\HH^{n-3}(\{\|P\|_1<\gamma\})}{512}=:c'_V>0.
+\]
+The disjoint $x_n$-slabs $((4-\frac{1}{128})T_j,(4+\frac{1}{128})T_j)$ give
+$\HH^{n-1}(S_{\bar u}\cap U)\ge\sum_{j=1}^\infty\HH^{n-1}(E_j)=+\infty$.
+Undoing $T$ via $v_{\mathrm{orig}}(y):=v(A(y-y_0))$ yields the exact conjugate
+\begin{equation}\label{eq:orig-conjugate}
+  u_{\mathrm{orig}}(x):=v_{\mathrm{orig}}^*(x)=x\cdot y_0+u(A^{-T}x),
+\end{equation}
+pushing $\ind_{U_{\mathrm{orig}}}$ to $\ind_V$ on $U_{\mathrm{orig}}:=A^T(U)$
+with $|U_{\mathrm{orig}}|=|V|$ and
+$\HH^{n-1}(S_{\bar u_{\mathrm{orig}}}\cap U_{\mathrm{orig}})\ge\|A^{-T}\|^{-(n-1)}\HH^{n-1}(S_{\bar u}\cap U)=+\infty$,
+proving~(i). Truncating to $J$ cylinders ($v^{(J)}$) keeps
+$U^{(J)}\subset B_{R_0(V)}(0)$ and gives~(ii) with
+$c_V:=\|A^{-T}\|^{-(n-1)}c'_V$.
+\end{proof}
+
+\subsection{Fixed-ball \texorpdfstring{$C^\infty$}{C-infinity} blowup at arbitrary radius}
+
+\begin{theorem}\label{thm:universal}
+Let $n\ge3$ and let $V=\bigsqcup_{\alpha=1}^M V_\alpha\subset\R^n$ be a bounded
+regular open polyhedron violating condition~(4) of
+Theorem~\ref{thm:classification}. Then for every radius $R_0>0$, there exist
+strictly positive probability densities
+$f_m\in C^\infty(\overline{B_{R_0}(0)})$ with
+$\sup_m\|f_m\|_{L^\infty(B_{R_0}(0))}<\infty$, transporting to
+$g=|V|^{-1}\ind_V$ via convex Brenier potentials $u_m$, such that
+$\HH^{n-1}(S_{\bar u_m}\cap B_{R_0}(0))\to+\infty$ as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Let $U_{\mathrm{orig}}=A^T(U)$ and $u_{\mathrm{orig}}$ be the single source and
+potential of Theorem~\ref{thm:uniform}(i) and \eqref{eq:orig-conjugate}, with
+$U_{\mathrm{orig}}\Subset B_R(0)$ ($R=R(V)>0$). Extend
+$f:=|V|^{-1}\ind_{U_{\mathrm{orig}}}$ by $0$ off $U_{\mathrm{orig}}$, mollify
+at radius $1/m$, add $1/m$ on $\overline{B_R(0)}$, and renormalize to mass $1$,
+giving strictly positive $f_m\in C^\infty(\overline{B_R(0)})$ with
+$f_m\to f$ in $L^1(B_R(0))$ and $\|f_m\|_\infty\le 2|V|^{-1}$ for large $m$.
+Let $u_m$ be minimal convex extensions pushing $f_m\ind_{B_R(0)}$ to
+$g=|V|^{-1}\ind_V$, normalized by $u_m(0)=0$. Fix $J\ge1$ and pass to a
+subsequence $\{u_{m_k}\}$ realizing
+$\liminf_{m\to\infty}\HH^{n-1}(S_{\bar u_m}\cap B_R(0))$ and converging
+uniformly on $\overline{B_R(0)}$ to a convex limit $u_\infty$. Stability of
+optimal plans and uniqueness of the Brenier map on $U_{\mathrm{orig}}$ make
+$u_\infty-u_{\mathrm{orig}}$ constant on each connected component of
+$U_{\mathrm{orig}}$, so
+$T(\partial u_\infty(x))=T(\partial u_{\mathrm{orig}}(x))=\partial u(A^{-T}x)$
+throughout $U_{\mathrm{orig}}$.
+
+Put $\mathcal{W}:=\{(a,b,p,t):0<a+b<r_0,\;|p|<c_0(a+b),\;|t|<r_0\}$ and fix a
+compact base $K_{\mathrm{base}}\Subset\Omega_{\mathrm{base}}$ of positive
+measure $c_0':=\HH^{n-1}(K_{\mathrm{base}})>0$. For $1\le j\le J$, every
+$\tilde x\in K_j:=\{(\hat x,\psi_j(\hat x)):\hat x\in K_{\mathrm{base}}\}\Subset E_j$
+has $\partial u(\tilde x)=[y^-,y^+]\subset\mathcal{W}$ by
+\eqref{eq:exact-subdiff}. Choosing $\tau_j>0$ small enough makes the compact
+vertical prisms
+$Z_j:=\{(\hat x,\psi_j(\hat x)+s):\hat x\in K_{\mathrm{base}},\;s\in[-\tau_j,\tau_j]\}$
+pairwise disjoint inside $U$ with $\partial u(Z_j)\subset\mathcal{W}$. By
+\eqref{eq:sheet-side}, $\Delta_j=\mp 2\tau_j/L_j$ on the caps
+$Z_j^\pm:=\{(\hat x,\psi_j(\hat x)\pm\tau_j)\}$, giving $a-b>0$ on $Z_j^+$ and
+$a-b<0$ on $Z_j^-$. With $\widehat Z_j:=A^T(Z_j)$ and
+$\widehat Z_j^\pm:=A^T(Z_j^\pm)$, graph convergence of convex subdifferentials
+\cite[Theorem~24.5]{Roc70} yields, for large $k$ and all $1\le j\le J$,
+$T(\partial u_{m_k}(\widehat Z_j))\subset\mathcal{W}$,
+$T(\partial u_{m_k}(\widehat Z_j^+))\subset\{a-b>0\}$, and
+$T(\partial u_{m_k}(\widehat Z_j^-))\subset\{a-b<0\}$.
+
+Since $f_{m_k}>0$ on $B_R(0)$, differentiability points mapping into $V$ are
+dense in $B_R(0)$, so $\nabla u_{m_k}(x)\in\overline{V}$ on
+$B_R(0)\setminus S_{u_{m_k}}$. On $\mathcal{W}$, any point with $a=b$ satisfies
+$a=b=\frac{1}{2}(a+b)>0$ and hence lies outside $T(\overline{V})$ by
+Lemma~\ref{lem:norm}(ii). Continuity of $\nabla u_{m_k}$ off $S_{u_{m_k}}$ thus
+forces every fiber $s\mapsto A^T(\hat x,\psi_j(\hat x)+s)$ to meet
+$S_{u_{m_k}}\cap\widehat Z_j$. Projecting by $\Pi(x):=\pi(A^{-T}x)$ (where
+$\pi(\hat x,x_n):=\hat x$ is $1$-Lipschitz, so $\Lip(\Pi)\le\|A^{-T}\|$) gives
+$\Pi(S_{u_{m_k}}\cap\widehat Z_j)=K_{\mathrm{base}}$ and
+\[
+  \HH^{n-1}\bigl(S_{\bar u_{m_k}}\cap B_R(0)\bigr)
+  \ge\sum_{j=1}^J\HH^{n-1}\bigl(S_{u_{m_k}}\cap\widehat Z_j\bigr)
+  \ge\|A^{-T}\|^{-(n-1)}c_0'\,J.
+\]
+Since $J\ge1$ is arbitrary, $\HH^{n-1}(S_{\bar u_m}\cap B_R(0))\to+\infty$.
+For any prescribed $R_0>0$, setting $\rho:=R_0/R$,
+$\widetilde f_m(x):=\rho^{-n}f_m(x/\rho)\in C^\infty(\overline{B_{R_0}(0)})$,
+and $\widetilde u_m(x):=\rho u_m(x/\rho)$ preserves the target density
+$g=|V|^{-1}\ind_V$, keeps $\sup_m\|\widetilde f_m\|_\infty<\infty$, and scales
+singular area by $\rho^{n-1}$, yielding
+$\HH^{n-1}(S_{\widetilde u_m}\cap B_{R_0}(0))\to+\infty$.
+\end{proof}
+
+\section{The positive classification for bounded measurable densities}\label{sec:positive}
+
+We prove $(4)\Rightarrow(1)$ directly from Caffarelli's convex-target
+regularity theorem applied componentwise, without dual section-depth machinery
+or smooth approximation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification} and Corollary~\ref{cor:connected}]
+The implications $(1)\Rightarrow(2)$ and $(1)\Rightarrow(3)$ are immediate,
+$(2)\Rightarrow(4)$ is Theorem~\ref{thm:universal}, and $(3)\Rightarrow(4)$ is
+Theorem~\ref{thm:uniform}(i). Assume~(4): each component $V_\alpha$ is a
+bounded open convex polytope and each pairwise intersection
+$P_\alpha\cap P_\beta$ ($\alpha\ne\beta$, $P_\alpha:=\overline{V_\alpha}$) is
+empty or a singleton. Let $U\subset\R^n$ be bounded open and let $f,g$ satisfy
+\eqref{eq:density-bounds}.
+
+\medskip
+\noindent\emph{Step 1: Componentwise regularity.}
+For each $\alpha\in\{1,\dots,M\}$, the set
+$X_\alpha:=\{x\in U:\partial\bar u(x)\cap\bigcup_{\beta\ne\alpha}P_\beta=\emptyset\}$
+is open by upper semicontinuity of $\partial\bar u$ and compactness of
+$\bigcup_{\beta\ne\alpha}P_\beta$. On the full-measure subset $U_0\subset U$
+where $\bar u$ is differentiable and $\nabla\bar u(x)\in V$, openness of
+$V_\alpha$ gives $V_\alpha\cap P_\beta=\emptyset$ ($\beta\ne\alpha$), so
+$X_\alpha\cap U_0=\{x\in U_0:\nabla\bar u(x)\in V_\alpha\}$. Hence
+$(\nabla\bar u)_\#(f\ind_{X_\alpha}\,dx)=g\ind_{V_\alpha}\,dy$. Normalizing by
+$m_\alpha:=\int_{V_\alpha}g\,dy>0$ yields bounded positive probability
+densities on the bounded open set $X_\alpha$ and the bounded open \emph{convex}
+set $V_\alpha$. Applying Caffarelli's interior regularity theorem~\cite{Caf92}
+(De~Philippis and Figalli~\cite[Theorem~3.3]{DPF14}, which does not require
+$X_\alpha$ to be connected) to the restricted Brenier potential $u_\alpha$ and
+using Brenier uniqueness~\cite{Br91,McC95} (so $\bar u-u_\alpha$ is constant on
+each connected component of $X_\alpha$) gives
+$\bar u\in C^{1,\alpha}_{\mathrm{loc}}(X_\alpha)$ and
+$S_{\bar u}\cap X_\alpha=\emptyset$. Since every extreme point of
+$\partial\bar u(x)$ ($x\in U$) lies in $\overline{V}=\bigcup_\alpha P_\alpha$
+\cite[Theorem~25.6]{Roc70}, every $x\in S_{\bar u}\cap U$ has
+$\partial\bar u(x)$ meeting at least two distinct closures $P_\alpha,P_\beta$.
+
+\medskip
+\noindent\emph{Step 2: Hyperplane confinement of point contacts.}
+Let $P_{\mathrm{touch}}:=\bigcup_{\alpha<\beta}(P_\alpha\cap P_\beta)$. For
+each $p\in P_{\mathrm{touch}}$, the contact set
+$K_p:=\arg\min_{x\in\R^n}(\bar u(x)-p\cdot x)=\{x\in\R^n:p\in\partial\bar u(x)\}$
+is closed and convex. If $K_p$ met $U$ and had nonempty interior, convexity
+would place a nonempty open set inside $\inte(K_p)\cap U$ on which
+$\nabla\bar u\equiv p$, creating an atom at $p$ in $g\ind_V\,dy$, impossible.
+Thus whenever $K_p\cap U\ne\emptyset$, $\inte(K_p)=\emptyset$ and $K_p$ lies in
+an affine hyperplane $H_p\subset\R^n$.
+
+\medskip
+\noindent\emph{Step 3: Radial-direction separation and finite Lipschitz cover.}
+We form a finite target-only family $\mathcal{P}_V=\{(P_r,Q_r,e_r,c_r)\}$ with
+$e_r\in\Sp^{n-1}$, $c_r\in(0,1]$, and $e_r\cdot(q-p)\ge c_r|q-p|>0$ on
+$P_r\times Q_r$. If $P_\alpha\cap P_\beta=\emptyset$, strict hyperplane
+separation gives $e\in\Sp^{n-1}$ and $\eta>0$ with
+$e\cdot(q-p)\ge\eta\ge\frac{\eta}{\diam(P_\alpha\cup P_\beta)}|q-p|$ on
+$P_\alpha\times P_\beta$. If $P_\alpha\cap P_\beta=\{p_0\}$ (not necessarily a
+vertex), translate $p_0=0$. By polyhedrality, the radial cone $\R_+ P_\alpha$
+is the intersection of the closed half-spaces defining the facets of $P_\alpha$
+through $0$, hence closed; thus $S_\alpha:=(\R_+ P_\alpha)\cap\Sp^{n-1}$ and
+$S_\beta:=(\R_+ P_\beta)\cap\Sp^{n-1}$ are compact and disjoint. For every
+$(v,w)\in S_\alpha\times S_\beta$, the unit vector $e_{v,w}:=(w-v)/|w-v|$
+satisfies $e_{v,w}\cdot w=-e_{v,w}\cdot v=\frac{1}{2}|w-v|>0$. Choosing open
+spherical caps $U_v\ni v$ and $W_w\ni w$ on which $e_{v,w}\cdot w'\ge c_{v,w}$
+and $-e_{v,w}\cdot v'\ge c_{v,w}$ ($c_{v,w}:=\frac{1}{4}|w-v|$), compactness of
+$S_\alpha\times S_\beta$ yields a finite subcover $\{(U_{v_r},W_{w_r})\}$.
+Shifting back by $p_0$ and putting
+$P_r:=\{y\in P_\alpha\setminus\{p_0\}:(y-p_0)/|y-p_0|\in U_{v_r}\}$ and
+$Q_r:=\{y\in P_\beta\setminus\{p_0\}:(y-p_0)/|y-p_0|\in W_{w_r}\}$, every
+$(p,q)\in P_r\times Q_r$ obeys
+\begin{align*}
+  e_r\cdot(q-p)
+  &=|q-p_0|\,e_r\cdot\frac{q-p_0}{|q-p_0|}
+   +|p-p_0|\,e_r\cdot\Bigl(-\frac{p-p_0}{|p-p_0|}\Bigr)\\
+  &\ge c_r\bigl(|q-p_0|+|p-p_0|\bigr)\ge c_r|q-p|>0.
+\end{align*}
+
+Set
+$\Gamma_r:=\{x\in(S_{\bar u}\cap U)\setminus\bigcup_{p\in P_{\mathrm{touch}}}K_p:\partial\bar u(x)\cap P_r\ne\emptyset,\;\partial\bar u(x)\cap Q_r\ne\emptyset\}$.
+By Step~1,
+$S_{\bar u}\cap U\subset\bigcup_{p\in P_{\mathrm{touch}},\,K_p\cap U\ne\emptyset}K_p\cup\bigcup_{r\in\mathcal{P}_V}\Gamma_r$.
+
+\medskip
+\noindent\emph{Step 4: Monotonicity, closure, and isodiametry.}
+Following the connecting-cone argument of \cite[Section~5]{MR26}, for distinct
+$x,z\in\Gamma_r$ pick $p_x,p_z\in P_r$ and $q_x,q_z\in Q_r$ in
+$\partial\bar u(x),\partial\bar u(z)$, and set $v_1:=q_x-p_z$, $v_2:=q_z-p_x$.
+Since $e_r\cdot v_i\ge c_r|v_i|>0$, we have
+$|v_i-(v_i\cdot e_r)e_r|\le L_r(v_i\cdot e_r)$ with
+$L_r:=\sqrt{1-c_r^2}/c_r$ ($\sqrt{1+L_r^2}=c_r^{-1}$). Writing
+$x-z=te_r+h$ ($h\perp e_r$), monotonicity $v_1\cdot(x-z)\ge0$ and
+$v_2\cdot(x-z)\le0$ force $|t|\le L_r|h|$. Hence $\Gamma_r$ is an
+$L_r$-Lipschitz graph along $e_r$ over $\pi_r(\Gamma_r)$ ($\pi_r\colon\R^n\to e_r^\perp$
+orthogonal projection); its continuous extension to the compact closure
+$D_r:=\overline{\pi_r(\Gamma_r)}$ remains $L_r$-Lipschitz with graph
+$\overline{\Gamma_r}$. Since $\diam(D_r)\le\diam(U)$ and
+$\diam(H_p\cap\overline{U})\le\diam(U)$, the area formula and the isodiametric
+inequality in $\R^{n-1}$ give
+$\HH^{n-1}(\overline{\Gamma_r})\le c_r^{-1}\omega_{n-1}(\diam(U)/2)^{n-1}$ and
+$\HH^{n-1}(H_p\cap\overline{U})\le\omega_{n-1}(\diam(U)/2)^{n-1}$. Because
+finite union commutes with closure and each $K_p$ is closed,
+\[
+  \Sigma\cap U=\overline{S_{\bar u}\cap U}\cap U
+  \subset\Bigl(\bigcup_{\substack{p\in P_{\mathrm{touch}}\\ K_p\cap U\ne\emptyset}}(H_p\cap\overline{U})\Bigr)
+  \;\cup\;\bigcup_{r\in\mathcal{P}_V}\overline{\Gamma_r},
+\]
+yielding
+\[
+  \HH^{n-1}(\Sigma\cap U)
+  \le\frac{\omega_{n-1}}{2^{n-1}}
+     \Bigl(|P_{\mathrm{touch}}|+\sum_{r\in\mathcal{P}_V}c_r^{-1}\Bigr)
+     \diam(U)^{n-1}
+  =:C_V\diam(U)^{n-1}.
+\]
+This proves Theorem~\ref{thm:classification}; Corollary~\ref{cor:connected} is
+the case $M=1$.
+\end{proof}
+
+\section{Structural laws, near-uniform connected ribbons, and open problems}\label{sec:structure}
+
+Theorem~\ref{thm:uniform} uses a disconnected source with countably many
+components. To clarify the connected and convex uniform-density regimes on the
+three-dimensional L-shaped target $V=((-1,1)^2\setminus[0,1)^2)\times(0,1)$, we
+record three complementary results.
+
+In rotated coordinates $s:=\frac{x_1+x_2}{\sqrt{2}}$,
+$w:=\frac{x_2-x_1}{\sqrt{2}}$, $z:=x_3$, let $\Gamma_{12}$ be the facet-pair
+crease of points $x\in U$ with $\partial\bar u(x)=[p_x,q_x]$,
+$p_x=(a_x,0,z_1(x))\in F_1$, $q_x=(0,b_x,z_2(x))\in F_2$ ($a_x,b_x>0$), and
+write $\pi_{12}(x):=(x_1,x_2)$, $\pi_{s,z}(x):=(s,z)$.
+
+\begin{proposition}\label{prop:laws}
+Let $\bar u$ be the minimal convex extension of any Brenier potential pushing a
+bounded positive density $f$ on a bounded open set $U\subset\R^3$ to a bounded
+positive density $g$ on $V$.
+\begin{enumerate}
+\item[(i)] On every horizontal slice $\{z=c\}$, any two points of $\Gamma_{12}$
+satisfy $|\Delta w|\le|\Delta s|$, so $\Gamma_{12}$ is globally a graph
+$w=\phi(s,z)$ over $E:=\pi_{s,z}(\Gamma_{12})$, whose approximate partial
+derivative $\phi_z$ exists almost everywhere on $E$ and satisfies
+\[
+  \iint_{E}(a_x+b_x)\phi_z(s,z)^2\,ds\,dz
+  \le\sqrt{2}\,\Area(\pi_{12}(U)).
+\]
+\item[(ii)] On any relatively open $C^2$ sheet of $\Gamma_{12}$ bounded locally
+by smooth strongly convex branches $U_1,U_2$ (which hold locally at every point
+of $\Gamma_{12}$ when $f\in C^\infty(U)$ and $g$ extends smoothly and
+positively to a neighborhood of $\overline{V}$~\cite[Remark~1.3 and
+Proposition~5.3]{CLLLW26}), one has $\phi_s=\frac{a-b}{a+b}$,
+$\phi_z=\frac{\sqrt{2}(z_1-z_2)}{a+b}$, and the trace
+$f_s(z):=\bar u(s,\phi(s,z),z)$ is convex in $z$ with
+$f_s'=\frac{bz_1+az_2}{a+b}\in(0,1)$ and
+$\frac{b}{\sqrt{2}}(\phi_{zz})_++\frac{a}{\sqrt{2}}(-\phi_{zz})_+\le f_s''(z)$.
+Hence $\int_{I(s)}(b(\phi_{zz})_++a(-\phi_{zz})_+)\,dz\le\sqrt{2}$ on each
+connected vertical slice $I(s)$, and
+$\int_{s_1}^{s_2}|\phi_{ss}|\,ds\le 2\log\frac{(a+b)(s_2)}{(a+b)(s_1)}$ on each
+connected horizontal slice $[s_1,s_2]$.
+\item[(iii)] Every $\phi\in C^2([0,L_z])$ with oscillation
+$\Delta w:=\max\phi-\min\phi$ satisfies
+\[
+  \int_0^{L_z}|\phi'(z)|\,dz
+  \le 2\Delta w+\frac{1}{\sqrt{2}}\sqrt{\Delta w\cdot L_z\cdot\int_0^{L_z}|\phi''(z)|\,dz}.
+\]
+\end{enumerate}
+\end{proposition}
+
+In~(i), the weight $(a_x+b_x)\phi_z^2=\sqrt{2}|z_1-z_2|\,|\phi_z|$ penalizes
+steep vertical corrugations more strongly than the linear jump-size weight
+$|q_x-p_x|$ of~\cite[Theorem~4.1]{AAC92} when $a_x+b_x\ll|z_1-z_2|$.
+
+\begin{proof}
+(i) In rotated coordinates $(s,w,z)$, the endpoints read
+$p_x=(\frac{a_x}{\sqrt{2}},-\frac{a_x}{\sqrt{2}},z_1(x))$ and
+$q_x=(\frac{b_x}{\sqrt{2}},\frac{b_x}{\sqrt{2}},z_2(x))$. For
+$x,x'\in\Gamma_{12}$, monotonicity against the crossed differences
+$q_{x'}-p_x$ and $p_{x'}-q_x$ yields
+\[
+  -\Delta w\le\frac{b_{x'}-a_x}{b_{x'}+a_x}\Delta s
+              +\frac{\sqrt{2}(z_2(x')-z_1(x))}{b_{x'}+a_x}\Delta z,
+  \qquad
+  \Delta w\le\frac{a_{x'}-b_x}{a_{x'}+b_x}\Delta s
+             +\frac{\sqrt{2}(z_1(x')-z_2(x))}{a_{x'}+b_x}\Delta z.
+\]
+Setting $\Delta z=0$ gives $|\Delta w|\le|\Delta s|$ on $\Gamma_{12}$, so
+$\Gamma_{12}$ is a graph $w=\phi(s,z)$ over $E=\pi_{s,z}(\Gamma_{12})$. On
+$E_k:=\pi_{s,z}(\{x\in\Gamma_{12}:a_x,b_x\ge1/k\})$, using $|z_i-z_j|\le1$
+gives $|\Delta w|\le|\Delta s|+\frac{k}{\sqrt{2}}|\Delta z|$, so $\phi|_{E_k}$
+extends to a Lipschitz map $\widetilde\phi_k\colon\R^2\to\R$. By Rademacher's
+theorem, both $\widetilde\phi_k$ and
+$\psi_k(s,z):=\bar u(s,\widetilde\phi_k(s,z),z)$ are differentiable almost
+everywhere, defining $\phi_z$ almost everywhere on $E=\bigcup_{k=1}^\infty E_k$.
+At any common differentiability point $(s_0,z_0)\in E_k$, differentiating the
+supporting inequalities of $\bar u$ against $p_{x_0}$ and $q_{x_0}$ at $s=s_0$
+as $z\to z_0^\pm$ gives
+$-\frac{a_{x_0}}{\sqrt{2}}\phi_z+z_1(x_0)=\partial_z\psi_k(s_0,z_0)=\frac{b_{x_0}}{\sqrt{2}}\phi_z+z_2(x_0)$,
+so $(a_x+b_x)\phi_z=\sqrt{2}(z_1-z_2)$ almost everywhere on $E$. Partition $E$
+into disjoint Borel pieces $D_1:=E_1$, $D_k:=E_k\setminus E_{k-1}$ ($k\ge2$),
+and put $F_k(s,z):=(s,\widetilde\phi_k(s,z))$ ($|\det DF_k|=|\phi_z|$ a.e. on
+$D_k$). By the area formula and monotone convergence,
+\begin{align*}
+  \iint_E(a_x+b_x)\phi_z^2\,ds\,dz
+  &=\sqrt{2}\sum_{k=1}^\infty\iint_{D_k}|z_1-z_2|\,|\det DF_k|\,ds\,dz\\
+  &=\sqrt{2}\iint_{\pi_{s,w}(U)}\sum_{z:(s,w,z)\in\Gamma_{12}}|z_1-z_2|\,ds\,dw.
+\end{align*}
+For each fixed $(s,w)$, convexity of $\zeta\mapsto\bar u(s,w,\zeta)$ implies
+that the closed intervals between $z_1(s,w,z)$ and $z_2(s,w,z)$ lie in
+$\partial_\zeta\bar u(s,w,z)\subset[0,1]$ and have pairwise disjoint interiors
+as $z$ varies, bounding the inner sum by $1$ and proving~(i).
+
+(ii) Differentiating $U_1=U_2$ along $\Gamma_{12}$ gives $\phi_s$ and $\phi_z$.
+Differentiating $f_s(z)=U_i(s,\phi(s,z),z)$ twice yields
+$f_s''=\kappa_i+\partial_w U_i\,\phi_{zz}$ with
+$\kappa_i:=(0,\phi_z,1)^T D^2 U_i(0,\phi_z,1)>0$, $\partial_w U_1=-a/\sqrt{2}$,
+and $\partial_w U_2=b/\sqrt{2}$, giving $f_s''=\frac{b\kappa_1+a\kappa_2}{a+b}>0$
+and both weighted curvature inequalities. On a fixed $z$-slice, differentiating
+$\nabla U_1,\nabla U_2$ along
+$(x_1',x_2',0)=\frac{1}{\sqrt{2}}(1-\phi_s,1+\phi_s,0)$ gives
+$a_s x_1',b_s x_2'>0$, whence $a_s,b_s>0$ and
+$|\phi_{ss}|=\frac{2|a_s b-b_s a|}{(a+b)^2}\le 2\partial_s\log(a+b)$.
+
+(iii) Decomposing $\{\phi'\ne0\}$ into maximal open monotone intervals $\{J_k\}$,
+at most two end intervals contribute at most $2\Delta w$. On each interior lap
+$J_k$, $\phi'=0$ at both endpoints implies
+$\max_{J_k}|\phi'|\le\frac{1}{2}\int_{J_k}|\phi''|$, so
+$h_k:=\int_{J_k}|\phi'|\le\Delta w$ obeys
+$h_k^2\le\frac{1}{2}\Delta w\cdot|J_k|\int_{J_k}|\phi''|$; Cauchy--Schwarz
+gives~(iii). (The factor $1/\sqrt{2}$ cannot be lowered to $1/2$, as shown by
+$\phi(z)=\sin z$ on $[0,20\pi]$.)
+\end{proof}
+
+Next, strengthening the transverse penalty from $\frac{\delta}{2}\Phi^2$ to
+$\frac{1}{2\delta}\Phi^2$ shows that $\Lambda_K/\lambda_K\to1$ alone does not
+prevent corrugation on a connected source mapping to sliver subdomains.
+
+\begin{theorem}\label{thm:ribbon}
+Fix $\eta\in C_c^\infty((0.5,1.5);[0,1])$ with $\int_{0.5}^{1.5}\eta>0$,
+$c_1,c_2>0$, and put $\varepsilon:=c_1 K^{-1/2}$, $\delta:=c_2 K^{-2}$,
+$g(x_1,z):=x_1+\varepsilon\eta(x_1)\sin(Kz)$, $\Phi:=x_2-g$. On the connected
+open ribbon
+$Q_K^{\mathrm{thin}}:=\{(x_1,x_2,z):x_1\in(0.5,1.5),\;|\Phi|<\delta^2,\;z\in(0.05,0.95)\}$,
+set $U_1:=\frac{\delta}{2}g^2+\frac{1}{2}z^2+\frac{1}{2\delta}\Phi^2$,
+$U_2:=\frac{\delta}{2}x_2^2+\frac{1}{2}z^2+\frac{1}{2\delta}\Phi^2$, and
+$\bar u_K:=\max(U_1,U_2)$. Then for all large $K$:
+$\diam(Q_K^{\mathrm{thin}})<2$; $\bar u_K$ satisfies the global two-point
+supporting hyperplane inequality on $Q_K^{\mathrm{thin}}$;
+$\det D^2 U_i=1+O(K^{-1/2})$ uniformly (so $\Lambda_K/\lambda_K=1+O(K^{-1/2})\to1$);
+$V_{\mathrm{thin}}:=\nabla\bar u_K(Q_K^{\mathrm{thin}}\setminus\Gamma_K)\subset V$
+consists of two separated open slivers; and
+$\HH^2(\Gamma_K\cap Q_K^{\mathrm{thin}})\ge c(c_1,\eta)\sqrt{K}\to+\infty$.
+\end{theorem}
+
+\begin{proof}
+Put $r:=\Phi/\delta^2\in(-1,1)$. In tangent variables $(dx_1,d\Phi,dz)$,
+\[
+  D^2 U_1=dz^2+\delta^{-1}(d\Phi)^2+\delta(dg)^2+\delta(g-r)D^2 g,\qquad
+  D^2 U_2=dz^2+\delta^{-1}(d\Phi)^2+\delta(dg+d\Phi)^2-\delta r\,D^2 g.
+\]
+Since $\delta\varepsilon K^2=O(K^{-1/2})$ and
+$\sqrt{\delta}\,\varepsilon K=O(K^{-1/2})$, eliminating $d\Phi$ gives
+$\det D^2 U_i=1+O(K^{-1/2})$. Because $Q_K^{\mathrm{thin}}$ is nonconvex,
+positive definiteness of $D^2 U_i$ does not imply global supporting
+hyperplanes; for any $x,\tilde x\in Q_K^{\mathrm{thin}}$, writing
+$\Delta:=\tilde x-x$ and $R:=\Delta g-\nabla g(x)\cdot(\Delta x_1,\Delta z)$,
+exact expansion of
+$B_i(\tilde x,x):=U_i(\tilde x)-U_i(x)-\nabla U_i(x)\cdot\Delta x$ gives
+\[
+  2B_1=\delta(\Delta g)^2+(\Delta z)^2+\delta^{-1}(\Delta\Phi)^2+2\delta(g-r)R,\qquad
+  2B_2=\delta(\Delta x_2)^2+(\Delta z)^2+\delta^{-1}(\Delta\Phi)^2-2\delta rR.
+\]
+Taylor's bound gives $2\delta|R|=o(1)(\delta(\Delta x_1)^2+(\Delta z)^2)$,
+while $\delta(\Delta x_1)^2\le C\delta(\Delta g)^2+o(1)(\Delta z)^2$ (using
+$\Delta g=\Delta x_2-\Delta\Phi$ in $B_2$). Since $|g-r|\le2.51$, both $B_i>0$
+for $\tilde x\ne x$, proving global supporting hyperplanes on
+$Q_K^{\mathrm{thin}}$. Finally, $y_3=z+O(K^{-3/2})\in(0.04,0.96)$,
+$\partial_{x_2}U_1=\delta r<0$ on $\{r<0\}$, $\partial_{x_1}U_2=-\delta rg_1<0$
+on $\{r>0\}$, and the horizontal sums exceed $0.4\delta$, so
+$V_{\mathrm{thin}}\subset V$ consists of two separated slivers and integrating
+$|g_z|$ gives $\HH^2(\Gamma_K\cap Q_K^{\mathrm{thin}})\ge c(c_1,\eta)\sqrt{K}$.
+\end{proof}
+
+Finally, partial Legendre duality on $[-1,0]\times(0,1)$ converts
+$\det D^2 w\equiv1$ into Laplace's equation (reviewed in
+\cite[Section~2.1]{RS26}), showing that local unit determinant and bounded
+gradients alone do not control the boundary mixed-derivative variation governing
+vertical crease slope.
+
+\begin{proposition}\label{prop:hilbert}
+For every real $K\ge1$, there exists a real-analytic strictly convex solution
+$w_K$ of $\det D^2 w_K\equiv1$ on $[-1,0]\times(0,1)$ with $|\nabla w_K|<2$
+uniformly in $K$ such that
+\[
+  \int_0^1|w_{K,23}(0,y_3)|\,dy_3>2K\longrightarrow+\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $m:=\lceil K\rceil$, $r:=1-e^{-2\pi m}\in(0,1)$, and
+$q(z):=re^{2\pi m z}$ for $z=\xi+i\eta$. Since $|q|<1$ on
+$\{\xi<\frac{1}{2\pi m}\log(1/r)\}\Supset\{\xi\le0\}$,
+$F'(z):=-z+\frac{1}{2\pi m}\log(1-q(z))$ admits a holomorphic antiderivative
+$F$. Put $H:=\operatorname{Re}F$. By the Cauchy--Riemann equations,
+$F'=H_\xi-iH_\eta$ and $F''=-H_{\eta\eta}-iH_{\xi\eta}=-(1-q)^{-1}$, so
+$H_\xi=-\xi+\frac{1}{2\pi m}\log|1-q|$,
+$H_\eta=\eta-\frac{1}{2\pi m}\arg(1-q)$,
+$H_{\eta\eta}=\operatorname{Re}(1-q)^{-1}=(1-\operatorname{Re}q)/|1-q|^2>\frac{1}{2}$,
+and $H_{\xi\eta}=\operatorname{Im}(1-q)^{-1}=\operatorname{Im}q/|1-q|^2$. At
+$\eta=0,1$, $q\in(0,1)$ is real, so $H_\eta(\xi,\eta)=\eta$ and
+$y_3=H_\eta(\xi,\eta)$ maps $(0,1)$ bijectively onto $(0,1)$ for each
+$\xi\in[-1,0]$. Its partial Legendre transform
+$w_K(y_2,y_3):=\eta y_3-H(y_2,\eta)$ is real-analytic past $y_2=0$ with
+$\nabla w_K=(-H_\xi,\eta)$, $w_{K,33}=H_{\eta\eta}^{-1}>0$,
+$w_{K,23}=-H_{\xi\eta}/H_{\eta\eta}$, and $\det D^2 w_K\equiv1$.
+
+On $[-1,0]\times[0,1]$, $e^{-2\pi m}=1-r\le|1-q|<2$ gives
+$-1\le H_\xi<1+\frac{\log 2}{2\pi}<1.12$ and $|\nabla w_K|<2$. Substituting
+$dy_3=H_{\eta\eta}(0,\eta)\,d\eta$ and noting that
+$H_{\xi\eta}(0,\eta)=r\sin(2\pi m\eta)/|1-re^{2\pi im\eta}|^2$ changes sign
+precisely at the half-periods $\eta=\frac{k}{2m}$ ($0\le k\le 2m$), we obtain
+\begin{align*}
+  \int_0^1|w_{K,23}(0,y_3)|\,dy_3
+  &=\int_0^1|H_{\xi\eta}(0,\eta)|\,d\eta
+   =2m\Bigl(H_\xi\Bigl(0,\frac{1}{2m}\Bigr)-H_\xi(0,0)\Bigr)\\
+  &=\frac{1}{\pi}\log\frac{1+r}{1-r}>2m\ge 2K.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[Convex-envelope taming]\label{rem:taming}
+On the one-parameter tangent model $B_a(\eta):=H(0,\eta)+aH_\xi(0,\eta)$
+($a\in(0,1)$, $|H_\xi|\le M$, $H_\eta\in[0,1]$), let $C_a$ be the supremum of
+affine minorants of $B_a$ with slopes in $[0,1]$ and set
+$F_a:=(C_a-H(0,\cdot))/a$. Then $\|F_a\|_\infty\le M$,
+$\|F_a'\|_\infty\le1/a$, $\TV(F_a')\le2/a$, and $F_a'=H_{\xi\eta}(0,\cdot)$
+almost everywhere on the contact set $\mathcal{S}_a:=\{C_a=B_a\}$. Integrating
+by parts in $BV([0,1])$ (including both endpoints) gives
+$\int_0^1|F_a'|^2\,d\eta\le M(2\|F_a'\|_\infty+\TV(F_a'))\le4M/a$, whence
+Cauchy--Schwarz yields
+$\int_{\mathcal{S}_a}|H_{\xi\eta}(0,\eta)|\,d\eta\le 2\sqrt{M/a}\in L^1((0,1),da)$.
+\end{remark}
+
+\paragraph{Open problems.}
+Two natural questions remain open for a nonconvex bounded regular open
+polyhedron $V\subset\R^n$ ($n\ge3$) in the uniform-density regime. First, if
+the source $U\subset\R^n$ is required to be \emph{connected}---or
+\emph{convex}, such as a Euclidean ball---with equal constant densities
+$f=|U|^{-1}\ind_U$ and $g=|V|^{-1}\ind_V$, does one always have
+$\HH^{n-1}(\Sigma\cap U)<\infty$, or even a density-ratio bound
+$\HH^{n-1}(\Sigma\cap U)\le C(V,\Lambda/\lambda)\diam(U)^{n-1}$ under
+\eqref{eq:density-bounds}? Second, in Theorem~\ref{thm:uniform} the singular
+sheets $E_j$ accumulate on $\partial U$, so $\HH^{n-1}(S_{\bar u}\cap K)<\infty$
+on every compact $K\Subset U$; for equal constant (or positive smooth)
+densities on a general bounded open source $U$, does local interior finiteness
+$\HH^{n-1}(\Sigma\cap K)<\infty$ hold for every compact $K\Subset U$?
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{AAC92}
+G.~Alberti, L.~Ambrosio, and P.~Cannarsa.
+\emph{On the singularities of convex functions}.
+Manuscripta Math. \textbf{76} (1992), 421--435.
+
+\bibitem{Br91}
+Y.~Brenier.
+\emph{Polar factorization and monotone rearrangement of vector-valued functions}.
+Comm. Pure Appl. Math. \textbf{44} (1991), 375--417.
+
+\bibitem{Caf92}
+L.~A.~Caffarelli.
+\emph{The regularity of mappings with a convex potential}.
+J. Amer. Math. Soc. \textbf{5} (1992), 99--104.
+
+\bibitem{CLL26}
+S.~Chen, Y.~Li, and J.~Liu.
+\emph{Optimal (partial) transport to non-convex polygonal domains}.
+\arX{2311.15655v4}, 2026.
+
+\bibitem{CLLLW26}
+S.~Chen, Q.-R.~Li, Y.~Li, J.~Liu, and X.~Wu.
+\emph{Optimal transport to non-convex polyhedral domains}.
+\arX{2610.18756}, 2026.
+
+\bibitem{CL25}
+S.~Chen and J.~Liu.
+\emph{Regularity of singular set in optimal transportation}.
+Invent. Math. \textbf{242} (2025), 1--44.
+
+\bibitem{DPF14}
+G.~De~Philippis and A.~Figalli.
+\emph{The Monge--Amp\`ere equation and its link to optimal transportation}.
+Bull. Amer. Math. Soc. (N.S.) \textbf{51} (2014), 527--580.
+
+\bibitem{Fig10}
+A.~Figalli.
+\emph{Regularity properties of optimal maps between nonconvex domains in the plane}.
+Comm. Partial Differential Equations \textbf{35} (2010), 465--479.
+
+\bibitem{KM19}
+J.~Kitagawa and R.~J.~McCann.
+\emph{Free discontinuities in optimal transport}.
+Arch. Ration. Mech. Anal. \textbf{232} (2019), 1505--1541.
+
+\bibitem{McC95}
+R.~J.~McCann.
+\emph{Existence and uniqueness of monotone measure-preserving maps}.
+Duke Math. J. \textbf{80} (1995), 309--323.
+
+\bibitem{MR26}
+R.~J.~McCann and A.~Rakshit.
+\emph{Discontinuities in optimal transport between nonconvex domains}.
+\arX{2611.03950}, 2026.
+
+\bibitem{RS26}
+A.~Rakshit and A.~Sen.
+\emph{On the planar optimal transport problem}.
+\arX{2611.28490v2}, 2026.
+
+\bibitem{Roc70}
+R.~T.~Rockafellar.
+\emph{Convex Analysis}.
+Princeton Mathematical Series 28, Princeton University Press, Princeton, NJ, 1970.
+
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,8 @@ Public Lean 4 + Mathlib4 formalizations accompanying research preprints by **Dmi
   - **Core suite status:** 8 Lean source files, **303 explicit theorems**, **649 audited public declarations**, **0 errors**, **0 warnings**, **0 `sorry`**, **0 custom axioms** (strictly `propext`, `Classical.choice`, `Quot.sound`).
   - **Foundations program (`hls/HlsLean/Foundations/`):** systematically discharging classical 1958–2007 analytic prerequisites from Mathlib4 first principles.
 
+- **[`interesting-notes/`](interesting-notes/README.md)** — *Interesting Notes (Интересные заметки)*: 5 working mathematical notes and preprints (orthonormal Fourier restriction, signed fractional NLS bubbles, conformal Weyl/CLR, Wasserstein barycenters $N \ge 3$, and 3D McCann optimal transport).
+
 ## License
 
 MIT License (see [`LICENSE`](LICENSE)).

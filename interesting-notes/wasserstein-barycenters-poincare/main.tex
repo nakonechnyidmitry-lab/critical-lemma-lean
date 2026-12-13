@@ -1,0 +1,811 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,77,87}
+\definecolor{slate}{RGB}{68,86,101}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Unbounded Poincare and Talagrand constants of Wasserstein barycenters of strongly log-concave measures},
+  pdfauthor={Dmitry Nakonechnyi},
+  pdfsubject={Counterexamples and universal normal-coupling limits for Wasserstein barycenters under strong log-concavity}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small D. Nakonechnyi}
+\fancyhead[R]{\small\itshape Wasserstein barycenters of strongly log-concave measures}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ttwo}{\mathsf{T}_2}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Unbounded Poincar\'e and Talagrand constants\\[2pt]
+of Wasserstein barycenters of strongly log-concave measures\par}
+\vspace{12pt}
+{\large Dmitry Nakonechnyi\par}
+\vspace{6pt}
+{\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Han and Zhu proved that the quadratic Wasserstein geodesic between $\kappa_0$- and $\kappa_1$-strongly log-concave measures on $\R^n$ obeys the sharp Poincar\'e bound $\sqrt{C_P(\mu_t)}\le(1-t)\kappa_0^{-1/2}+t\kappa_1^{-1/2}$, and Gozlan, Malamut, and Waldspurger strengthened this to $\Ttwo(\mu_t)\le 2((1-t)\kappa_0^{-1/2}+t\kappa_1^{-1/2})^2$. In a subsequent preprint, Han and Zhu (arXiv:2611.40681v1, p.~99, citing an unpublished manuscript of Han, Xu, and Zhu available upon request) announced that $C_P$ can be arbitrarily large for equal-weight Wasserstein barycenters of three smooth $1$-strongly log-concave measures on $\R^2$. We give a self-contained, quantitative proof establishing explicit blow-up rates for $C_P$, $\Ttwo$, the logarithmic Sobolev constant $C_{\mathrm{LS}}$, and the Cheeger constant~$h$, together with a universal limit theorem. For every $0<\delta\le 10^{-6}$, we construct three centered, even, everywhere-positive densities $\mu_i=e^{-V_i}\,dx$ on $\R^2$ ($i=1,2,3$) with $V_i\in C^\infty(\R^2)$ satisfying $\frac{3}{2}I_2\preceq\nabla^2 V_i\preceq\Lambda(\delta)I_2$ globally on $\R^2$, where $\Lambda(\delta)=9\cdot 10^{20}\delta^{-16}$, whose unique equal-weight Wasserstein barycenter $\bar\mu$ satisfies $C_P(\bar\mu)\ge(560\,\delta)^{-1}\ge\Lambda(\delta)^{1/16}/12000$, $\Ttwo(\bar\mu)\ge 2C_P(\bar\mu)$, $C_{\mathrm{LS}}(\bar\mu)\ge C_P(\bar\mu)$, and $h(\bar\mu)\le 300\,\delta$. The blow-up extends to all $N\ge 3$, $n\ge 2$, arbitrary positive weights and curvatures, and pairwise distinct centered even inputs, and refutes the sufficiency of a common curvature-saturating Gaussian factor in Question~1.7 of Han and Zhu. Moreover, after a fixed invertible linear rescaling, every coupling of two standard one-dimensional Gaussians arises as a $W_2$-limit of equal-weight Wasserstein barycenters of three smooth, centered, $1$-strongly log-concave planar densities.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $\mathcal{P}_2(\R^n)$ be the space of Borel probability measures on $\R^n$ with finite second moment, equipped with the quadratic Wasserstein distance $W_2(\mu,\nu)$ given by
+\[
+ W_2^2(\mu,\nu):=\inf_{\pi\in\Pi(\mu,\nu)}\int_{\R^n\times\R^n}|x-y|^2\,d\pi(x,y),
+\]
+where $\Pi(\mu,\nu)$ is the set of couplings of $\mu$ and $\nu$ and $|\cdot|$ denotes the Euclidean norm. A probability measure $\mu$ on $\R^n$ is \emph{$\kappa$-strongly log-concave} ($\kappa>0$) if $d\mu=e^{-V}\,dx$ for a proper lower semicontinuous potential $V\colon\R^n\to(-\infty,+\infty]$ such that $V-\frac{\kappa}{2}|\cdot|^2$ is convex (i.e., $\nabla^2 V\succeq\kappa I_n$ when $V\in C^2$).
+
+For $\mu\in\mathcal{P}(\R^n)$, let $C_P(\mu),C_{\mathrm{LS}}(\mu),\Ttwo(\mu)\in[0,\infty]$ be its Poincar\'e, logarithmic Sobolev, and Talagrand constants (in the convention of~\cite{GMW}), namely the least constants $C,C_{\mathrm{LS}},K$ such that
+\begin{align*}
+ \Var_\mu(f)&\le C\int_{\R^n}|\nabla f|^2\,d\mu,
+ &
+ \Ent_\mu(f^2)&\le 2C_{\mathrm{LS}}\int_{\R^n}|\nabla f|^2\,d\mu
+ \qquad\forall f\in C_c^\infty(\R^n),\\
+ W_2^2(\mu,\nu)&\le K\,\Ent(\nu\mid\mu)
+ &&\qquad\forall\nu\in\mathcal{P}(\R^n),
+\end{align*}
+where $\Var_\mu(f):=\int(f-\int f\,d\mu)^2\,d\mu$, $\Ent_\mu(f^2):=\int f^2\log f^2\,d\mu-(\int f^2\,d\mu)\log(\int f^2\,d\mu)$, and $\Ent(\nu\mid\mu):=\int\log(d\nu/d\mu)\,d\nu$ if $\nu\ll\mu$ and $+\infty$ otherwise. Linearization yields $\Ttwo(\mu)\ge 2C_P(\mu)$ and $C_{\mathrm{LS}}(\mu)\ge C_P(\mu)$ for every $\mu\in\mathcal{P}_2(\R^n)$~\cite{OttoVillani,GozlanLeonard}. If $\mu$ is $\kappa$-strongly log-concave, then the Brascamp--Lieb inequality~\cite{BrascampLieb} gives $C_P(\mu)\le\kappa^{-1}$ and the Bakry--\'Emery and Talagrand--Otto--Villani theorems~\cite{OttoVillani} (see also~\cite{CorderoMcCannSchmuckenschlager,vonRenesseSturm,Sturm,LottVillani}) give $C_{\mathrm{LS}}(\mu)\le\kappa^{-1}$ and $\Ttwo(\mu)\le 2\kappa^{-1}$, with equality for $\mathcal{N}(0,\kappa^{-1}I_n)$.
+
+Although displacement interpolation does not preserve log-concavity---even the midpoint of uniform measures on two convex bodies can have nonconvex support~\cite{SantambrogioWang}---sharp curvature-based functional inequalities persist along $W_2$-geodesics. Answering a question of Aishwarya and Rotem~\cite{AishwaryaRotem}, Han and Zhu~\cite[Theorem~1.1]{HanZhu} proved that the $W_2$-geodesic $(\mu_t)_{t\in[0,1]}$ between $\kappa_0$- and $\kappa_1$-strongly log-concave measures on $\R^n$ satisfies
+\begin{equation}\label{eq:HZ-geodesic}
+ \sqrt{C_P(\mu_t)}\le \frac{1-t}{\sqrt{\kappa_0}}+\frac{t}{\sqrt{\kappa_1}},
+\end{equation}
+with equality at $t\in(0,1)$ if and only if the endpoints share a common-direction Gaussian factor of variances $\kappa_0^{-1}$ and $\kappa_1^{-1}$~\cite[Theorem~1.4]{HanZhu}. Gozlan, Malamut, and Waldspurger~\cite[Theorem~2.1]{GMW} strengthened~\eqref{eq:HZ-geodesic} to the sharp Talagrand bound
+\begin{equation}\label{eq:GMW-geodesic}
+ \Ttwo(\mu_t)\le 2\left(\frac{1-t}{\sqrt{\kappa_0}}+\frac{t}{\sqrt{\kappa_1}}\right)^2.
+\end{equation}
+
+Given $\mu_1,\dots,\mu_N\in\mathcal{P}_2(\R^n)$ and positive weights $\lambda_1,\dots,\lambda_N>0$ summing to~$1$, a \emph{quadratic Wasserstein barycenter}~\cite{AguehCarlier} is a minimizer $\bar\mu\in\mathcal{P}_2(\R^n)$ of
+\begin{equation}\label{eq:bary-obj}
+ \nu\longmapsto \sum_{i=1}^N \lambda_i W_2^2(\nu,\mu_i),
+\end{equation}
+which coincides with the $W_2$-geodesic at $t=\lambda_2$ when $N=2$ and is unique whenever at least one $\mu_i$ is absolutely continuous~\cite{AguehCarlier,GangboSwiech}. Han and Zhu~\cite[Question~1.7]{HanZhu} asked whether $\kappa_i$-strongly log-concave inputs satisfy
+\begin{equation}\label{eq:bary-conj}
+ \sqrt{C_P(\bar\mu)}\le \sum_{i=1}^N \frac{\lambda_i}{\sqrt{\kappa_i}}
+\end{equation}
+and whether equality is characterized by common-direction Gaussian factors with variances $\kappa_i^{-1}$. Ammari~\cite[Section~1.1, p.~6]{Ammari} noted that a barycentric extension of~\eqref{eq:HZ-geodesic}--\eqref{eq:GMW-geodesic} would also recover his multi-set Gaussian Brunn--Minkowski inequality~\cite[Theorem~1.5]{Ammari} via slicing.
+
+\paragraph{Priority and prior counterexamples.}
+In a subsequent preprint on transport stability and proximal maps, Han and Zhu~\cite[Section~11, p.~99]{HanZhuProx} announced---citing an unpublished manuscript of Han, Xu, and Zhu~\cite[Ref.~53]{HanZhuProx} (\cite{HanXuZhu}, available upon request)---that for equal-weight Wasserstein barycenters of three smooth $1$-strongly log-concave measures on $\R^2$, $C_P$ can be arbitrarily large (and that $C_{\mathrm{LS}}$ can already blow up along planar geodesics between two $1$-strongly log-concave endpoints). Because~\cite{HanXuZhu} has not been publicly posted, we cannot compare constructions or methods. The present paper provides a self-contained, publicly available, quantitative proof establishing explicit blow-up rates tied to a global potential Hessian ceiling $\Lambda(\delta)$ for $C_P(\bar\mu)$, $\Ttwo(\bar\mu)$ (via standard linearization), $C_{\mathrm{LS}}(\bar\mu)$, and the Cheeger constant $h(\bar\mu)$, together with a universal limit theorem showing that \emph{every} coupling of two standard Gaussians arises as a $W_2$-limit of rescaled equal-weight barycenters of three smooth $1$-strongly log-concave planar densities.
+
+Earlier published negative examples lie outside the strongly log-concave curvature regime: Santambrogio and Wang~\cite[Theorem~2]{SantambrogioWang} (revisited by Zobel and Munk~\cite[Example~5.3]{ZobelMunk}) exhibited a nonconvex midpoint support for uniform measures on two convex triangles, losing log-concavity and unimodality rather than connectedness or curvature-bounded spectral gaps; Malamut~\cite[Proposition~10.7]{Malamut2025} and Gozlan, Malamut, and Waldspurger~\cite[Section~5]{GMW} constructed disconnected interpolants with $C_P=\Ttwo=\infty$ from singular non-log-concave endpoints (which immediately extends to $N=3$ by repeating one endpoint); and Han and Zhu~\cite[Proposition~A.1]{HanZhu} ruled out replacing $\kappa_i^{-1/2}$ in~\eqref{eq:HZ-geodesic} by the actual endpoint constants $\sqrt{C_P(\mu_i)}$, without violating~\eqref{eq:HZ-geodesic}. Thus having $N\ge 3$ genuinely strongly log-concave inputs in dimension $n\ge 2$ is decisive.
+
+\begin{theorem}\label{thm:main}
+For every $0<\delta\le 10^{-6}$, there exist three centered, even, everywhere-positive probability densities $\mu_i=e^{-V_i}\,dx$ on $\R^2$ ($i=1,2,3$) with $V_i\in C^\infty(\R^2)$ satisfying
+\begin{equation}\label{eq:thm-hess}
+ \frac{3}{2}I_2\preceq\nabla^2 V_i(x)\preceq \Lambda(\delta)I_2
+ \qquad\text{for all }x\in\R^2,
+ \qquad \Lambda(\delta):=9\cdot 10^{20}\delta^{-16}
+\end{equation}
+(in particular, each $\mu_i$ is $1$-strongly log-concave with globally bounded potential Hessian), whose unique equal-weight quadratic Wasserstein barycenter $\bar\mu$ satisfies
+\begin{equation}\label{eq:main-bounds}
+ C_P(\bar\mu)\ge \frac{1}{560\,\delta}\ge \frac{\Lambda(\delta)^{1/16}}{12000},
+ \qquad
+ \Ttwo(\bar\mu)\ge 2C_P(\bar\mu)\ge \frac{1}{280\,\delta}\ge \frac{\Lambda(\delta)^{1/16}}{6000}.
+\end{equation}
+At $\delta=10^{-6}$ this yields $C_P(\bar\mu)\ge\frac{12500}{7}>1785$ and $\Ttwo(\bar\mu)\ge\frac{25000}{7}>3571$, and both constants diverge to $+\infty$ as $\delta\downarrow 0$.
+\end{theorem}
+
+Note that the upper Hessian bound $\Lambda(\delta)$ in~\eqref{eq:thm-hess} is uniform in $x\in\R^2$ for each fixed $\delta$, but diverges like $\delta^{-16}$ as $\delta\downarrow 0$; whether a single fixed smooth triple can satisfy $C_P(\bar\mu)=\infty$, or whether a finite bound holds at bounded condition number $\Lambda/\kappa$, remains open (Section~\ref{subsec:open}).
+
+\begin{theorem}\label{thm:extensions}
+\emph{(a)} For any $N\ge 3$, $n\ge 2$, positive weights $\lambda_1,\dots,\lambda_N$ summing to~$1$, curvatures $\kappa_1,\dots,\kappa_N>0$, and $M<\infty$, there exist pairwise distinct, centered, even, everywhere-positive $C^\infty$ probability densities $\tilde\mu_i=e^{-\tilde V_i}\,dx$ on $\R^n$ ($i=1,\dots,N$) with global bounds $\kappa_i I_n\preceq\nabla^2\tilde V_i\preceq\tilde\Lambda I_n$ whose unique weighted Wasserstein barycenter $\tilde{\bar\mu}$ obeys $C_P(\tilde{\bar\mu})>M$ and $\Ttwo(\tilde{\bar\mu})>2M$.
+
+\emph{(b)} For $0<\delta\le 10^{-6}$ and $\mu_i$ from Theorem~\ref{thm:main}, the measures $\hat\mu_i=\mu_i\otimes\mathcal{N}(0,1)$ on $\R^3$ ($i=1,2,3$) are smooth, centered, even, everywhere-positive densities whose maximal strong log-concavity constant is $\kappa_i=1$ and which share a curvature-saturating $\mathcal{N}(0,1)$ factor along $e_3$. Their unique equal-weight barycenter is $\bar\mu\otimes\mathcal{N}(0,1)$, which satisfies $C_P(\bar\mu\otimes\mathcal{N}(0,1))\ge C_P(\bar\mu)\ge(560\,\delta)^{-1}>1785$.
+\end{theorem}
+
+Beyond the single blow-up family in Theorem~\ref{thm:main}, the same multi-marginal mechanism produces arbitrary target correlations between standard Gaussian marginals in the $W_2$-limit.
+
+\begin{theorem}[Universal normal-coupling limits]\label{thm:universal}
+Let $\gamma:=\mathcal{N}(0,1)$ and define the fixed linear isomorphism $Q\colon\R^2\to\R^2$ by $Q(z_1,z_2):=3\sqrt{3}\bigl(z_1/\sqrt{2},\,z_2\bigr)$. For every coupling $\pi\in\Pi(\gamma,\gamma)$, there exists a sequence of triples $(\mu_{1,k},\mu_{2,k},\mu_{3,k})_{k\ge 1}$ of centered, everywhere-positive $C^\infty$ probability densities $\mu_{i,k}=e^{-V_{i,k}}\,dx$ on $\R^2$ satisfying $\frac{3}{2}I_2\preceq\nabla^2 V_{i,k}(x)\preceq\Lambda_k I_2$ for all $x\in\R^2$ (with $\Lambda_k<\infty$), whose unique equal-weight quadratic Wasserstein barycenters $\bar\mu_k$ satisfy
+\begin{equation}\label{eq:univ-limit}
+ W_2\bigl(Q_\#\bar\mu_k,\,\pi\bigr)\xrightarrow[k\to\infty]{} 0.
+\end{equation}
+If $\pi$ is centrally symmetric, i.e., $(-\id)_\#\pi=\pi$, then every $\mu_{i,k}$ can moreover be chosen even.
+\end{theorem}
+
+The two-endpoint theorems of~\cite{HanZhu,GMW} and the multi-set Gaussian Brunn--Minkowski theorem of~\cite{Ammari} are unaffected by Theorems~\ref{thm:main}--\ref{thm:universal}. None of our proofs assumes any regularity of $\bar\mu$ or of its Brenier maps.
+
+\subsection{Why geodesics, dimension one, Gaussians, and radial measures behave differently}\label{subsec:sharpness}
+
+Every natural restriction of $(N=3,n=2)$ or restriction to Gaussian or radial inputs restores the sharp bound~\eqref{eq:bary-conj} and its Talagrand counterpart, showing that a counterexample requires $N\ge 3$, $n\ge 2$, and inputs that are neither Gaussian nor radially symmetric.
+
+For $N=2$ and any $n\ge 1$,~\eqref{eq:HZ-geodesic} and~\eqref{eq:GMW-geodesic} hold by~\cite{HanZhu,GMW}. Structurally, the Brenier maps $T_i=\nabla\psi_i$ pushing $\bar\mu$ to $\mu_i$ obey $\sum_{i=1}^N\lambda_i\nabla\psi_i=\id$ $\bar\mu$-almost everywhere~\cite{AguehCarlier}, so wherever smooth their positive semidefinite Hessians $H_i=\nabla^2\psi_i$ satisfy $\sum_{i=1}^N\lambda_i H_i=I_n$. At $N=2$ this forces $H_2=\lambda_2^{-1}(I_n-\lambda_1 H_1)$, so $H_1$ and $H_2$ commute pointwise, whereas for $N\ge 3$ no commutation is forced.
+
+In dimension $n=1$, the bounds hold for every $N\ge 2$: comonotone rearrangement simultaneously maximizes all cross-terms $\E[X_i X_j]$ in $\E|\sum_i\lambda_i X_i|^2$, so the barycenter quantile function is $Q_{\bar\mu}=\sum_{i=1}^N\lambda_i Q_{\mu_i}$. Since $\sqrt{C_P}$ and $\sqrt{\Ttwo}$ are convex under quantile averaging on $\R$~\cite[Corollary~3.3 and Theorem~4.1]{GMW}, induction on $N$ yields $\sqrt{C_P(\bar\mu)}\le\sum_i\lambda_i\kappa_i^{-1/2}$ and $\sqrt{\Ttwo(\bar\mu)}\le\sqrt{2}\sum_i\lambda_i\kappa_i^{-1/2}$.
+
+Even for $N\ge 3$ and $n\ge 2$, both Gaussian inputs (with arbitrary non-commuting covariances) and radially symmetric inputs still satisfy the sharp bounds.
+
+\begin{proposition}[Gaussian inputs]\label{prop:gaussian}
+Let $\mu_i=\mathcal{N}(m_i,\Sigma_i)$ on $\R^n$ with $\Sigma_i\succ 0$ and $\Sigma_i^{-1}\succeq\kappa_i I_n$ ($i=1,\dots,N$). For any weights $\lambda_1,\dots,\lambda_N>0$ summing to~$1$, their unique Wasserstein barycenter $\bar\mu$ satisfies $\sqrt{C_P(\bar\mu)}\le\sum_{i=1}^N\lambda_i\kappa_i^{-1/2}$ and $\Ttwo(\bar\mu)=2C_P(\bar\mu)$.
+\end{proposition}
+
+\begin{proof}
+By~\cite[Proposition~4.2 and Theorem~6.1]{AguehCarlier}, $\bar\mu=\mathcal{N}(\bar m,\Sigma)$ with $\Sigma\succ 0$ and $\bar\mu=\Law(B)$ for $B=\sum_{i=1}^N\lambda_i X_i$ under an optimal coupling $(X_1,\dots,X_N)\in\Pi(\mu_1,\dots,\mu_N)$. For any unit vector $v\in\R^n$, Minkowski's inequality in $L^2$ gives
+\[
+ \langle v,\Sigma v\rangle^{1/2}
+ =\Bigl\|\sum_{i=1}^N\lambda_i\langle v,X_i-m_i\rangle\Bigr\|_2
+ \le \sum_{i=1}^N\lambda_i\langle v,\Sigma_i v\rangle^{1/2}
+ \le \sum_{i=1}^N\frac{\lambda_i}{\sqrt{\kappa_i}}.
+\]
+Taking the supremum over unit vectors $v$ yields $\sqrt{C_P(\bar\mu)}=\|\Sigma\|_{\mathrm{op}}^{1/2}\le\sum_{i=1}^N\lambda_i\kappa_i^{-1/2}$, and for $\mathcal{N}(\bar m,\Sigma)$ we have $\Ttwo(\bar\mu)=2\|\Sigma\|_{\mathrm{op}}=2C_P(\bar\mu)$.
+\end{proof}
+
+\begin{proposition}[Radially symmetric inputs]\label{prop:radial}
+Let $\mu_1,\dots,\mu_N$ be rotationally invariant $\kappa_i$-strongly log-concave probability measures on $\R^n$ with positive weights $\lambda_1,\dots,\lambda_N$ summing to~$1$, and set $L:=\sum_{i=1}^N\lambda_i\kappa_i^{-1/2}$. Their unique quadratic Wasserstein barycenter $\bar\mu$ satisfies $C_P(\bar\mu)\le L^2$, $C_{\mathrm{LS}}(\bar\mu)\le L^2$, and $\Ttwo(\bar\mu)\le 2L^2$.
+\end{proposition}
+
+\begin{proof}
+Let $\gamma_n:=\mathcal{N}(0,I_n)$, let $\rho_0$ and $\rho_i$ be the radial laws of $|Z|$ ($Z\sim\gamma_n$) and $|X_i|$ ($X_i\sim\mu_i$), and let $g_i\colon(0,\infty)\to[0,\infty)$ be the nondecreasing monotone map pushing $\rho_0$ to $\rho_i$. Setting $G_i(r):=\int_0^r g_i(s)\,ds$, the convex potential $x\mapsto G_i(|x|)$ has gradient $T_i(x):=g_i(|x|)\,x/|x|$ ($\gamma_n$-a.e.), which pushes $\gamma_n$ forward to $\mu_i$ by rotational invariance and is therefore the unique Brenier map from $\gamma_n$ to $\mu_i$. By Caffarelli's contraction theorem~\cite{Caffarelli2000}, each $T_i$ is $\kappa_i^{-1/2}$-Lipschitz.
+
+For any coupling $(X_1,\dots,X_N)\in\Pi(\mu_1,\dots,\mu_N)$ and any $i\ne j$, Cauchy--Schwarz and the one-dimensional comonotone rearrangement inequality give $\E\langle X_i,X_j\rangle\le\E[|X_i|\,|X_j|]\le\E[g_i(|Z|)\,g_j(|Z|)]$, with simultaneous equality for all pairs at $(T_1(Z),\dots,T_N(Z))$. Hence this coupling maximizes $\E|\sum_{i=1}^N\lambda_i X_i|^2$, so $\bar\mu=\bar T_\#\gamma_n$ for the $L$-Lipschitz map $\bar T:=\sum_{i=1}^N\lambda_i T_i$~\cite{AguehCarlier}. For any $\nu\ll\bar\mu$ with density $h=d\nu/d\bar\mu$, the measure $d\tilde\nu:=(h\circ\bar T)\,d\gamma_n$ satisfies $\bar T_\#\tilde\nu=\nu$ and $\Ent(\tilde\nu\mid\gamma_n)=\Ent(\nu\mid\bar\mu)$. Pushing forward an optimal coupling of $(\tilde\nu,\gamma_n)$ by $\bar T$ and applying Talagrand's inequality for $\gamma_n$ yields
+\[
+ W_2^2(\nu,\bar\mu)\le L^2 W_2^2(\tilde\nu,\gamma_n)\le 2L^2\Ent(\tilde\nu\mid\gamma_n)=2L^2\Ent(\nu\mid\bar\mu),
+\]
+so $\Ttwo(\bar\mu)\le 2L^2$, and linearization gives $C_P(\bar\mu)\le L^2$. Similarly, for $f\in C_c^\infty(\R^n)$, Gross's log-Sobolev inequality for $\gamma_n$ applied to the Lipschitz function $f\circ\bar T$ (with $|\nabla(f\circ\bar T)|\le L(|\nabla f|\circ\bar T)$ a.e.) gives $C_{\mathrm{LS}}(\bar\mu)\le L^2$.
+\end{proof}
+
+\subsection{The multi-marginal switching mechanism}\label{subsec:idea}
+
+We place three thin planar measures $\mu_1,\mu_2,\mu_3$ of transverse width $\varepsilon$ along an explicit two-dimensional frame $b_1,b_2,b_3$ satisfying $b_3=b_1+tb_2$ and $\sum_{i=1}^3 b_i b_i^\top=3I_2$, where $t=10^{-3}\delta^3\ll 1$ and $\varepsilon=10^{-4}t^2\delta^2\ll t^2$. Along their long axes, $\mu_1$ and $\mu_2$ carry standard Gaussians $U,W\sim\mathcal{N}(0,1)$, whereas $\mu_3$ carries the marginal law $f\,dx$ of $R_*=U_*+tW_*$ under a witness coupling in which $W_*\in\{+U_*,-U_*\}$ switches branch with a smooth probability $p(U_*)$ across $\bigl||U_*|-1\bigr|\le\delta$ ($p=1$ on $|u|\le 1-\delta$, $p=0$ on $|u|\ge 1+\delta$). Because $t=10^{-3}\delta^3$, $f$ perturbs a Gaussian by $O(t/\delta^3)$ in $C^2$, keeping $(-\log f)''\in[1/2,2]$ globally on $\R$ and $\frac{3}{2}I_2\preceq\nabla^2 V_i\preceq 9\varepsilon^{-2}I_2$ on $\R^2$.
+
+In the three-marginal barycenter problem, projecting $r=(U,W,R)^\top$ orthogonally onto $k^\perp$ for $k=(-1,-t,1)^\top$ penalizes the residual $d:=R-U-tW$ quadratically. Expanding $\E|B/c|^2$ in $L^2$ and comparing against the witness coupling controls $\E[d^2]$ by $O(\varepsilon)$ for every optimal coupling---without assuming any independence across inputs---forcing $\|d\|_2<4\sqrt{\varepsilon}=4\cdot 10^{-2}\,t\delta\ll t$. Consequently, the $O(t)$ outward/inward marginal shift of $R$ relative to $U$ cannot be absorbed into $d$: testing this marginal balance against $F(u)=\min\{u^2/2,1-u^2/2\}$ forces $\E|W-T(U)|^2\le 4.08\,\delta$ for the discontinuous involution $T(u)=u\mathbf{1}_{\{|u|\le 1\}}-u\mathbf{1}_{\{|u|>1\}}$. A fixed linear map $Q$ approximately recovers $(U,W)$ from $B=\frac{1}{3}(X_1+X_2+X_3)$ up to $O(t+\sqrt{\varepsilon})$ in $L^2$, so the linear coordinate $\ell(B)\approx\frac{1}{2}(U-W)$ concentrates near $Z_0:=U\mathbf{1}_{\{|U|>1\}}$. Composing $\ell$ with an explicit odd $C^{1,1}$ quadratic spline $\psi$ yields a test function with $\Var_{\bar\mu}(g)>0.297$ and $\int|\nabla g|^2\,d\bar\mu<166\,\delta$ directly in $L^2$, without Markov cutoffs. For Theorem~\ref{thm:universal}, replacing $f$ by the pushforward of $\gamma$ under a small smooth diffeomorphism $S_j=\id+t_j m_j$ with $m_j\to T$ in $L^2(\gamma)$ realizes every $\gamma$-preserving map $T$, and quantile-bin translations approximate arbitrary couplings $\pi\in\Pi(\gamma,\gamma)$ in $W_2$.
+
+Section~\ref{sec:scalar} constructs $p$ and $f$; Section~\ref{sec:planar} introduces the explicit $k^\perp$ frame and proves the $L^2$ residual bound and coupling rigidity; Section~\ref{sec:rayleigh} proves Theorem~\ref{thm:main}; Section~\ref{sec:universal} proves Theorem~\ref{thm:universal}; Section~\ref{sec:extensions} proves Theorem~\ref{thm:extensions}; and Section~\ref{sec:obstructions} collects consequences, obstructions, and open directions.
+
+\section{The smooth scalar switch and its curvature}\label{sec:scalar}
+
+Write $\phi(x):=(2\pi)^{-1/2}e^{-x^2/2}$ and $\phi_s(x):=s^{-1}\phi(x/s)$ ($s>0$). Throughout Sections~\ref{sec:scalar}--\ref{sec:rayleigh} and Section~\ref{sec:obstructions}, fix
+\begin{equation}\label{eq:params}
+\begin{gathered}
+ 0<\delta\le 10^{-6},
+ \qquad t:=10^{-3}\delta^3,
+ \qquad \varepsilon:=10^{-4}t^2\delta^2=10^{-10}\delta^8,\\
+ c:=\frac{1}{3},
+ \qquad a:=1-t,
+ \qquad b:=1+t.
+\end{gathered}
+\end{equation}
+Let $u_{\delta/4}:=\frac{2}{\delta}\mathbf{1}_{[-\delta/4,\delta/4]}$ and let $\eta\in C_c^\infty(\R)$ be a fixed even probability density supported in $[-\delta/4,\delta/4]$ (e.g., a normalized rescaling of $\exp(-1/(1-x^2))\mathbf{1}_{\{|x|<1\}}$). Define the smooth switch
+\begin{equation}\label{eq:def-p}
+ p:=\mathbf{1}_{[-1,1]}*u_{\delta/4}*u_{\delta/4}*u_{\delta/4}*\eta.
+\end{equation}
+Define a \emph{witness coupling} by taking $U_*\sim\mathcal{N}(0,1)$ and, conditionally on $U_*$, setting $W_*=U_*$ with probability $p(U_*)$ and $W_*=-U_*$ with probability $1-p(U_*)$. By evenness of $p$, $W_*\sim\mathcal{N}(0,1)$. Changing variables in $R_*:=U_*+tW_*$ gives its density
+\begin{equation}\label{eq:def-f}
+ f(x):=\phi_b(x)\,p(x/b)+\phi_a(x)\bigl(1-p(x/a)\bigr),
+ \qquad x\in\R.
+\end{equation}
+Only the three separate marginals $\mathcal{N}(0,1)$, $\mathcal{N}(0,1)$, and $f\,dx$ are supplied to the barycenter problem.
+
+\begin{lemma}\label{lem:scalar}
+Under~\eqref{eq:params}, the functions $p$ in~\eqref{eq:def-p} and $f$ in~\eqref{eq:def-f} satisfy:
+\begin{enumerate}
+\item[(i)] $p\in C^\infty(\R)$ is even, $0\le p\le 1$, $p(u)=1$ on $|u|\le 1-\delta$, $p(u)=0$ on $|u|\ge 1+\delta$, and
+\begin{equation}\label{eq:p-deriv}
+ \|p^{(j)}\|_\infty\le \left(\frac{4}{\delta}\right)^j
+ \qquad (j=1,2,3).
+\end{equation}
+\item[(ii)] $f\in C^\infty(\R)$ is an even, centered, everywhere-positive probability density with $f(x)=\phi_a(x)$ for $|x|\ge(1+\delta)b$, and
+\begin{equation}\label{eq:f-curv}
+ \frac{1}{2}\le (-\log f)''(x)\le 2
+ \qquad\text{for all }x\in\R.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $u_{\delta/4}^{*3}*\eta$ is an even $C_c^\infty$ probability density supported in $[-\delta,\delta]$, $p$ is even, $C^\infty$, $0\le p\le 1$, equal to $1$ on $|u|\le 1-\delta$, and $0$ on $|u|\ge 1+\delta$. Setting $g_0:=\mathbf{1}_{[-1,1]}*\eta\in C^\infty(\R)$ ($\|g_0\|_\infty\le 1$) and $g_k:=g_{k-1}*u_{\delta/4}$ ($k=1,2,3$), the fundamental theorem of calculus gives $(g*u_{\delta/4})'(x)=\frac{2}{\delta}[g(x+\delta/4)-g(x-\delta/4)]$ and hence $\|(g*u_{\delta/4})'\|_\infty\le(4/\delta)\|g\|_\infty$. Differentiating one $u_{\delta/4}$ factor at a time gives $\|g_k^{(k)}\|_\infty\le(4/\delta)^k$, and convolving with the remaining probability factors preserves the supremum norm, yielding~\eqref{eq:p-deriv}.
+
+(ii) Smoothness, evenness, centering, and normalization of $f$ are immediate from~\eqref{eq:def-f} and $R_*$. For $|x|\ge(1+\delta)b$, we have $|x/a|>|x/b|\ge 1+\delta$, so $p(x/b)=p(x/a)=0$, $f(x)=\phi_a(x)>0$, and $(-\log f)''(x)=a^{-2}\in(1,2)$.
+
+On $|x|\le(1+\delta)b$, note that $(1+\delta)b<1.01$ and $t\le 10^{-21}$. Write $f=\phi_a(1+D)$ with
+\[
+ D(x):=\rho(x)p(x/b)-p(x/a),
+ \qquad \rho(x):=\frac{a}{b}\exp\Bigl(\frac{1}{2}\Delta x^2\Bigr),
+ \qquad \Delta:=a^{-2}-b^{-2}=\frac{4t}{(1-t^2)^2}.
+\]
+Then $4t\le\Delta\le 5t$, $0\le\frac{1}{2}\Delta x^2\le 3t$, $e^{3t}\le 1+4t$, and $1-2t\le a/b\le 1$, giving
+\[
+ \rho\le 2,\qquad |\rho-1|\le 6t,\qquad |\rho'|=|\Delta x\rho|\le 11t,\qquad |\rho''|=|(\Delta+\Delta^2 x^2)\rho|\le 11t,
+\]
+together with $|x/b-x/a|=|x|\frac{2t}{1-t^2}<2.1t$, $|\rho b^{-1}-a^{-1}|=|(\rho-1)b^{-1}-\frac{2t}{1-t^2}|<9t$, $|\rho b^{-2}-a^{-2}|=|(\rho-1)b^{-2}-\Delta|\le 11t$, and $a^{-1}|x/b-x/a|<a^{-2}|x/b-x/a|<2.2t$. Expanding
+\begin{align*}
+ D(x)&=(\rho(x)-1)p(x/b)+\bigl(p(x/b)-p(x/a)\bigr),\\
+ D'(x)&=\rho'(x)p(x/b)+\bigl(\rho(x)b^{-1}-a^{-1}\bigr)p'(x/b)+a^{-1}\bigl(p'(x/b)-p'(x/a)\bigr),\\
+ D''(x)&=\rho''(x)p(x/b)+2\rho'(x)b^{-1}p'(x/b)+\bigl(\rho(x)b^{-2}-a^{-2}\bigr)p''(x/b)+a^{-2}\bigl(p''(x/b)-p''(x/a)\bigr),
+\end{align*}
+the mean value theorem and~\eqref{eq:p-deriv} give, for $|x|\le(1+\delta)b$,
+\begin{align*}
+ |D(x)|&\le 6t+2.1t\cdot\frac{4}{\delta}<10\frac{t}{\delta}=10^{-2}\delta^2<10^{-10},\\
+ |D'(x)|&\le 11t+9t\cdot\frac{4}{\delta}+2.2t\cdot\frac{16}{\delta^2}<40\frac{t}{\delta^2}=4\cdot 10^{-2}\delta<10^{-6},\\
+ |D''(x)|&\le 11t+22t\cdot\frac{4}{\delta}+11t\cdot\frac{16}{\delta^2}+2.2t\cdot\frac{64}{\delta^3}<150\frac{t}{\delta^3}=0.15<\frac{1}{4}.
+\end{align*}
+Hence $1+D>3/4>0$ on $[-(1+\delta)b,(1+\delta)b]$, so $f>0$ on $\R$ and
+\[
+ (-\log f)''=a^{-2}-\frac{D''}{1+D}+\frac{(D')^2}{(1+D)^2}
+\]
+satisfies $(-\log f)''\ge 1-\frac{1/4}{3/4}=\frac{2}{3}>\frac{1}{2}$ and $(-\log f)''\le 1.01+\frac{1/4}{3/4}+\frac{10^{-12}}{9/16}<2$, proving~\eqref{eq:f-curv}.
+\end{proof}
+
+\section{The \texorpdfstring{$k^\perp$}{k-perp} frame, \texorpdfstring{$L^2$}{L2} residual bound, and coupling rigidity}\label{sec:planar}
+
+We formulate the planar frame and $L^2$ projection bound for general $0<t\le 1$ and $0<\varepsilon\le\frac{1}{2}$ so that both Theorem~\ref{thm:main} and Theorem~\ref{thm:universal} use the same construction.
+
+Given $0<t\le 1$, set $k:=(-1,-t,1)^\top\in\R^3$ ($|k|^2=2+t^2$) and take the orthonormal basis of $k^\perp$ given by
+\[
+ q_1:=\frac{1}{\sqrt{2}}(1,0,1)^\top,
+ \qquad
+ q_2:=\frac{1}{\sqrt{2(2+t^2)}}(-t,2,t)^\top.
+\]
+Let $A:=\binom{q_1^\top}{q_2^\top}\in\R^{2\times 3}$, and define $b_1,b_2,b_3\in\R^2$ as the columns of $\sqrt{3}\,A$:
+\begin{equation}\label{eq:frame}
+ b_1:=\sqrt{\frac{3}{2}}\begin{pmatrix}1\\ -\dfrac{t}{\sqrt{2+t^2}}\end{pmatrix},
+ \qquad
+ b_2:=\begin{pmatrix}0\\ \sqrt{\dfrac{6}{2+t^2}}\end{pmatrix},
+ \qquad
+ b_3:=\sqrt{\frac{3}{2}}\begin{pmatrix}1\\ \dfrac{t}{\sqrt{2+t^2}}\end{pmatrix}.
+\end{equation}
+Then $AA^\top=I_2$, $Ak=0$, $b_3=b_1+tb_2$, $\sum_{i=1}^3 b_i b_i^\top=3I_2$, and since $0<t\le 1$,
+\begin{equation}\label{eq:b-norms}
+ \frac{3}{2}<|b_1|^2=|b_3|^2=\frac{3(1+t^2)}{2+t^2}\le 2,
+ \qquad
+ 2\le |b_2|^2=\frac{6}{2+t^2}<3.
+\end{equation}
+Choose unit vectors $n_i\perp b_i$ ($i=1,2,3$). Given $0<\varepsilon\le\frac{1}{2}$, $c=\frac{1}{3}$, and three one-dimensional smooth, centered, everywhere-positive probability densities $\rho_1=\rho_2=\phi$ and $\rho_3$ satisfying $\frac{1}{2}\le(-\log\rho_3)''\le 2$ globally on $\R$, let $r_i\sim\rho_i\,dx$ and define
+\begin{equation}\label{eq:def-mu}
+ \mu_i:=\Law\bigl[c(b_i r_i+\varepsilon n_i G_i)\bigr],
+ \qquad i=1,2,3,
+\end{equation}
+where within each input $i$, $G_i\sim\mathcal{N}(0,1)$ is independent of $r_i$. In the orthonormal basis $\{b_i/|b_i|,n_i\}$, $\mu_i=e^{-V_i}\,dx$ is a product of smooth, centered, everywhere-positive densities (and even whenever $\rho_3$ is even). By~\eqref{eq:b-norms}, $c^2|b_i|^2\in(\frac{1}{6},\frac{1}{3})$, so along $b_i/|b_i|$ the second derivative of $V_i$ lies in $[\frac{1/2}{1/3},\frac{2}{1/6}]=[\frac{3}{2},12]$, while along $n_i$ it equals $(c\varepsilon)^{-2}=9\varepsilon^{-2}\ge 36>12$. Hence
+\begin{equation}\label{eq:hessian-bounds}
+ \frac{3}{2}I_2\preceq \nabla^2 V_i(x)\preceq 9\varepsilon^{-2}I_2
+ \qquad\text{for all }x\in\R^2\text{ and }i=1,2,3.
+\end{equation}
+Under~\eqref{eq:params}, $\rho_3=f$ satisfies~\eqref{eq:f-curv} by Lemma~\ref{lem:scalar}(ii), and $9\varepsilon^{-2}=9\cdot 10^{20}\delta^{-16}=\Lambda(\delta)$, giving~\eqref{eq:thm-hess}.
+
+\subsection{Multi-marginal characterization and \texorpdfstring{$L^2$}{L2} residual bound}\label{subsec:dual}
+
+For any coupling $(X_1,X_2,X_3)\in\Pi(\mu_1,\mu_2,\mu_3)$ and any $Z\sim\nu\in\mathcal{P}_2(\R^2)$ on the same probability space, setting $B:=\frac{1}{3}(X_1+X_2+X_3)$ yields $\frac{1}{3}\sum_{i=1}^3|X_i-Z|^2=\frac{1}{3}\sum_{i=1}^3|X_i|^2-|B|^2+|B-Z|^2$. Taking $Z=B$ bounds~\eqref{eq:bary-obj} from above, while gluing optimal couplings $\pi_i\in\Pi(\nu,\mu_i)$ conditionally on $Z\sim\nu$ gives the matching lower bound. Thus $\bar\mu$ is an equal-weight barycenter of $\mu_1,\mu_2,\mu_3$ if and only if $\bar\mu=\Law(B)$ for a coupling maximizing $\E|B|^2$; absolute continuity of $\mu_i$ ensures uniqueness of $\bar\mu$~\cite{AguehCarlier,GangboSwiech}, though all estimates below apply to every optimal coupling.
+
+In any coupling $(X_1,X_2,X_3)\in\Pi(\mu_1,\mu_2,\mu_3)$, each $X_i$ deterministically recovers its coordinates $r_i=\langle X_i,b_i\rangle/(c|b_i|^2)$ and $G_i=\langle X_i,n_i\rangle/(c\varepsilon)$, so $X_i=c(b_i r_i+\varepsilon n_i G_i)$; no independence between $(r_i,G_i)$ and $(r_j,G_j)$ for $i\ne j$ is assumed. Write $r=(U,W,R)^\top:=(r_1,r_2,r_3)^\top$, $\|\cdot\|_2:=(\E|\cdot|^2)^{1/2}$, and
+\begin{equation}\label{eq:Lr-H-d}
+\begin{gathered}
+ Lr:=\frac{1}{3}\sum_{i=1}^3 b_i r_i=\frac{1}{\sqrt{3}}Ar,
+ \qquad H:=\frac{1}{3}\sum_{i=1}^3 n_i G_i,\\
+ B=c(Lr+\varepsilon H),
+ \qquad d:=R-U-tW=k^\top r.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}[$L^2$ projection and residual bound]\label{lem:dual}
+Let $0<t\le 1$, $0<\varepsilon\le\frac{1}{2}$, and $J:=\frac{1}{3}\E[U^2+W^2+R^2]$ (which depends only on the marginals).
+\begin{enumerate}
+\item[(i)] For every coupling $(X_1,X_2,X_3)\in\Pi(\mu_1,\mu_2,\mu_3)$,
+\begin{equation}\label{eq:Lr-id}
+ |Lr|^2=\frac{1}{3}\Bigl(|r|^2-\frac{d^2}{2+t^2}\Bigr)
+ \qquad\text{pointwise,}\qquad
+ \E|Lr|^2=J-\frac{\E[d^2]}{3(2+t^2)}\le J.
+\end{equation}
+\item[(ii)] Let $(X_1^*,X_2^*,X_3^*)\in\Pi(\mu_1,\mu_2,\mu_3)$ be any comparison coupling whose transverse noises $(G_1^*,G_2^*,G_3^*)$ are i.i.d.\ $\mathcal{N}(0,1)$ independent of $r_*=(U_*,W_*,R_*)$, with residual $d_*:=k^\top r_*$. Then every coupling $(X_1,X_2,X_3)\in\Pi(\mu_1,\mu_2,\mu_3)$ with $\E|B|^2\ge\E|B_*|^2$ (in particular, every optimal coupling) satisfies
+\begin{equation}\label{eq:d-general}
+ \E[d^2]\le \E[d_*^2]+6(2+t^2)\Bigl(\sqrt{J}\,\varepsilon+\frac{1}{3}\varepsilon^2\Bigr).
+\end{equation}
+\item[(iii)] Under~\eqref{eq:params} with $\rho_3=f$ from~\eqref{eq:def-f}, every optimal coupling satisfies
+\begin{equation}\label{eq:d-bound}
+ \E[d^2]<13\varepsilon,
+ \qquad \|d\|_2<3.61\sqrt{\varepsilon}=3.61\cdot 10^{-2}\,t\delta.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $AA^\top=I_2$ and $\ker(A)=\operatorname{span}\{k\}$, $I_3-A^\top A=k k^\top/(2+t^2)$ is the orthogonal projection onto $\ker(A)$. As $Lr=\frac{1}{\sqrt{3}}Ar$ and $k^\top r=d$, we have $|Lr|^2=\frac{1}{3}|Ar|^2=\frac{1}{3}(|r|^2-d^2/(2+t^2))$, and taking expectations gives~\eqref{eq:Lr-id}.
+
+(ii) By Minkowski's inequality in $L^2$ (with no independence assumed across $i$), $\|H\|_2\le\frac{1}{3}\sum_{i=1}^3\|n_i G_i\|_2=1$. Expanding $B/c=Lr+\varepsilon H$ and applying Cauchy--Schwarz together with~\eqref{eq:Lr-id} yields
+\[
+ \E|B/c|^2
+ =\E|Lr|^2+2\varepsilon\,\E\langle Lr,H\rangle+\varepsilon^2\E|H|^2
+ \le J-\frac{\E[d^2]}{3(2+t^2)}+2\varepsilon\sqrt{J}+\varepsilon^2.
+\]
+In the comparison coupling, independence gives $\E\langle Lr_*,H_*\rangle=0$ and $\E|H_*|^2=\frac{1}{3}$, so $\E|B_*/c|^2=J-\frac{\E[d_*^2]}{3(2+t^2)}+\frac{1}{3}\varepsilon^2$. Comparing $\E|B/c|^2\ge\E|B_*/c|^2$ and multiplying by $3(2+t^2)$ yields~\eqref{eq:d-general}.
+
+(iii) Pairing $(U_*,W_*,R_*)$ from Section~\ref{sec:scalar} with i.i.d.\ standard Gaussians $(G_1^*,G_2^*,G_3^*)$ independent of $(U_*,W_*,R_*)$ gives $d_*=0$. Moreover, $|R_*|\le(1+t)|U_*|$ pointwise, so $J\le\frac{2+(1+t)^2}{3}<1.01$. Since $t\le 10^{-21}$ and $\varepsilon\le 10^{-58}$,~\eqref{eq:d-general} gives $\E[d^2]\le 6(2+t^2)(\sqrt{1.01}+\varepsilon/3)\varepsilon<13\varepsilon$, and $\sqrt{13}<3.61$ gives~\eqref{eq:d-bound}.
+\end{proof}
+
+\subsection{Coupling rigidity}\label{subsec:rigidity}
+
+We now show that~\eqref{eq:d-bound} and the prescribed marginal $f$ of $R$ pin $W$ in $L^2$ to the discontinuous involution
+\begin{equation}\label{eq:def-T-F}
+ T(u):=\begin{cases} u, & |u|\le 1,\\ -u, & |u|>1,\end{cases}
+ \qquad
+ F(u):=\min\left\{\frac{u^2}{2},\,1-\frac{u^2}{2}\right\}.
+\end{equation}
+
+\begin{proposition}[Coupling rigidity]\label{prop:rigidity}
+Under~\eqref{eq:params} with $\rho_3=f$ from~\eqref{eq:def-f}, every optimal coupling $(X_1,X_2,X_3)\in\Pi(\mu_1,\mu_2,\mu_3)$ maximizing $\E|B|^2$ satisfies
+\begin{equation}\label{eq:rigidity}
+ \E\bigl|W-T(U)\bigr|^2<4.075\,\delta.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For all $u,z\in\R$,
+\begin{equation}\label{eq:F-upper}
+ F(u+z)\le F(u)+T(u)z+\frac{1}{2}z^2.
+\end{equation}
+Indeed, if $|u|\le 1$ then $F(u+z)\le\frac{1}{2}(u+z)^2=F(u)+uz+\frac{1}{2}z^2$, while if $|u|>1$ then $F(u+z)\le 1-\frac{1}{2}(u+z)^2=F(u)-uz-\frac{1}{2}z^2\le F(u)+T(u)z+\frac{1}{2}z^2$.
+
+First evaluate $\E[F(R)-F(U)]$ in the witness coupling $(U_*,W_*,R_*)$, as this expectation depends only on the separate marginals of $R$ and $U$. Set $A:=\bigl\{\bigl||U_*|-1\bigr|\le\delta\bigr\}$. Outside $A$, $W_*=T(U_*)$ by Lemma~\ref{lem:scalar}(i), and since $t=10^{-3}\delta^3<\delta/2$, we have $(1+t)(1-\delta)<1$ and $(1-t)(1+\delta)>1$, so $R_*=U_*+tT(U_*)$ stays on the same side of $|u|=1$ as $U_*$. Thus on $A^c$, $F(R_*)-F(U_*)$ equals $(t+\frac{1}{2}t^2)U_*^2$ for $|U_*|<1-\delta$ and $(t-\frac{1}{2}t^2)U_*^2$ for $|U_*|>1+\delta$, hence is at least $(t-\frac{1}{2}t^2)U_*^2$. On $A$, $R_*=(1\pm t)U_*$, and since $s\mapsto\min\{s,1-s\}$ is $1$-Lipschitz,
+\[
+ |F(R_*)-F(U_*)|\le \frac{1}{2}|R_*^2-U_*^2|\le \Bigl(t+\frac{1}{2}t^2\Bigr)U_*^2,
+\]
+so $F(R_*)-F(U_*)\ge(t-\frac{1}{2}t^2)U_*^2-2tU_*^2$ on $A$. Now $u\mapsto u^2\phi(u)$ is even and increasing on $[0,\sqrt{2}]$, and $1+\delta\le 1+10^{-6}<\sqrt{2}$; since $16(1+\delta)^4<17<2\pi e<2\pi e^{(1+\delta)^2}$, we have $u^2\phi(u)\le(1+\delta)^2\phi(1+\delta)<\frac{1}{4}$ on $A$, whence $\E[U_*^2\mathbf{1}_A]<\operatorname{Leb}(A)\cdot\frac{1}{4}=\delta$. Integrating over $\R$ yields
+\begin{equation}\label{eq:F-lower}
+ \E[F(R)-F(U)]=\E[F(R_*)-F(U_*)]\ge t-\frac{1}{2}t^2-2t\delta.
+\end{equation}
+
+In any optimal coupling, apply~\eqref{eq:F-upper} directly at $u=U$ and $z=R-U=tW+d$:
+\[
+ F(R)-F(U)\le t\,T(U)W+T(U)d+\frac{1}{2}t^2 W^2+tWd+\frac{1}{2}d^2.
+\]
+Taking expectations and using $\|T(U)\|_2=\|W\|_2=1$ and Cauchy--Schwarz gives
+\[
+ \E[F(R)-F(U)]\le t\,\E[T(U)W]+\frac{1}{2}t^2+(1+t)\|d\|_2+\frac{1}{2}\|d\|_2^2.
+\]
+Comparing with~\eqref{eq:F-lower}, dividing by $t$, multiplying by $2$, and using~\eqref{eq:d-bound} together with $t=10^{-3}\delta^3\le 10^{-21}$ gives
+\[
+ \E\bigl|W-T(U)\bigr|^2
+ =2\bigl(1-\E[T(U)W]\bigr)
+ \le 4\delta+2t+2(1+t)\frac{\|d\|_2}{t}+\frac{\|d\|_2^2}{t}
+ <4.075\,\delta. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The scale separation $\varepsilon\ll t^2$ in~\eqref{eq:params} is used directly in Proposition~\ref{prop:rigidity}: the marginal signal in~\eqref{eq:F-lower} is of order~$t$, while Lemma~\ref{lem:dual} bounds $\|d\|_2$ by $O(\sqrt{\varepsilon})$.
+\end{remark}
+
+\section{Quadratic spline test and proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1}}\label{sec:rayleigh}
+
+Substituting $R=U+tW+d$ into $Ar=(q_1^\top r,q_2^\top r)^\top$ cancels the $\pm tU$ terms in $q_2^\top r$ and gives
+\begin{equation}\label{eq:Ar-coord}
+ Ar=
+ \begin{pmatrix}
+  \sqrt{2}\,U+\dfrac{tW+d}{\sqrt{2}}\\[6pt]
+  \sqrt{1+\dfrac{t^2}{2}}\,W+\dfrac{td}{\sqrt{2(2+t^2)}}
+ \end{pmatrix}.
+\end{equation}
+Recall $Q(z_1,z_2)=3\sqrt{3}(z_1/\sqrt{2},z_2)$ from Theorem~\ref{thm:universal}. Since $3\sqrt{3}\,B=Ar+\sqrt{3}\,\varepsilon H$ by~\eqref{eq:Lr-H-d},
+\begin{equation}\label{eq:QB-err}
+ Q(B)-\begin{pmatrix}U\\ W\end{pmatrix}
+ =\begin{pmatrix}
+   \dfrac{tW+d}{2}\\[6pt]
+   \Bigl(\sqrt{1+\dfrac{t^2}{2}}-1\Bigr)W+\dfrac{td}{\sqrt{2(2+t^2)}}
+  \end{pmatrix}
+  +\varepsilon\,Q(cH).
+\end{equation}
+Define the linear functional
+\begin{equation}\label{eq:def-ell}
+ \ell(z):=\frac{1}{2}\bigl(Q(z)_1-Q(z)_2\bigr)=\frac{3\sqrt{3}}{2}\left(\frac{z_1}{\sqrt{2}}-z_2\right),
+ \qquad
+ |\nabla\ell|^2=\frac{27}{4}\left(\frac{1}{2}+1\right)=\frac{81}{8}.
+\end{equation}
+Using $0<\sqrt{1+t^2/2}-1\le t^2/4<t/2$, $0<t/\sqrt{2(2+t^2)}<1/2$, $\|W\|_2=1$, $\|H\|_2\le 1$, and $|\ell(cH)|\le\frac{1}{3}|\nabla\ell|\,|H|=\frac{3}{2\sqrt{2}}|H|<1.1|H|$, subtracting the two coordinates of~\eqref{eq:QB-err} and dividing by $2$ yields
+\begin{equation}\label{eq:ell-UW}
+ \Bigl\|\ell(B)-\frac{U-W}{2}\Bigr\|_2
+ \le \frac{t}{4}+\frac{1}{4}\|d\|_2+1.1\,\varepsilon.
+\end{equation}
+With $Z_0:=\frac{1}{2}(U-T(U))=U\mathbf{1}_{\{|U|>1\}}$, writing $\ell(B)-Z_0=\bigl(\ell(B)-\frac{U-W}{2}\bigr)-\frac{1}{2}(W-T(U))$ and combining~\eqref{eq:ell-UW}, \eqref{eq:d-bound}, and~\eqref{eq:rigidity} gives
+\begin{equation}\label{eq:ell-Z0}
+ \|\ell(B)-Z_0\|_2
+ \le \frac{1}{2}\sqrt{4.075\,\delta}+\frac{t}{4}+\frac{1}{4}\|d\|_2+1.1\,\varepsilon
+ <1.0095\sqrt{\delta},
+ \qquad
+ \E|\ell(B)-Z_0|^2<1.02\,\delta.
+\end{equation}
+
+Define the odd $C^{1,1}$ quadratic spline $\psi\colon\R\to[-1,1]$ for $x\ge 0$ by
+\begin{equation}\label{eq:def-psi}
+ \psi(x):=
+ \begin{cases}
+  2x^2, & 0\le x\le\tfrac{1}{2},\\
+  1-2(1-x)^2, & \tfrac{1}{2}<x<1,\\
+  1, & x\ge 1,
+ \end{cases}
+\end{equation}
+and $\psi(-x):=-\psi(x)$ for $x<0$. Direct differentiation verifies that $\psi\in C^{1,1}(\R)$ with
+\[
+ \psi'(x)=4\min\bigl(|x|,\,1-|x|\bigr)\mathbf{1}_{\{|x|<1\}}\in[0,2]
+ \qquad\text{for all }x\in\R.
+\]
+Crucially, for every $x\in\R$ and every $z\in\{0\}\cup(-\infty,-1]\cup[1,\infty)$,
+\begin{equation}\label{eq:psi-key}
+ |\psi'(x)|\le 4|x-z|.
+\end{equation}
+Indeed,~\eqref{eq:psi-key} is trivial if $|x|\ge 1$; if $|x|<1$, then $|x-z|=|x|$ when $z=0$, and $|x-z|\ge|z|-|x|\ge 1-|x|$ when $|z|\ge 1$, so $|x-z|\ge\min(|x|,1-|x|)$ in both cases.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Under~\eqref{eq:params}, the planar inputs $\mu_1,\mu_2,\mu_3$ in~\eqref{eq:def-mu} with $\rho_3=f$ are smooth, centered, even, and everywhere positive, and satisfy~\eqref{eq:thm-hess} by~\eqref{eq:hessian-bounds}. Let $\bar\mu=\Law(B)$ be their unique equal-weight Wasserstein barycenter. Because $-\id$ is an isometry preserving each $\mu_i$, $(-\id)_\#\bar\mu$ also minimizes~\eqref{eq:bary-obj}, so uniqueness forces $\bar\mu$ to be even.
+
+Set $g(z):=\psi(\ell(z))\in C^{1,1}(\R^2)$ and $S:=\sgn(U)\mathbf{1}_{\{|U|>1\}}=\psi(Z_0)$. Since $\bar\mu$ is even and $g$ is bounded and odd, $\int_{\R^2}g\,d\bar\mu=0$, so $\Var_{\bar\mu}(g)=\|g(B)\|_2^2$. Since $Z_0\in\{0\}\cup(-\infty,-1]\cup[1,\infty)$ everywhere,~\eqref{eq:psi-key}, \eqref{eq:def-ell}, and~\eqref{eq:ell-Z0} yield
+\begin{equation}\label{eq:energy-est}
+ \int_{\R^2}|\nabla g|^2\,d\bar\mu
+ =|\nabla\ell|^2\,\E\bigl[\psi'(\ell(B))^2\bigr]
+ \le 16|\nabla\ell|^2\,\E|\ell(B)-Z_0|^2
+ <162\cdot 1.02\,\delta<166\,\delta.
+\end{equation}
+
+To bound $\Var_{\bar\mu}(g)$ from below, observe that $s\mapsto 1-\frac{3}{4}s-e^{-s}$ is concave on $[0,1/2]$, vanishes at $0$, and is positive at $1/2$ because $e>(8/5)^2=2.56$. Hence $e^{-x^2/2}\le 1-\frac{3}{8}x^2$ on $[0,1]$, so $\int_0^1 e^{-x^2/2}\,dx\le\frac{7}{8}$. Since $\pi>25/8$ gives $\sqrt{2\pi}>5/2$, we obtain $\Pp(|U|\le 1)=\frac{2}{\sqrt{2\pi}}\int_0^1 e^{-x^2/2}\,dx<\frac{4}{5}\cdot\frac{7}{8}=\frac{7}{10}$ and hence $\|S\|_2^2=\Pp(|U|>1)>\frac{3}{10}$. Because $\|\psi'\|_\infty=2$, we have $|g(B)-S|=|\psi(\ell(B))-\psi(Z_0)|\le 2|\ell(B)-Z_0|$, so the reverse triangle inequality in $L^2$ and~\eqref{eq:ell-Z0} give, for all $\delta\le 10^{-6}$,
+\begin{equation}\label{eq:var-est}
+ \sqrt{\Var_{\bar\mu}(g)}
+ =\|g(B)\|_2
+ \ge \|S\|_2-2\|\ell(B)-Z_0\|_2
+ >0.5477-2\sqrt{1.02\cdot 10^{-6}}
+ >0.5456,
+\end{equation}
+and hence $\Var_{\bar\mu}(g)>0.5456^2>0.297$.
+
+To pass from $g\in C^{1,1}(\R^2)$ to $C_c^\infty(\R^2)$ without assuming any regularity of $\bar\mu$, fix a radial cutoff $\chi\in C_c^\infty(\R^2)$ with $0\le\chi\le 1$, $\chi=1$ on $\{|z|\le 1\}$, and $\chi=0$ on $\{|z|\ge 2\}$, and put $g_R(z):=\chi(z/R)g(z)$. Since $|g|$ and $|\nabla g|$ are bounded and $|\nabla(\chi(\cdot/R))|=O(1/R)$, dominated convergence gives $g_R\to g$ and $\nabla g_R\to\nabla g$ in $L^2(\bar\mu)$ as $R\to\infty$. For fixed $R$, mollifying $g_{R,\eta}:=g_R*\rho_\eta\in C_c^\infty(\R^2)$ yields uniform convergence $g_{R,\eta}\to g_R$ and $\nabla g_{R,\eta}\to\nabla g_R$ on $\R^2$ as $\eta\downarrow 0$, hence convergence in $L^2(\bar\mu)$ for any Borel probability measure $\bar\mu$. If $C_P(\bar\mu)=\infty$, then~\eqref{eq:main-bounds} holds trivially; if $C_P(\bar\mu)<\infty$, passing to the limit in $\Var_{\bar\mu}(g_{R,\eta})\le C_P(\bar\mu)\int_{\R^2}|\nabla g_{R,\eta}|^2\,d\bar\mu$ and invoking~\eqref{eq:energy-est}--\eqref{eq:var-est} yields
+\[
+ 0.297<\Var_{\bar\mu}(g)\le C_P(\bar\mu)\int_{\R^2}|\nabla g|^2\,d\bar\mu<166\,\delta\,C_P(\bar\mu)
+\]
+(which in particular precludes $\int_{\R^2}|\nabla g|^2\,d\bar\mu=0$ whenever $C_P(\bar\mu)<\infty$). Since $166/0.297<559<560$, we obtain $C_P(\bar\mu)\ge(560\,\delta)^{-1}$. As $\Lambda(\delta)=9\cdot 10^{20}\delta^{-16}$ satisfies $560\,(9\cdot 10^{20})^{1/16}<11500<12000$, this also gives $C_P(\bar\mu)\ge\Lambda(\delta)^{1/16}/12000$.
+
+For $\Ttwo(\bar\mu)\ge 2C_P(\bar\mu)$ (cf.~\cite{OttoVillani,GozlanLeonard}), assume $\Ttwo(\bar\mu)=K<\infty$, take $h\in C_c^\infty(\R^2)$, and set $h_0:=h-\int h\,d\bar\mu$. If $\|h_0\|_{L^2(\bar\mu)}=0$, then $\Var_{\bar\mu}(h)=0\le\frac{K}{2}\|\nabla h\|_{L^2(\bar\mu)}^2$ holds trivially. Otherwise, for small $s>0$ (with $1+sh_0\ge 1/2$), set $d\nu_s:=(1+sh_0)\,d\bar\mu\in\mathcal{P}_2(\R^2)$, so $\Ent(\nu_s\mid\bar\mu)=\frac{s^2}{2}\|h_0\|_{L^2(\bar\mu)}^2+O(s^3)$. For an optimal coupling $(X,Y)\in\Pi(\bar\mu,\nu_s)$, Taylor's theorem and Cauchy--Schwarz give
+\[
+ s\|h_0\|_{L^2(\bar\mu)}^2=\E[h_0(Y)-h_0(X)]
+ \le \|\nabla h_0\|_{L^2(\bar\mu)}\,W_2(\bar\mu,\nu_s)
+     +\frac{1}{2}\Bigl(\sup_{z\in\R^2}\|\nabla^2 h_0(z)\|_{\mathrm{op}}\Bigr)W_2^2(\bar\mu,\nu_s).
+\]
+Substituting $W_2(\bar\mu,\nu_s)\le\sqrt{K\,\Ent(\nu_s\mid\bar\mu)}=s\sqrt{\frac{K}{2}\|h_0\|_{L^2(\bar\mu)}^2+O(s)}$, dividing by $s$, and letting $s\downarrow 0$ gives $\|h_0\|_{L^2(\bar\mu)}^2\le\sqrt{K/2}\,\|\nabla h_0\|_{L^2(\bar\mu)}\|h_0\|_{L^2(\bar\mu)}$, hence $\Var_{\bar\mu}(h)\le\frac{K}{2}\|\nabla h\|_{L^2(\bar\mu)}^2$. Taking the supremum over $h\in C_c^\infty(\R^2)$ yields $\Ttwo(\bar\mu)\ge 2C_P(\bar\mu)$ and completes~\eqref{eq:main-bounds}. At $\delta=10^{-6}$, $(560\cdot 10^{-6})^{-1}=12500/7>1785$ and $(280\cdot 10^{-6})^{-1}=25000/7>3571$.
+\end{proof}
+
+\section{Universal normal-coupling limits}\label{sec:universal}
+
+We now prove Theorem~\ref{thm:universal} in two steps: first realizing every $\gamma$-preserving Borel map $T$ via smooth diffeomorphic perturbations of the third marginal, and then approximating an arbitrary coupling $\pi\in\Pi(\gamma,\gamma)$ by such maps in $W_2$.
+
+\begin{lemma}[Realizing Gaussian-preserving maps]\label{lem:realize-map}
+Let $T\colon\R\to\R$ be a Borel map with $T_\#\gamma=\gamma$, and set $\pi_T:=(\id,T)_\#\gamma\in\Pi(\gamma,\gamma)$. There exists a sequence of triples $(\mu_{1,j},\mu_{2,j},\mu_{3,j})_{j\ge 1}$ of centered, everywhere-positive $C^\infty$ probability densities $\mu_{i,j}=e^{-V_{i,j}}\,dx$ on $\R^2$ satisfying $\frac{3}{2}I_2\preceq\nabla^2 V_{i,j}\preceq\Lambda_j I_2$ on $\R^2$ (with $\Lambda_j<\infty$), whose unique equal-weight barycenters $\bar\mu_j$ satisfy $W_2(Q_\#\bar\mu_j,\pi_T)\to 0$ as $j\to\infty$. If $T$ is odd, then every $\mu_{i,j}$ can be chosen even.
+\end{lemma}
+
+\begin{proof}
+Since $T_\#\gamma=\gamma$, we have $T\in L^2(\gamma)$, $\int T\,d\gamma=0$, and $\|T\|_{L^2(\gamma)}=1$. By density of $C_c^\infty(\R)$ in $L^2(\gamma)$, choose $\tilde m_j\in C_c^\infty(\R)$ with $\|\tilde m_j-T\|_{L^2(\gamma)}\to 0$. If $T$ is odd, set $m_j(u):=\frac{1}{2}(\tilde m_j(u)-\tilde m_j(-u))\in C_c^\infty(\R)$, which is odd, has $\int m_j\,d\gamma=0$, and satisfies $\|m_j-T\|_{L^2(\gamma)}\le\|\tilde m_j-T\|_{L^2(\gamma)}\to 0$. Otherwise, fix $\zeta\in C_c^\infty(\R)$ with $\int\zeta\,d\gamma=1$ and set $m_j:=\tilde m_j-(\int\tilde m_j\,d\gamma)\,\zeta\in C_c^\infty(\R)$, so that $\int m_j\,d\gamma=0$ and $\|m_j-T\|_{L^2(\gamma)}\to 0$.
+
+For each $j\ge 1$, pick $K_j\ge 1$ with $\operatorname{supp}(m_j)\subset[-K_j,K_j]$ and set $S_j(u):=u+t_j m_j(u)$ for $t_j>0$. Whenever $t_j\|m_j'\|_\infty\le 1/2$, $S_j'=1+t_j m_j'\ge 1/2>0$ and $S_j=\id$ outside $[-K_j,K_j]$, so $S_j\colon\R\to\R$ is a global $C^\infty$ diffeomorphism. Let $f_j(x):=\phi(S_j^{-1}(x))/S_j'(S_j^{-1}(x))$ be the density of $R_{*,j}:=S_j(U_*)$ ($U_*\sim\gamma$). Then $f_j\in C^\infty(\R)$ is everywhere positive, centered (as $\E[R_{*,j}]=\E[U_*]+t_j\int m_j\,d\gamma=0$), equal to $\phi$ outside $[-K_j,K_j]$, and even whenever $m_j$ is odd. Differentiating $v_j:=-\log f_j$ twice via $u=S_j^{-1}(x)$ and $\frac{du}{dx}=S_j'(u)^{-1}$ yields
+\[
+ v_j''(x)=\frac{1}{S_j'(u)^2}-\frac{u S_j''(u)}{S_j'(u)^3}+\frac{S_j'''(u)}{S_j'(u)^3}-\frac{2 S_j''(u)^2}{S_j'(u)^4}.
+\]
+Outside $[-K_j,K_j]$ we have $v_j''(x)=1$, while on $[-K_j,K_j]$, for fixed $m_j$, $v_j''\to 1$ uniformly as $t_j\downarrow 0$. Choose $t_j\in(0,1/(2j))$ small enough that $t_j\|m_j'\|_\infty\le 1/(2j)$ and $\frac{1}{2}\le(-\log f_j)''(x)\le 2$ for all $x\in\R$.
+
+Set $\varepsilon_j:=t_j^4\le\frac{1}{2}$, and form $\mu_{1,j},\mu_{2,j},\mu_{3,j}$ via~\eqref{eq:def-mu} using the frame~\eqref{eq:frame} at parameter $t_j$ with $\rho_3=f_j$. By~\eqref{eq:hessian-bounds}, each $\mu_{i,j}$ is smooth, centered, everywhere positive (and even if $T$ is odd), with $\frac{3}{2}I_2\preceq\nabla^2 V_{i,j}\preceq 9\varepsilon_j^{-2}I_2$. Pair $U_*\sim\gamma$, $W_*:=T(U_*)\sim\gamma$, and $R_*:=S_j(U_*)\sim f_j\,dx$ with i.i.d.\ standard Gaussians $(G_1^*,G_2^*,G_3^*)$ independent of $U_*$; then $d_{*,j}=R_*-U_*-t_j W_*=t_j(m_j(U_*)-T(U_*))$ and $J_j=\frac{1}{3}(2+\E[R_*^2])$ is bounded since $\|R_*\|_2\le 1+t_j\|m_j\|_{L^2(\gamma)}\to 1$. For an optimal coupling $(X_{1,j},X_{2,j},X_{3,j})$ yielding $\bar\mu_j=\Law(B_j)$, Lemma~\ref{lem:dual}(ii) divided by $t_j^2$ gives
+\[
+ \frac{\E[d_j^2]}{t_j^2}
+ \le \|m_j-T\|_{L^2(\gamma)}^2+6(2+t_j^2)\Bigl(\sqrt{J_j}\,t_j^2+\frac{1}{3}t_j^6\Bigr)
+ \xrightarrow[j\to\infty]{} 0.
+\]
+
+Let $M_j(u):=\int_0^u m_j(s)\,ds$, which is bounded and $C^\infty$ with $M_j'=m_j$ and $M_j''=m_j'$. By Taylor's theorem, $|M_j(u+z)-M_j(u)-m_j(u)z|\le\frac{1}{2}\|m_j'\|_\infty z^2$ for all $u,z\in\R$. Applying this both in the optimal coupling ($u=U_j$, $z=R_j-U_j=t_j W_j+d_j$) and in the witness ($u=U_*$, $z=t_j m_j(U_*)$), subtracting via the marginal identity $\E[M_j(R_j)-M_j(U_j)]=\E[M_j(R_*)-M_j(U_*)]$, and dividing by $t_j$ yields
+\begin{align*}
+ \bigl|\E[m_j(U_j)W_j]-\|m_j\|_{L^2(\gamma)}^2\bigr|
+ &\le \|m_j\|_{L^2(\gamma)}\frac{\|d_j\|_2}{t_j}\\
+ &\quad +\frac{1}{2}t_j\|m_j'\|_\infty\left(\Bigl\|W_j+\frac{d_j}{t_j}\Bigr\|_2^2+\|m_j\|_{L^2(\gamma)}^2\right)
+ \xrightarrow[j\to\infty]{} 0.
+\end{align*}
+Since $\|m_j-T\|_{L^2(\gamma)}\to 0$ and $\|W_j\|_2=\|T\|_{L^2(\gamma)}=1$, we deduce $\E[T(U_j)W_j]\to 1$ and hence $\|W_j-T(U_j)\|_2^2=2(1-\E[T(U_j)W_j])\to 0$. Meanwhile~\eqref{eq:QB-err} gives $\|Q(B_j)-(U_j,W_j)\|_2\to 0$ as $t_j,\|d_j\|_2,\varepsilon_j\to 0$. Since $(U_j,T(U_j))\sim\pi_T$,
+\[
+ W_2\bigl(Q_\#\bar\mu_j,\,\pi_T\bigr)
+ \le \bigl\|Q(B_j)-(U_j,T(U_j))\bigr\|_2
+ \le \bigl\|Q(B_j)-(U_j,W_j)\bigr\|_2+\|W_j-T(U_j)\|_2
+ \xrightarrow[j\to\infty]{} 0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[$W_2$-density of measure-preserving maps]\label{lem:density-maps}
+For every $\pi\in\Pi(\gamma,\gamma)$, there exists a sequence of Borel maps $T_M\colon\R\to\R$ ($M\ge 2$) with $(T_M)_\#\gamma=\gamma$ such that $W_2((\id,T_M)_\#\gamma,\pi)\to 0$ as $M\to\infty$. If $\pi$ is centrally symmetric, then every $T_M$ is odd.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi(x):=\int_{-\infty}^x\phi(s)\,ds$ be the Gaussian distribution function and $q:=\Phi^{-1}\colon(0,1)\to\R$ its quantile function; note that $\Phi(-x)=1-\Phi(x)$ and $q(1-u)=-q(u)$. Let $\lambda_1$ be Lebesgue measure on $(0,1)$, and set $\tilde\pi:=(\Phi\times\Phi)_\#\pi\in\Pi(\lambda_1,\lambda_1)$. For $M\ge 2$, define the open intervals $I_a:=((a-1)/M,a/M)$ ($a=1,\dots,M$) and cell masses $p_{ab}:=\tilde\pi(I_a\times I_b)$. Because the marginals of $\tilde\pi$ equal the atomless measure $\lambda_1$, the grid lines carry zero $\tilde\pi$-mass, so $\sum_{b=1}^M p_{ab}=\sum_{a=1}^M p_{ab}=\frac{1}{M}$ for all $a,b$.
+
+For each $(a,b)$ with $p_{ab}>0$, define the open subintervals of length $p_{ab}$,
+\begin{align*}
+ I_{a,b}&:=\left(\frac{a-1}{M}+\sum_{j=1}^{b-1}p_{aj},\;\frac{a-1}{M}+\sum_{j=1}^b p_{aj}\right)\subset I_a,\\
+ J_{a,b}&:=\left(\frac{b-1}{M}+\sum_{i=1}^{a-1}p_{ib},\;\frac{b-1}{M}+\sum_{i=1}^a p_{ib}\right)\subset I_b.
+\end{align*}
+The families $\{I_{a,b}\}_{p_{ab}>0}$ and $\{J_{a,b}\}_{p_{ab}>0}$ are pairwise disjoint and each has total $\lambda_1$-measure~$1$. Define $\tau_M$ on $U_M:=\bigcup_{p_{ab}>0} I_{a,b}$ by translating each $I_{a,b}$ onto $J_{a,b}$:
+\[
+ \tau_M\left(\frac{a-1}{M}+\sum_{j=1}^{b-1}p_{aj}+s\right):=\frac{b-1}{M}+\sum_{i=1}^{a-1}p_{ib}+s,
+ \qquad 0<s<p_{ab}.
+\]
+Then $\tau_M$ preserves $\lambda_1$, and $\tilde\pi_M:=(\id,\tau_M)_\#\lambda_1$ satisfies $\tilde\pi_M(I_a\times I_b)=\lambda_1(I_{a,b})=p_{ab}=\tilde\pi(I_a\times I_b)$ for all $a,b$. Set $T_M(x):=q(\tau_M(\Phi(x)))$ for $x\in\Phi^{-1}(U_M)$ and $T_M(x):=0$ otherwise; then $(T_M)_\#\gamma=\gamma$ and $\pi_M:=(\id,T_M)_\#\gamma=(q\times q)_\#\tilde\pi_M$.
+
+If $\pi$ is centrally symmetric, then $\tilde\pi$ is invariant under $(u,v)\mapsto(1-u,1-v)$; since $1-I_a=I_{M+1-a}$, we have $p_{a'b'}=p_{ab}$ for $a':=M+1-a$ and $b':=M+1-b$. Using $\sum_{j=1}^M p_{aj}=\frac{1}{M}$ gives $\frac{1}{M}-\sum_{j=1}^b p_{aj}=\sum_{j=b+1}^M p_{aj}=\sum_{j'=1}^{b'-1}p_{a'j'}$, so for $u=\frac{a-1}{M}+\sum_{j=1}^{b-1}p_{aj}+s\in I_{a,b}$ ($0<s<p_{ab}$),
+\[
+ 1-u=\frac{a'-1}{M}+\sum_{j'=1}^{b'-1}p_{a'j'}+(p_{a'b'}-s)\in I_{a',b'},
+\]
+and the same identity on column $b$ gives $\tau_M(1-u)=1-\tau_M(u)$. Thus $1-U_M=U_M$ and $T_M(-x)=-T_M(x)$ for every $x\in\R$.
+
+To estimate $W_2(\pi_M,\pi)$, form the cell-by-cell coupling
+\[
+ \tilde\Gamma:=\sum_{p_{ab}>0} p_{ab}\bigl((p_{ab}^{-1}\tilde\pi_M|_{I_a\times I_b})\otimes(p_{ab}^{-1}\tilde\pi|_{I_a\times I_b})\bigr)
+\]
+on $(0,1)^2\times(0,1)^2$, whose marginals on the first and last two coordinates are $\tilde\pi_M$ and $\tilde\pi$, and all four one-dimensional marginals equal $\lambda_1$. Pushing $\tilde\Gamma$ forward by $(q,q,q,q)$ gives a coupling of $(\pi_M,\pi)$ under which matched coordinates lie in the same bin $q(I_a)$. Letting $\hat q_M(s):=M\int_{I_a}q(r)\,dr$ for $s\in I_a$ (the $L^2(0,1)$ orthogonal projection of $q$ onto step functions on $\{I_a\}$), we have $(q(u)-q(u'))^2\le 2(q(u)-\hat q_M(u))^2+2(q(u')-\hat q_M(u'))^2$ whenever $u,u'\in I_a$, so integrating against $\tilde\Gamma$ gives
+\[
+ W_2^2(\pi_M,\pi)\le 8\int_0^1\bigl(q(s)-\hat q_M(s)\bigr)^2\,ds.
+\]
+For any $R>0$, the truncation $q^{(R)}:=\max(-R,\min(R,q))$ extends continuously to $[0,1]$ and is therefore uniformly continuous, so $\|q^{(R)}-\widehat{q^{(R)}}_M\|_\infty\to 0$ as $M\to\infty$. Since orthogonal projection is a contraction in $L^2(0,1)$, $\|q-\hat q_M\|_{L^2(0,1)}\le 2\|q-q^{(R)}\|_{L^2(0,1)}+\|q^{(R)}-\widehat{q^{(R)}}_M\|_{L^2(0,1)}$. Letting $M\to\infty$ and then $R\to\infty$ (using $q\in L^2(0,1)$) yields $W_2(\pi_M,\pi)\to 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Given $\pi\in\Pi(\gamma,\gamma)$, Lemma~\ref{lem:density-maps} supplies $\gamma$-preserving Borel maps $T_k$ (odd if $\pi$ is centrally symmetric) with $W_2((\id,T_k)_\#\gamma,\pi)\to 0$. For each $k\ge 1$, Lemma~\ref{lem:realize-map} provides a triple $(\mu_{1,k},\mu_{2,k},\mu_{3,k})$ of smooth, centered, everywhere-positive densities (even if $\pi$ is centrally symmetric) with $\frac{3}{2}I_2\preceq\nabla^2 V_{i,k}\preceq\Lambda_k I_2$ whose barycenter $\bar\mu_k$ satisfies $W_2(Q_\#\bar\mu_k,(\id,T_k)_\#\gamma)<1/k$. By the triangle inequality, $W_2(Q_\#\bar\mu_k,\pi)\to 0$.
+\end{proof}
+
+\begin{remark}
+Applying Theorem~\ref{thm:universal} to the centrally symmetric disconnected coupling $\pi_T=(\id,T)_\#\gamma$ (or to any coupling of two standard Gaussians with disconnected support) already yields $C_P(\bar\mu_k)\to\infty$ qualitatively, without choosing the test potential $F$ in~\eqref{eq:def-T-F}. Sections~\ref{sec:scalar}--\ref{sec:rayleigh} sharpen this to the explicit rate~\eqref{eq:main-bounds} tied to the Hessian ceiling $\Lambda(\delta)$.
+\end{remark}
+
+\section{General weights, curvatures, dimensions, and common Gaussian factors}\label{sec:extensions}
+
+We first record the product stability of Wasserstein barycenters needed to lift Theorem~\ref{thm:main} to $\R^n$ ($n\ge 3$) and to treat common Gaussian factors.
+
+\begin{lemma}[Product barycenters]\label{lem:product}
+Let $\alpha_1,\dots,\alpha_N>0$ with $\sum_{i=1}^N\alpha_i=1$, and let $\rho_i\in\mathcal{P}_2(\R^k)$ and $\sigma_i\in\mathcal{P}_2(\R^m)$ ($i=1,\dots,N$) be absolutely continuous with unique weighted barycenters $\bar\rho$ and $\bar\sigma$. Then the unique weighted barycenter of $\rho_1\otimes\sigma_1,\dots,\rho_N\otimes\sigma_N$ on $\R^{k+m}$ is $\bar\rho\otimes\bar\sigma$, and $C_P(\bar\rho\otimes\bar\sigma)\ge\max\{C_P(\bar\rho),C_P(\bar\sigma)\}$.
+\end{lemma}
+
+\begin{proof}
+For any $\nu\in\mathcal{P}_2(\R^{k+m})$ with marginals $\nu^{(1)},\nu^{(2)}$, projecting couplings onto each factor gives $W_2^2(\nu,\rho_i\otimes\sigma_i)\ge W_2^2(\nu^{(1)},\rho_i)+W_2^2(\nu^{(2)},\sigma_i)$. Summing with weights $\alpha_i$ yields
+\[
+ \sum_{i=1}^N\alpha_i W_2^2(\nu,\rho_i\otimes\sigma_i)
+ \ge \sum_{i=1}^N\alpha_i W_2^2(\nu^{(1)},\rho_i)+\sum_{i=1}^N\alpha_i W_2^2(\nu^{(2)},\sigma_i),
+\]
+with equality at $\nu=\bar\rho\otimes\bar\sigma$ via independent product couplings; Agueh--Carlier uniqueness~\cite{AguehCarlier} identifies $\bar\rho\otimes\bar\sigma$ as the unique barycenter. Testing $f(x)\chi(y/R)$ with $f\in C_c^\infty(\R^k)$ and smooth radial cutoffs $\chi(\cdot/R)\to 1$ ($|\nabla(\chi(\cdot/R))|=O(1/R)$) gives $C_P(\bar\rho\otimes\bar\sigma)\ge C_P(\bar\rho)$, and symmetrically for $\bar\sigma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extensions}]
+\emph{(a)} Assume first that $n=2$. Partition $\{1,\dots,N\}$ into three nonempty subsets $I_1,I_2,I_3$. For each $j\in\{1,2,3\}$, choose pairwise distinct positive numbers $\tilde s_i>0$ ($i\in I_j$) and normalize $s_i:=\tilde s_i/\bigl(3\sum_{r\in I_j}\lambda_r\tilde s_r\bigr)>0$, so that the $s_i$ ($i\in I_j$) remain pairwise distinct and satisfy $\sum_{i\in I_j}\lambda_i s_i=\frac{1}{3}$. Put $h:=\min_{1\le i\le N}(s_i\sqrt{\kappa_i})^{-1}>0$.
+
+Given $0<\delta\le 10^{-6}$, let $\mu_1,\mu_2,\mu_3$ be the planar measures from Theorem~\ref{thm:main} with $X_j\sim\mu_j$ and equal-weight barycenter $\bar\mu$. For $i\in I_j$, define
+\[
+ \mu^{(i)}:=\Law(s_i X_j),
+ \qquad
+ \tilde\mu_i:=\Law(h s_i X_j).
+\]
+For any $\nu=\Law(Z)\in\mathcal{P}_2(\R^2)$, any $s>0$, and any coupling $(Z,X_j)\in\Pi(\nu,\mu_j)$, expanding the square gives
+\[
+ \E|Z-sX_j|^2=s\,\E|Z-X_j|^2+(1-s)\E|Z|^2+(s^2-s)\E|X_j|^2,
+\]
+so taking the infimum over couplings gives
+\[
+ W_2^2\bigl(\nu,\Law(sX_j)\bigr)=s\,W_2^2(\nu,\mu_j)+(1-s)\int_{\R^2}|z|^2\,d\nu(z)+(s^2-s)\E|X_j|^2.
+\]
+Summing over $i=1,\dots,N$ with weights $\lambda_i$, the coefficient of $\int_{\R^2}|z|^2\,d\nu(z)$ is $\sum_{i=1}^N\lambda_i(1-s_i)=1-3\cdot\frac{1}{3}=0$, so
+\[
+ \sum_{i=1}^N\lambda_i W_2^2(\nu,\mu^{(i)})
+ =\frac{1}{3}\sum_{j=1}^3 W_2^2(\nu,\mu_j)+\text{const}.
+\]
+Thus $\bar\mu$ is the unique $\lambda$-weighted barycenter of $\mu^{(1)},\dots,\mu^{(N)}$. Scaling all inputs by $h>0$ scales the unique barycenter to $\tilde{\bar\mu}=(h\,\id)_\#\bar\mu$, with $C_P(\tilde{\bar\mu})=h^2 C_P(\bar\mu)\ge h^2/(560\,\delta)>M$ for sufficiently small $\delta$, and $\Ttwo(\tilde{\bar\mu})\ge 2C_P(\tilde{\bar\mu})>2M$.
+
+Each $\tilde\mu_i=e^{-\tilde V_i}\,dx$ is $C^\infty$, centered, even, and everywhere positive. Scaling a random vector by $\beta>0$ multiplies the Hessian of its potential by $\beta^{-2}$, so by~\eqref{eq:thm-hess} and $h s_i\le\kappa_i^{-1/2}$,
+\[
+ \nabla^2\tilde V_i(x)\succeq \frac{3}{2}(h s_i)^{-2}I_2>\kappa_i I_2
+ \qquad\text{and}\qquad
+ \nabla^2\tilde V_i(x)\preceq (h s_i)^{-2}\Lambda(\delta)I_2
+\]
+for all $x\in\R^2$. Moreover, $\tilde\mu_1,\dots,\tilde\mu_N$ are pairwise distinct: within each group $I_j$, the distinct positive scales $h s_i$ yield distinct second moments $\E|h s_i X_j|^2$; across different groups $j\ne j'$, since $\operatorname{Cov}(X_j)=c^2(\E[r_j^2]\,b_j b_j^\top+\varepsilon^2 n_j n_j^\top)$ and $\E[r_j^2]|b_j|^2\ge(1-t)^2\cdot\frac{3}{2}>\varepsilon^2$, the unique top eigenspace of $\operatorname{Cov}(h s_i X_j)$ is the line $\R b_j$, and by~\eqref{eq:frame} the lines $\R b_1,\R b_2,\R b_3$ are pairwise distinct for $t>0$.
+
+For $n\ge 3$, replace each $\tilde\mu_i$ by $\tilde\mu_i\otimes\mathcal{N}(0,\kappa_i^{-1}I_{n-2})$ and apply Lemma~\ref{lem:product} and linearization; centering, evenness, pairwise distinctness (seen on the first two coordinates), and the global Hessian bounds are all preserved.
+
+\emph{(b)} Set $\hat\mu_i:=\mu_i\otimes\mathcal{N}(0,1)$ on $\R^3$ ($i=1,2,3$) with equal weights $\lambda_i=1/3$. By~\eqref{eq:thm-hess}, $\nabla^2 V_i\succeq\frac{3}{2}I_2$ on $\R^2$, so the maximal strong log-concavity constant of each $\hat\mu_i$ is $\kappa_i=1$, attained along the shared $\mathcal{N}(0,1)$ factor in $e_3$. By Lemma~\ref{lem:product}, the unique barycenter is $\bar\mu\otimes\mathcal{N}(0,1)$ and $C_P(\bar\mu\otimes\mathcal{N}(0,1))\ge C_P(\bar\mu)\ge(560\,\delta)^{-1}>1785$.
+\end{proof}
+
+\section{Consequences, obstructions, and open directions}\label{sec:obstructions}
+
+\subsection{Failure of log-Sobolev, synthetic curvature, and isoperimetric propagation}\label{subsec:consequences}
+
+For $\mu\in\mathcal{P}(\R^n)$, let
+\[
+ h(\mu):=\inf\left\{\frac{\mu^+(A)}{\min\{\mu(A),1-\mu(A)\}}:0<\mu(A)<1\right\}
+\]
+be its Cheeger isoperimetric constant, where $\mu^+(A):=\liminf_{r\downarrow 0}r^{-1}(\mu(A^r)-\mu(A))$ and $A^r:=\{z\in\R^n:\operatorname{dist}(z,A)<r\}$.
+
+\begin{corollary}\label{cor:consequences}
+Let $\mu_1,\mu_2,\mu_3$ and $\bar\mu$ be as in Theorem~\ref{thm:main} for $0<\delta\le 10^{-6}$. Then:
+\begin{enumerate}
+\item[(i)] $C_{\mathrm{LS}}(\bar\mu)\ge C_P(\bar\mu)\ge(560\,\delta)^{-1}$ and $h(\bar\mu)\le 300\,\delta$.
+\item[(ii)] For each fixed $0<\delta\le 10^{-6}$, $\bar\mu$ cannot satisfy a synthetic lower Ricci curvature bound $\mathrm{CD}(\kappa,\infty)$ (in the sense of Lott--Villani~\cite{LottVillani} and Sturm~\cite{Sturm}) for any $\kappa>560\,\delta$. In particular, neither a uniform positive $\mathrm{CD}(\kappa,\infty)$ bound nor a uniform dimension-free Gaussian concentration bound (in the sense of Gozlan~\cite{Gozlan}) holds across the family of barycenters $\bar\mu$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) For any $h\in C_c^\infty(\R^2)$ with $h_0:=h-\int h\,d\bar\mu$ and small $s>0$ ($1+sh_0\ge 1/2$), applying the log-Sobolev inequality to $f_{R,s}(z):=\chi(z/R)(1+sh_0(z))\in C_c^\infty(\R^2)$ and letting $R\to\infty$ by dominated convergence gives $\Ent_{\bar\mu}((1+sh_0)^2)\le 2C_{\mathrm{LS}}(\bar\mu)s^2\int|\nabla h_0|^2\,d\bar\mu$. Since $\Ent_{\bar\mu}((1+sh_0)^2)=2s^2\Var_{\bar\mu}(h)+O(s^3)$, dividing by $2s^2$ and letting $s\downarrow 0$ yields $C_P(\bar\mu)\le C_{\mathrm{LS}}(\bar\mu)$.
+
+For the Cheeger constant, define $A_s:=\{z\in\R^2:|\ell(z)|>s\}$ and $m(s):=\bar\mu(A_s)$ for $s\in\R$, with $\ell$ from~\eqref{eq:def-ell}. For every $r>0$, linearity of $\ell$ gives $A_s^r\subset A_{s-|\nabla\ell|r}$. Fix $1/3<a_1<a_2<2/3$; for any $r>0$ with $\tau:=|\nabla\ell|r<a_1-1/3$, monotonicity of $m$ yields
+\begin{align*}
+ \int_{a_1}^{a_2}\frac{\bar\mu(A_s^r)-\bar\mu(A_s)}{r}\,ds
+ &\le \frac{1}{r}\int_{a_1}^{a_2}\bigl(m(s-\tau)-m(s)\bigr)\,ds\\
+ &=\frac{1}{r}\left(\int_{a_1-\tau}^{a_1}m(u)\,du-\int_{a_2-\tau}^{a_2}m(u)\,du\right)
+ \le |\nabla\ell|\bigl(m(1/3)-m(2/3)\bigr).
+\end{align*}
+Since $s\mapsto\bar\mu(A_s^r)-\bar\mu(A_s)$ is nonnegative and Borel measurable (a difference of nonincreasing functions), applying Fatou's lemma along $r_k=1/k$ and then letting $a_1\downarrow 1/3$ and $a_2\uparrow 2/3$ yields
+\[
+ \inf_{s\in(1/3,2/3)}\bar\mu^+(A_s)
+ \le 3|\nabla\ell|\,\bar\mu\bigl(\{1/3<|\ell|\le 2/3\}\bigr).
+\]
+Because $Z_0\in\{0\}\cup(-\infty,-1]\cup[1,\infty)$, every point with $1/3<|\ell(B)|\le 2/3$ satisfies $|\ell(B)-Z_0|\ge 1/3$, so Markov's inequality and~\eqref{eq:ell-Z0} give
+\[
+ \bar\mu\bigl(\{1/3<|\ell|\le 2/3\}\bigr)
+ \le \Pp\bigl(|\ell(B)-Z_0|\ge 1/3\bigr)
+ \le 9\,\E|\ell(B)-Z_0|^2<9.18\,\delta.
+\]
+Moreover, $\Pp(|U|>1)>3/10$ (from the proof of Theorem~\ref{thm:main}), and since $\sqrt{2\pi}<3$ and $e^{-x^2/2}\ge 1-x^2/2$,
+\[
+ \Pp(|U|\le 1)=\frac{2}{\sqrt{2\pi}}\int_0^1 e^{-x^2/2}\,dx>\frac{2}{3}\int_0^1\Bigl(1-\frac{x^2}{2}\Bigr)\,dx=\frac{5}{9}>\frac{3}{10}.
+\]
+For every $s\in(1/3,2/3)$, the inclusions $\{|U|>1\}\setminus\{|\ell(B)-Z_0|\ge 1/3\}\subset\{B\in A_s\}$ and $\{|U|\le 1\}\setminus\{|\ell(B)-Z_0|\ge 1/3\}\subset\{B\notin A_s\}$ therefore give
+\[
+ \min\bigl\{\bar\mu(A_s),\,1-\bar\mu(A_s)\bigr\}>\frac{3}{10}-9.18\,\delta>0.299>0
+\]
+for all $\delta\le 10^{-6}$. With $|\nabla\ell|=\frac{9}{2\sqrt{2}}<3.182$, we conclude
+\[
+ h(\bar\mu)\le \frac{3|\nabla\ell|\cdot 9.18\,\delta}{0.299}<294\,\delta<300\,\delta.
+\]
+
+(ii) Any $\mathrm{CD}(\kappa,\infty)$ measure ($\kappa>0$) satisfies $\Ttwo\le 2\kappa^{-1}$ and $C_P\le\kappa^{-1}$~\cite{LottVillani,Sturm}, contradicting~\eqref{eq:main-bounds} whenever $\kappa>560\,\delta$. By~\cite{Gozlan}, uniform dimension-free Gaussian concentration of $\bar\mu^{\otimes k}$ is equivalent to a uniform upper bound on $\Ttwo(\bar\mu)$, which fails by~\eqref{eq:main-bounds}.
+\end{proof}
+
+In particular, Theorem~\ref{thm:main} and Corollary~\ref{cor:consequences} rule out the general barycentric premise noted by Ammari~\cite[Section~1.1, p.~6]{Ammari}: although his multi-set Gaussian Brunn--Minkowski inequality~\cite[Theorem~1.5]{Ammari} holds for all $N\ge 2$, it cannot be deduced by slicing from an unrestricted $N$-marginal barycentric Poincar\'e or Talagrand bound under strong log-concavity.
+
+\subsection{Obstructions to the two-endpoint proof methods}\label{subsec:obstructions}
+
+Our family also clarifies how the $N=2$ methods of~\cite{HanZhu,GMW} fail at $N=3$.
+
+\paragraph{Coupled Hodge--Bochner method.}
+In~\cite{HanZhu}, a weighted Poisson equation produces endpoint fields $X_i\in L^2(\mu_i)$ whose pullback average $q_0=\sum_i\lambda_i X_i\circ T_i$ obeys $-\operatorname{div}_{\bar\mu}q_0=g_0:=g-\int g\,d\bar\mu$ with $\|X_i\|_{L^2(\mu_i)}\le\kappa_i^{-1/2}\|g_0\|_{L^2(\bar\mu)}$. On our family ($\kappa_i=1$), no such divergence lift exists even in weak form: pairing $-\operatorname{div}_{\bar\mu}q_0=g_0$ with $g$ from Section~\ref{sec:rayleigh} (via $C_c^\infty$ approximation) and applying Minkowski's inequality would give $\|g_0\|_{L^2(\bar\mu)}^2=\int\nabla g\cdot q_0\,d\bar\mu\le\|\nabla g\|_{L^2(\bar\mu)}\|g_0\|_{L^2(\bar\mu)}$, hence $\Var_{\bar\mu}(g)\le\int|\nabla g|^2\,d\bar\mu$, contradicting~\eqref{eq:energy-est}--\eqref{eq:var-est}.
+
+\paragraph{Two-map Talagrand lifts and sequential geodesic grouping.}
+Any multi-marginal extension of the two-map lift of~\cite{GMW,Kolesnikov} with endpoint $L^2$ displacements bounded by $\sqrt{2\Ent(\nu\mid\bar\mu)}$ would imply $\Ttwo(\bar\mu)\le 2$ by Minkowski's inequality, contradicting Theorem~\ref{thm:main}. Nor can the true barycenter be replaced by sequential geodesic interpolation: forming first the $W_2$-midpoint $D_0=(X_1+X_2)/2$ of $\mu_1,\mu_2$ and then the $1/3$-geodesic $B_{\mathrm{seq}}=(2D_0+X_3)/3$ toward $\mu_3$ yields an asymptotically different law. Indeed, by~\eqref{eq:frame}, $b_1\cdot b_2=-3t/(2+t^2)<0$, so maximizing $\E[X_1\cdot X_2]=c^2(b_1\cdot b_2)\E[UW]+O(\varepsilon)$ forces $W=-U+o_{L^2}(1)$ (as $\varepsilon/t=10^{-7}\delta^5\to 0$); then $(b_1-b_2)\cdot b_3=3(1-t)/(2+t^2)>0$ forces $R=U+o_{L^2}(1)$ when maximizing $\E[D_0\cdot X_3]=\frac{c^2}{2}(b_1-b_2)\cdot b_3\,\E[UR]+o(1)$ (as verified by gluing $R_*=U+tW_*$ conditionally on $U$). Hence $\E[\ell(B_{\mathrm{seq}})^2]\to 1$, whereas~\eqref{eq:ell-Z0} gives $\E[\ell(B)^2]\to\E[U^2\mathbf{1}_{\{|U|>1\}}]<1$.
+
+\subsection{Posterior aggregation and open directions}\label{subsec:open}
+
+In distributed Bayesian inference, exact quadratic Wasserstein barycenters are frequently used to aggregate $N\ge 3$ posterior distributions. Theorem~\ref{thm:main}, Theorem~\ref{thm:universal}, and Corollary~\ref{cor:consequences} show that even when every constituent posterior is smooth, centered, even, unimodal, and $1$-strongly log-concave, their exact barycenter can concentrate mass near disconnected regions with arbitrarily small spectral gap $C_P(\bar\mu)^{-1}\to 0$ and vanishing Cheeger conductance $h(\bar\mu)\to 0$.
+
+Two natural open problems remain. First, our construction achieves $C_P(\bar\mu)\gtrsim\Lambda(\delta)^{1/16}$ by letting the global upper Hessian bound $\Lambda(\delta)=9\cdot 10^{20}\delta^{-16}$ diverge as $\delta\downarrow 0$. It remains open whether a finite bound on $C_P(\bar\mu)$ or $\Ttwo(\bar\mu)$ holds for $N\ge 3$ smooth inputs with bounded condition number $\Lambda/\kappa$, or under entropic (Sinkhorn) regularization or pointwise-commuting Brenier Hessians (in contrast to the Gaussian and radial cases settled by Propositions~\ref{prop:gaussian} and~\ref{prop:radial}). Second, while Theorem~\ref{thm:main} shows that $C_P(\bar\mu)$ and $\Ttwo(\bar\mu)$ are unbounded across smooth $1$-strongly log-concave triples on $\R^2$ and disconnect in the limit $\delta\downarrow 0$, it remains open whether a \emph{single} fixed triple of smooth, everywhere-positive $1$-strongly log-concave measures with globally bounded potential Hessians can have $C_P(\bar\mu)=\infty$, or whether finiteness holds for every fixed smooth triple.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{AguehCarlier}
+M.~Agueh and G.~Carlier.
+\emph{Barycenters in the Wasserstein space}.
+SIAM J. Math. Anal. \textbf{43} (2011), no.~2, 904--924.
+
+\bibitem{AishwaryaRotem}
+G.~Aishwarya and L.~Rotem.
+\emph{New Brunn--Minkowski and functional inequalities via convexity of entropy}.
+Adv. Math. \textbf{490} (2026), 110841.
+
+\bibitem{Ammari}
+B.~Ammari.
+\emph{Sharp Gaussian Brunn--Minkowski inequalities}.
+\arxiv{2611.22749} (2026).
+
+\bibitem{BrascampLieb}
+H.~J. Brascamp and E.~H. Lieb.
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}.
+J. Funct. Anal. \textbf{22} (1976), 366--389.
+
+\bibitem{Caffarelli2000}
+L.~A. Caffarelli.
+\emph{Monotonicity properties of optimal transportation and the FKG and related inequalities}.
+Comm. Math. Phys. \textbf{214} (2000), no.~3, 547--563.
+
+\bibitem{CorderoMcCannSchmuckenschlager}
+D.~Cordero-Erausquin, R.~J. McCann, and M.~Schmuckenschl\"ager.
+\emph{A Riemannian interpolation inequality \`a la Borell, Brascamp and Lieb}.
+Invent. Math. \textbf{146} (2001), no.~2, 219--257.
+
+\bibitem{GangboSwiech}
+W.~Gangbo and A.~\'Swi\k{e}ch.
+\emph{Optimal maps for the multidimensional Monge--Kantorovich problem}.
+Comm. Pure Appl. Math. \textbf{51} (1998), no.~1, 23--45.
+
+\bibitem{Gozlan}
+N.~Gozlan.
+\emph{A characterization of dimension free concentration in terms of transportation inequalities}.
+Ann. Probab. \textbf{37} (2009), 2480--2498.
+
+\bibitem{GozlanLeonard}
+N.~Gozlan and C.~L\'eonard.
+\emph{Transport inequalities. A survey}.
+Markov Process. Related Fields \textbf{16} (2010), 635--736.
+
+\bibitem{GMW}
+N.~Gozlan, H.~Malamut, and I.~Waldspurger.
+\emph{Functional inequalities along Wasserstein geodesics}.
+\arxiv{2609.39252} (2026).
+
+\bibitem{HanXuZhu}
+B.-X. Han, Z.-F. Xu, and Z.-N. Zhu.
+\emph{Instability of functional inequalities under Wasserstein interpolation}.
+Manuscript (2026), available upon request; cited in~\cite[Ref.~53]{HanZhuProx}.
+
+\bibitem{HanZhu}
+B.-X. Han and Z.-N. Zhu.
+\emph{Sharp Poincar\'e interpolation along Wasserstein geodesics}.
+\arxiv{2607.10769v2} (2026).
+
+\bibitem{HanZhuProx}
+B.-X. Han and Z.-N. Zhu.
+\emph{Transport stability and Wasserstein proximal maps}.
+\arxiv{2611.40681v1} (2026).
+
+\bibitem{Kolesnikov}
+A.~V. Kolesnikov.
+\emph{Convexity inequalities and optimal transport of infinite-dimensional measures}.
+J. Math. Pures Appl. (9) \textbf{83} (2004), 1373--1404.
+
+\bibitem{LottVillani}
+J.~Lott and C.~Villani.
+\emph{Ricci curvature for metric-measure spaces via optimal transport}.
+Ann. of Math. (2) \textbf{169} (2009), 903--991.
+
+\bibitem{Malamut2025}
+H.~Malamut.
+\emph{Transport optimal entropique et \'equations semi-g\'eostrophiques}.
+Ph.D. thesis, Universit\'e Paris Dauphine--PSL, 2025, HAL~tel-05406717.
+
+\bibitem{OttoVillani}
+F.~Otto and C.~Villani.
+\emph{Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality}.
+J. Funct. Anal. \textbf{173} (2000), no.~2, 361--400.
+
+\bibitem{SantambrogioWang}
+F.~Santambrogio and X.-J. Wang.
+\emph{Convexity of the support of the displacement interpolation: counterexamples}.
+Appl. Math. Lett. \textbf{58} (2016), 152--158.
+
+\bibitem{Sturm}
+K.-T. Sturm.
+\emph{On the geometry of metric measure spaces. I}.
+Acta Math. \textbf{196} (2006), 65--131.
+
+\bibitem{vonRenesseSturm}
+M.-K. von Renesse and K.-T. Sturm.
+\emph{Transport inequalities, gradient estimates, entropy and Ricci curvature}.
+Comm. Pure Appl. Math. \textbf{58} (2005), no.~7, 923--940.
+
+\bibitem{ZobelMunk}
+M.~Zobel and A.~Munk.
+\emph{Structure preservation of $2$-Wasserstein barycenters on the real line with applications to log-concave distributions}.
+\arxiv{2611.30633} (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1619 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,68,82}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A universal conformal Weyl law and sharp asymptotic Cwikel-Lieb-Rozenblum inequalities},
+pdfauthor={Dmitry Nakonechnyi},
+pdfsubject={Conformal eigenvalues, Cwikel-Lieb-Rozenblum inequalities, GJMS operators}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small D. Nakonechnyi}
+\fancyhead[R]{\small\itshape A universal conformal Weyl law}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sn}{\mathbb S}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Nlt}{\mathcal N_{<}}
+\newcommand{\Nle}{\mathcal N_{\le}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Riem}{Riem}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\II}{II}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A universal conformal Weyl law and sharp\\[2pt]asymptotic Cwikel--Lieb--Rozenblum inequalities\par}
+\vspace{12pt}
+{\large Dmitry Nakonechnyi\par}
+\vspace{6pt}
+{\small 12 December 2026\par}
+\end{center}
+\begin{abstract}
+Let $(M,g)$ be a closed Riemannian manifold of dimension $n\ge 3$ and let
+$P=\Delta_g+V$ with $V\in L^{n/2}(M)$, including the conformal Laplacian $P_g$.
+Using a randomized shifted-cube IMS localization pulled back through a smooth
+embedding, we prove an asymptotically sharp Riemannian
+Cwikel--Lieb--Rozenblum inequality with leading constant $(1+\varepsilon)L_n$,
+where $L_n$ is the optimal Euclidean CLR constant, and additive remainder
+$C(M,g,\|V_-\|_{L^{n/2}})\,\varepsilon^{-\gamma_n}$ with
+$\gamma_n=\frac{3n}{2}-1$ in general, $\gamma_3=3$ in dimension three, and
+$\gamma_n=n-1$ for locally conformally flat metrics. It follows that the
+renormalized weighted eigenvalues satisfy the universal Weyl law
+$\lim_{k\to\infty}k^{-2/n}\Lambda_k(P)=L_n^{-2/n}=\Lambda_\infty(\Sn^n)$ with
+quantitative lower remainder $k^{-\alpha_n}$. In particular,
+$\Lambda_\infty(M,[g])=\Lambda_\infty(\Sn^n)$ on every closed manifold,
+resolving the dichotomy in Theorem~1.4 of Humbert, Petrides, and Premoselli
+(\arX{2612.12858v1}). We also resolve a subtlety between strict and
+nonpositive counts in attainment of the infinite-rank conformal CLR constant
+$L_\infty(M,[g])$, deduce sharp asymptotic Riemannian Lieb--Thirring
+inequalities in all admissible regimes ($\gamma>0$ for $n\ge 2$,
+$\gamma\ge\frac{1}{2}$ for $n=1$), and extend the theory via a damped
+shifted-cube partition to all higher-order polyharmonic and GJMS operators
+($m\ge 1$, $n>2m$) with the same exponent $\gamma_{n,m}=\frac{3n}{2}-1$ and
+sharp constant $L_{n,m}$. Finally, on compact manifolds with smooth boundary,
+Dirichlet conditions preserve $L_{n,m}$, whereas Neumann and Robin conditions
+are governed by the half-space constant $L_n^{\mathcal N}(\R^n_+)\ge L_n$ with
+remainder $\varepsilon^{-(2n-2)}$ via a two-scale boundary split; hyperplane
+slicing yields $\sup_{d\ge 1}\frac{d+1}{d}L_d(\Sn^n)\le L_n^{\mathcal N}(\R^n_+)\le 2L_n$,
+showing unconditionally that $L_3^{\mathcal N}(\R^3_+)>L_3$ in dimension three.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $(M,g)$ be a closed (compact, connected, boundaryless) smooth Riemannian
+manifold of dimension $n\ge 3$, with nonnegative Laplace--Beltrami operator
+$\Delta_g=-\divg_g(\nabla_g\,\cdot)$ and conformal Laplacian
+$P_g:=\Delta_g+c_n\Scal_g$, where $c_n:=\frac{n-2}{4(n-1)}$. Under a smooth
+conformal change $h=\beta g$ ($\beta>0$),
+$\beta^{\frac{n+2}{4}}P_h(\beta^{-\frac{n-2}{4}}u)=P_g u$, so
+$k_+:=\min\{k\ge 1:\lambda_k(P_g)>0\}$ is a conformal invariant. For $k\ge k_+$,
+the $k$-th conformal eigenvalue~\cite{AmmannHumbert,HPP25,HPP26} is
+$\Lambda_k(M,[g]):=\inf_{h\in [g]}\lambda_k(P_h)\Vol(M,h)^{2/n}$. More
+generally, for $P=\Delta_g+V$ with $V\in L^{n/2}(M)$ and measurable
+$\beta\in L^{n/2}(M)$ with $\beta>0$ a.e., define the weighted eigenvalues
+$\mu_k(P,\beta)$ on $H^1(M)$ by
+\begin{equation}\label{eq:minmax}
+\begin{gathered}
+ \mu_k(P,\beta)
+ := \inf_{H\in\mathcal G_k(H^1(M))}\max_{u\in H\setminus\{0\}}
+    \frac{\int_M(|\nabla_g u|_g^2+Vu^2)\,dv_g}{\int_M \beta u^2\,dv_g},\\
+ \Lambda_k(P) := \inf_{\substack{\beta\in L^{n/2}(M)\\ \beta>0\text{ a.e.}}}
+                 \mu_k(P,\beta)\|\beta\|_{L^{n/2}(M)},
+\end{gathered}
+\end{equation}
+for $k\ge k_*(P):=\min\{k\ge 1:\mu_k(P,1)>0\}$, where $\mathcal G_k(H^1(M))$
+is the Grassmannian of $k$-dimensional subspaces of $H^1(M)$. For $P=P_g$,
+conformal covariance and semicontinuity give $\Lambda_k(P_g)=\Lambda_k(M,[g])$
+for all $k\ge k_+=k_*(P_g)$~\cite[eq.~(3.27)]{HPP26}.
+
+On the round sphere $(\Sn^n,g_0)$, subadditivity of
+$k\mapsto\Lambda_k(\Sn^n)^{n/2}$ yields
+$\Lambda_\infty(\Sn^n):=\lim_{k\to\infty}k^{-2/n}\Lambda_k(\Sn^n)
+=\inf_{k\ge 1}k^{-2/n}\Lambda_k(\Sn^n)$~\cite[eq.~(1.8)]{HPP26}. Via
+stereographic projection and the duality of Frank, Gontier, and
+Lewin~\cite{FGL}, Humbert, Petrides, and
+Premoselli~\cite[eqs.~(5.8)--(5.10)]{HPP26} identified this limit as
+$L_n^{-2/n}$, where $L_n\in(0,\infty)$ is the optimal constant in the
+Euclidean Cwikel--Lieb--Rozenblum (CLR)
+inequality~\cite{Cwikel,Lieb76,Lieb80,Rozenblum72,Rozenblum76}:
+\begin{equation}\label{eq:Ln-def}
+ L_n := \sup_{W\in L^{n/2}_+(\R^n)\setminus\{0\}}
+        \frac{\Nlt(-\Delta_{\R^n}-W)}{\int_{\R^n} W^{n/2}\,dx}.
+\end{equation}
+Here $L^p_+(M):=\{f\in L^p(M):f\ge 0\text{ a.e.}\}$, and for any semibounded
+self-adjoint operator $A$ with discrete spectrum below $0$ we write
+$\Nlt(A):=\#\{j\ge 1:\lambda_j(A)<0\}$ and
+$\Nle(A):=\#\{j\ge 1:\lambda_j(A)\le 0\}$, counted with multiplicity.
+
+For a general closed $(M,g)$, Humbert, Petrides, and
+Premoselli~\cite[Theorems~1.1--1.4, eqs.~(1.7)--(1.12)]{HPP26} defined
+$\Lambda_\infty(M,[g]):=\liminf_{k\to\infty}k^{-2/n}\Lambda_k(M,[g])$,
+established the upper comparison
+$\Lambda_\infty(M,[g])\le\Lambda_\infty(\Sn^n)$ by gluing spherical bubbles,
+and proved the lower bound
+$\Lambda_\infty(M,[g])\ge e^{-1}\Lambda_1(\Sn^n)$ via heat-kernel methods
+following Levin--Solomyak~\cite{LevinSolomyak} (earlier Riemannian CLR bounds
+with geometry-dependent or heat-kernel constants appear in Lieb~\cite[Theorems~1, 2, and~8]{Lieb80},
+Ouhabaz--Poupaud~\cite{OuhabazPoupaud}, and, for four-dimensional bundle
+operators, Gursky--Kelleher--Streets~\cite[Theorem~2.1]{GKS}). In
+\cite[Theorem~1.4]{HPP26} they proved a dichotomy: either
+$\Lambda_\infty(M,[g])=\Lambda_\infty(\Sn^n)$, or
+$\Lambda_\infty(M,[g])<\Lambda_\infty(\Sn^n)$ and infinitely many
+$\Lambda_k(M,[g])$ admit generalized extremal metrics. Whether the strict gap
+can occur was left open in~\cite{HPP26}. Classical semiclassical Weyl
+asymptotics on manifolds~\cite{BS72,BS92,Rozenblum76} do not decide this
+question: for a \emph{fixed} potential $W\in L^{n/2}_+(M)$ the asymptotic
+coefficient is $L_{0,n}^{\mathrm{cl}}=(2\pi)^{-n}\omega_n^{\mathrm{ball}}$,
+whereas $\Lambda_k(P)$ minimizes over \emph{all} critical weights
+$\beta\in L^{n/2}_+(M)$ at each $k$; in dimensions $3\le n\le 7$, already the
+single-bound-state constant
+$L_n^{(1)}:=\Lambda_1(\Sn^n)^{-n/2}$~\cite{AubinYamabe,Talenti} strictly
+exceeds $L_{0,n}^{\mathrm{cl}}$, so the uniform asymptotic constant must be
+the optimal (and still unknown~\cite{FrankLT,FLW}) Euclidean constant $L_n$.
+
+We obtain the matching uniform lower bound for the normalized conformal
+spectrum by transferring $L_n$ as a black box to every closed Riemannian
+manifold with an arbitrarily small relative loss and a quantitative
+background-dependent additive error. Write $V_-:=\max(-V,0)$.
+
+\begin{theorem}[Sharp asymptotic Riemannian CLR inequality]\label{thm:clr}
+Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $n\ge 3$, and
+let $P=\Delta_g+V$ with $V\in L^{n/2}(M)$. There exists
+$C=C(M,g,\|V_-\|_{L^{n/2}(M)})<\infty$ such that for all
+$\varepsilon\in (0,1]$ and all $\beta\in L^{n/2}_+(M)$,
+\begin{equation}\label{eq:clr-main}
+ \Nle(P-\beta) \le (1+\varepsilon)L_n\int_M \beta^{n/2}\,dv_g
+                   + C\,\varepsilon^{-\gamma_n},
+\end{equation}
+where $\gamma_n=\frac{3n}{2}-1$ in general, $\gamma_3=3$ for every closed
+$3$-manifold, and $\gamma_n=n-1$ whenever $(M,g)$ is locally conformally flat.
+The constant $L_n$ is sharp (no smaller leading constant holds even with an
+arbitrary additive term), and the additive term cannot in general be omitted.
+\end{theorem}
+
+\begin{theorem}[Universal conformal Weyl law]\label{thm:weyl}
+Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $n\ge 3$, and
+let $P=\Delta_g+V$ with $V\in L^{n/2}(M)$. Then
+\begin{equation}\label{eq:weyl-limit}
+ \lim_{k\to\infty} k^{-2/n}\Lambda_k(P) = L_n^{-2/n} = \Lambda_\infty(\Sn^n),
+\end{equation}
+and in particular $\Lambda_\infty(M,[g])=\Lambda_\infty(\Sn^n)$, ruling out
+the strict-gap branch of~\cite[Theorem~1.4]{HPP26} on every closed manifold.
+Moreover, there exists $C'=C'(M,g,\|V_-\|_{L^{n/2}(M)})<\infty$ such that for
+all $k\ge k_*(P)$,
+\begin{equation}\label{eq:weyl-quant}
+ k^{-2/n}\Lambda_k(P) \ge L_n^{-2/n} - C'\,k^{-\alpha_n},
+\end{equation}
+with $\alpha_n=\frac{2}{3n}$ in general, $\alpha_3=\frac{1}{4}$ for every
+closed $3$-manifold, and $\alpha_n=\frac{1}{n}$ when $(M,g)$ is locally
+conformally flat.
+\end{theorem}
+
+When $P_g$ is coercive ($k_+=1$), recall the conformal CLR constants
+of~\cite[Sections~4--5, eqs.~(5.5)--(5.10)]{HPP26}:
+\[
+ L_k(M,[g]) := \sup_{\beta\in L^{n/2}_+(M)\setminus\{0\}}
+               \frac{\min\bigl(k,\Nlt(P_g-\beta)\bigr)}{\int_M \beta^{n/2}\,dv_g},
+ \quad
+ L_\infty(M,[g]) := \sup_{\beta\in L^{n/2}_+(M)\setminus\{0\}}
+                    \frac{\Nlt(P_g-\beta)}{\int_M \beta^{n/2}\,dv_g},
+\]
+which satisfy $L_k(M,[g])\ge L_k(\Sn^n)$~\cite[Proposition~5.2]{HPP26} and
+\[
+ L_k(M,[g])^{-1}=\min_{1\le j\le k}j^{-1}\Lambda_j(M,[g])^{n/2},
+ \qquad
+ L_\infty(M,[g])^{-1}=\inf_{j\ge 1}j^{-1}\Lambda_j(M,[g])^{n/2}.
+\]
+Under the strict count $\Nlt$, rescaling $\beta\mapsto t\beta$ ($t<1$) strictly
+increases the quotient without lowering $\Nlt$, so literal attainment fails in
+\cite[Corollary~5.4]{HPP26}; passing to the threshold count $\Nle$ preserves
+both suprema (matching the zero-energy Birman--Schwinger convention
+of~\cite{FGL}) and restores attainment.
+
+\begin{corollary}[Stabilization and attainment of $L_\infty(M,{[g]})$]\label{cor:attain}
+Let $(M,g)$ be a closed smooth manifold of dimension $n\ge 3$ with coercive
+conformal Laplacian $P_g$.
+\begin{enumerate}
+\item[(a)] Under $\Nlt$, neither $L_k(M,[g])$ nor $L_\infty(M,[g])$ is ever
+attained. Replacing $\Nlt$ by $\Nle$ yields the same suprema.
+\item[(b)] If $L_\infty(M,[g])>L_n$, then $(L_k(M,[g]))_{k\ge 1}$ is
+eventually constant and $L_\infty(M,[g])$ is attained under $\Nle$ by a
+generalized extremal metric $\beta\in L^{n/2}(M)$, $\beta>0$ a.e. This strict
+gap holds unconditionally on every spherical space form $(\Sn^3/\Gamma,g_0)$
+with $|\Gamma|\ge 2$ (in particular $\RP^3$), and on
+$(\Sn^1(R)\times\Sn^{n-1},R^2d\theta^2+g_{\Sn^{n-1}})$ for every $n\ge 3$
+when $R>0$ is sufficiently small.
+\item[(c)] If the finite-rank saturation hypothesis
+of~\cite[Conjecture~1]{HPP26} (motivated by Glaser--Grosse--Martin~\cite{GGM})
+holds in dimension $n$, namely $(L_k(\Sn^n))_{k\ge 1}$ is eventually constant,
+then $(L_k(M,[g]))_{k\ge 1}$ is eventually constant for \emph{every} closed
+coercive manifold $(M,g)$, collapsing the dichotomy
+in~\cite[Corollary~5.6]{HPP26}.
+\end{enumerate}
+\end{corollary}
+
+The same localization yields sharp asymptotic Riemannian Lieb--Thirring
+inequalities in all admissible regimes ($\gamma>0$ for $n\ge 2$, and
+$\gamma\ge\frac{1}{2}$ for $n=1$; Corollary~\ref{cor:lt}), as well as a unified
+extension to higher-order polyharmonic and GJMS operators
+$P_{g,2m}$~\cite{GJMS,Paneitz} for all integers $m\ge 1$ with $n>2m$. Let
+$L_{n,m}\in(0,\infty)$ be the optimal constant in Rozenblum's Euclidean
+polyharmonic CLR inequality~\cite{Rozenblum72,Rozenblum76}:
+\begin{equation}\label{eq:Lnm-def}
+ \Nlt\bigl((-\Delta_{\R^n})^m-W\bigr) \le L_{n,m}\int_{\R^n} W^{\frac{n}{2m}}\,dx,
+ \qquad W\in L^{\frac{n}{2m}}_+(\R^n).
+\end{equation}
+On closed $(M,g)$ with $n>2m$, let $P=\Delta_g^m+R_{2m-1}+V$, where $R_{2m-1}$
+is a smooth formally symmetric differential operator of order at most $2m-1$
+and $V\in L^{\frac{n}{2m}}(M)$. Define $\mu_k(P,\beta)$ and $\Lambda_k(P)$ for
+$k\ge k_*(P):=\Nle(P)+1$ on $H^m(M)$ analogously to~\eqref{eq:minmax}. A
+general such $P$ need not be conformally covariant; when $P=P_{g,2m}$,
+$\Lambda_k(P_{g,2m})$ coincides with the higher-order conformal eigenvalues
+$\Lambda_k^{(2m)}(M,[g]):=\inf_{h\in [g]}\lambda_k(P_{h,2m})\Vol(M,h)^{2m/n}$
+studied by Humbert, Petrides, and
+Premoselli~\cite[Theorem~6.2, Proposition~6.3]{HPP25}, and we set
+$\Lambda_\infty^{(2m)}(\Sn^n):=\lim_{k\to\infty}k^{-2m/n}\Lambda_k^{(2m)}(\Sn^n)$.
+For the biharmonic operator ($m=2$, $n>4$), uniform manifold CLR bounds with
+geometry-dependent constants and fixed-potential Weyl laws were obtained by
+D.~Levin~\cite[Theorems~1.2--1.4]{Levin97}. By introducing a damped
+shifted-cube partition, we transfer the exact constant $L_{n,m}$ to every order
+$m\ge 1$ with the \emph{same} exponent $\gamma_{n,m}=\frac{3n}{2}-1$ as in
+Theorem~\ref{thm:clr}.
+
+\begin{theorem}[Higher-order polyharmonic and GJMS operators]\label{thm:gjms}
+Let $(M,g)$ be a closed smooth manifold of dimension $n$, let $m\ge 1$ satisfy
+$n>2m$, and let $P=\Delta_g^m+R_{2m-1}+V$ as above. There exist constants
+$C,C'$ depending only on $(M,g,m,R_{2m-1},\|V_-\|_{L^{\frac{n}{2m}}})$ such
+that for all $\varepsilon\in(0,1]$ and all $\beta\in L^{\frac{n}{2m}}_+(M)$,
+\[
+ \Nle(P-\beta) \le (1+\varepsilon)L_{n,m}\int_M \beta^{\frac{n}{2m}}\,dv_g
+                   + C\,\varepsilon^{-\left(\frac{3n}{2}-1\right)},
+\]
+with sharp leading constant $L_{n,m}$, and for all $k\ge k_*(P)$,
+\[
+ k^{-2m/n}\Lambda_k(P) \ge L_{n,m}^{-2m/n} - C'\,k^{-\frac{2}{3n}},
+ \qquad
+ \lim_{k\to\infty}k^{-2m/n}\Lambda_k(P) = L_{n,m}^{-2m/n} = \Lambda_\infty^{(2m)}(\Sn^n).
+\]
+\end{theorem}
+
+Finally, on compact manifolds with smooth boundary $\partial M\neq\emptyset$,
+Dirichlet and Neumann/Robin boundary conditions diverge. On Euclidean domains,
+zero extension preserves $L_n$ for Dirichlet
+conditions~\cite[Corollary~4.36]{FLW}, while uniform Neumann CLR estimates hold
+with domain-dependent constants on extension
+domains~\cite[Corollary~4.37]{FLW} and H\"older domains~\cite{Dietze}. To
+capture the sharp universal constant for Neumann and Robin conditions on smooth
+manifolds, define the half-space Neumann CLR constant on
+$\R^n_+:=\{y\in\R^n:y_n>0\}$ by
+\begin{equation}\label{eq:Ln-half}
+ L_n^{\mathcal N}(\R^n_+)
+ := \sup_{W\in L^{n/2}_+(\R^n_+)\setminus\{0\}}
+    \frac{\Nlt(-\Delta_{\R^n_+}^{\mathcal N}-W)}{\int_{\R^n_+} W^{n/2}\,dy},
+\end{equation}
+where $-\Delta_{\R^n_+}^{\mathcal N}$ is the Neumann Laplacian on $L^2(\R^n_+)$
+with form domain $H^1(\R^n_+)$ (for which $C_c^\infty(\overline{\R^n_+})$ is a
+form core). Given $V\in L^{n/2}(M)$ and $\alpha\in L^\infty(\partial M)$---covering
+Neumann ($\alpha\equiv 0$) and Escobar's conformal boundary
+operator~\cite{Escobar} ($V=c_n\Scal_g$, $\alpha=\frac{n-2}{2}H_g$, with mean
+curvature $H_g$ relative to the outward unit normal)---let $P_{\mathrm{Rob}}$
+be the self-adjoint operator associated with
+$Q_{P_{\mathrm{Rob}}}(u):=\int_M(|\nabla_g u|_g^2+Vu^2)\,dv_g
++\int_{\partial M}\alpha u^2\,d\sigma_g$ on $H^1(M)$, and define
+$\Lambda_k(P_{\mathrm{Rob}})$ via~\eqref{eq:minmax} on $H^1(M)$.
+
+\begin{theorem}[Compact manifolds with smooth boundary]\label{thm:boundary}
+Let $(M,g)$ be a compact smooth Riemannian manifold of dimension $n\ge 3$ with
+smooth boundary $\partial M\neq\emptyset$.
+\begin{enumerate}
+\item[(a)] \textup{(Dirichlet.)} For $m\ge 1$ with $n>2m$ and
+$P=\Delta_g^m+R_{2m-1}+V$ on $H_0^m(M)$, Theorems~\ref{thm:clr},
+\ref{thm:weyl}, and~\ref{thm:gjms} hold verbatim with sharp constant $L_{n,m}$
+and the same exponents.
+\item[(b)] \textup{(Half-space constant and boundary obstruction.)} For every
+$n\ge 3$,
+\begin{equation}\label{eq:half-bounds}
+ \sup_{d\ge 1}\frac{d+1}{d}\,L_d(\Sn^n) \le L_n^{\mathcal N}(\R^n_+) \le 2L_n.
+\end{equation}
+In particular, $L_n^{\mathcal N}(\R^n_+)\ge\max(L_n,2L_n^{(1)})$, strict
+inequality $L_n^{\mathcal N}(\R^n_+)>L_n$ holds whenever
+$(L_d(\Sn^n))_{d\ge 1}$ is eventually constant, and unconditionally in
+dimension $n=3$,
+$L_3^{\mathcal N}(\R^3_+)\ge 2L_3^{(1)}=\frac{8}{3\sqrt{3}\pi^2}
+>0.1559>0.1161>L_3$, so $L_3$ fails for Neumann and Robin conditions.
+\item[(c)] \textup{(Neumann and Robin.)} There exist constants $C,C'$ depending
+only on $(M,g)$, $\|V_-\|_{L^{n/2}}$, and $\|\alpha_-\|_{L^\infty}$ such that
+for all $\varepsilon\in (0,1]$ and all $\beta\in L^{n/2}_+(M)$,
+\[
+ \Nle(P_{\mathrm{Rob}}-\beta)
+ \le (1+\varepsilon)L_n^{\mathcal N}(\R^n_+)\int_M \beta^{n/2}\,dv_g
+     + C\,\varepsilon^{-(2n-2)},
+\]
+with sharp leading constant $L_n^{\mathcal N}(\R^n_+)$, and for all
+$k\ge k_*(P_{\mathrm{Rob}})$,
+\[
+ k^{-2/n}\Lambda_k(P_{\mathrm{Rob}})
+ \ge L_n^{\mathcal N}(\R^n_+)^{-2/n} - C'\,k^{-\frac{1}{2n-1}},
+ \qquad
+ \lim_{k\to\infty}k^{-2/n}\Lambda_k(P_{\mathrm{Rob}})
+ = L_n^{\mathcal N}(\R^n_+)^{-2/n}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Method and organization.}
+A fixed partition of unity on $M$ cannot deliver the sharp constant $L_n$: any
+point $p$ lying in the overlap of $K$ charts causes a potential concentrating
+at $p$ to be counted $K$ times, losing a factor of at least $2$ (up to $2^D$
+at grid corners). Instead, we embed $M$ smoothly into $\R^D$ (for instance
+with $D=2n+1$ by Whitney's theorem~\cite{Whitney}, or via a finite smooth
+atlas), pull back a tensor-product quadratic partition on a cubic grid of mesh
+$h$ shifted by $t\sim\mathrm{Unif}([0,h)^D)$, and decouple via the IMS
+identity~\cite{CFKS} (see also~\cite[Section~3.3]{FLW}) into Dirichlet forms on
+geodesic balls of radius $r\asymp h$. While averaging translated partitions is
+classical in Euclidean quantum mechanics~\cite{Conlon,LiebYau}, here global
+bi-Lipschitzness bounds the geodesic diameter of every tile $K_k^{(t)}$
+regardless of connectedness, and Tonelli's theorem selects a shift $t_0(\beta)$
+simultaneously controlling overlap and collar mass for arbitrary
+$\beta\in L^{n/2}_+(M)$. For higher orders ($m\ge 2$), pointwise IMS fails
+because lower derivatives of $u$ appear in commutators; damping the partition
+on a doubled collar by $(1-\frac{1}{2}z^{2m})^{1/2}$ produces a negative
+top-order collar term that absorbs all intermediate covariant derivatives via
+curvature-free integration by parts, preserving $\gamma_{n,m}=\frac{3n}{2}-1$.
+At a smooth boundary, a randomized one-dimensional normal split isolates the
+$O(h)$ Fermi metric distortion inside a collar of thickness and volume
+$O(\varepsilon)$, improving the remainder from $\varepsilon^{-(2n-1)}$ to
+$\varepsilon^{-(2n-2)}$. Section~\ref{sec:prelim} develops the shifted-cube
+tools; Section~\ref{sec:clr} proves Theorem~\ref{thm:clr} and the
+Lieb--Thirring corollary; Section~\ref{sec:weyl} proves Theorem~\ref{thm:weyl}
+and Corollary~\ref{cor:attain}; Section~\ref{sec:gjms} proves
+Theorem~\ref{thm:gjms}; and Section~\ref{sec:boundary} proves
+Theorem~\ref{thm:boundary}.
+
+\section{Quadratic forms and randomized shifted-cube localization}\label{sec:prelim}
+
+Let $(M,g)$ be a closed smooth manifold ($n\ge 3$), $V\in L^{n/2}(M)$, and
+$\beta\in L^{n/2}_+(M)$. By Sobolev embedding $H^1(M)\hookrightarrow L^{2^*}(M)$
+and H\"older's inequality,
+$|\int_M Wuv\,dv_g|\le C_S^2\|W\|_{L^{n/2}}\|u\|_{H^1}\|v\|_{H^1}$ for any
+$W\in L^{n/2}(M)$; splitting $|W|=|W|\ind_{|W|\le R}+|W|\ind_{|W|>R}$ with
+$R\to\infty$ shows that $|W|u^2$ is infinitesimally form-bounded relative to
+$|\nabla_g u|_g^2$. Hence
+$Q_{P-\beta}(u):=\int_M(|\nabla_g u|_g^2+(V-\beta)u^2)\,dv_g$ is continuous on
+$H^1(M)$, closed, and semibounded below in $L^2(M,dv_g)$, with purely discrete
+spectrum by compactness of $H^1(M)\hookrightarrow L^2(M)$, and
+$\Nlt(P-\beta)=\max\{\dim H:H\subset H^1(M),\ Q_{P-\beta}<0\text{ on }H\setminus\{0\}\}$
+(with $\le 0$ for $\Nle$). The same holds for $P=\Delta_g^m+R_{2m-1}+V$ on
+$H^m(M)$ ($n>2m$, $p=\frac{n}{2m}$) and for Dirichlet or Robin forms on compact
+manifolds with smooth boundary.
+
+\begin{lemma}[Upgrade from $\Nlt$ to $\Nle$]\label{lem:nle}
+Let $p\ge 1$ and let $Q_P$ be a closed, semibounded below quadratic form on a
+form domain $\mathcal D\subset L^2(M,dv_g)$ such that $P-\beta$ has purely
+discrete spectrum for every $\beta\in L^p_+(M)$. If
+$\Nlt(P-\beta)\le A\int_M\beta^p\,dv_g+B$ holds for all $\beta\in L^p_+(M)$
+with $A,B$ independent of $\beta$, then the same bound holds with
+$\Nle(P-\beta)$ on the left-hand side.
+\end{lemma}
+
+\begin{proof}
+For any $\sigma>0$, every nonzero $u\in\mathcal D$ with $Q_{P-\beta}(u)\le 0$
+satisfies $Q_{P-(\beta+\sigma)}(u)\le -\sigma\|u\|_{L^2}^2<0$, so
+$\Nle(P-\beta)\le\Nlt(P-(\beta+\sigma))\le A\int_M(\beta+\sigma)^p\,dv_g+B$.
+Letting $\sigma\to 0^+$ by dominated convergence completes the proof.
+\end{proof}
+
+Next, fix a smooth embedding $\iota:M\hookrightarrow\R^D$ (allowing compact
+manifolds with smooth boundary $\partial M$ as well, e.g.\ by restriction from
+a smooth double into $\R^{2n+1}$~\cite{Whitney} or directly from a finite
+coordinate atlas). By compactness of $M$, $\iota$ is globally bi-Lipschitz:
+there exists $L\ge 1$ such that
+\begin{equation}\label{eq:bilip}
+ L^{-1}d_g(x,y) \le |\iota(x)-\iota(y)| \le L\,d_g(x,y)
+ \qquad \forall x,y\in M.
+\end{equation}
+Indeed, integrating $d\iota$ along nearly minimizing curves gives the upper
+bound with $\max_M\|d\iota\|$; if the lower bound failed along sequences
+$x_j\neq y_j$, compactness and injectivity would force $x_j,y_j\to x$, where
+a local chart expansion contradicts $\inf_{|v|_g=1}|d\iota_x(v)|>0$.
+
+Fix a smooth nondecreasing $\theta\in C^\infty(\R,[0,1])$ with $\theta\equiv 0$
+on $(-\infty,\frac{1}{4}]$ and $\theta\equiv 1$ on $[\frac{3}{4},\infty)$. For
+$\delta\in (0,\frac{1}{8})$, define $\phi_\delta\in C_c^\infty((-\delta,1+\delta))$
+to equal $1$ on $[\delta,1-\delta]$,
+$\sin\bigl(\frac{\pi}{2}\theta(\frac{s+\delta}{2\delta})\bigr)$ on
+$[-\delta,\delta]$, and
+$\cos\bigl(\frac{\pi}{2}\theta(\frac{s-1+\delta}{2\delta})\bigr)$ on
+$[1-\delta,1+\delta]$ (the flat regions of $\theta$ ensure
+$\supp(\phi_\delta)\subset [-\frac{\delta}{2},1+\frac{\delta}{2}]\subset (-\delta,1+\delta)$).
+A direct check gives
+$\sum_{j\in\Z}\phi_\delta(s-j)^2\equiv 1$,
+$\sum_{j\in\Z}\phi_\delta'(s-j)^2\le c_\theta\delta^{-2}\ind_{\{\dist(s,\Z)\le\delta\}}$
+with $c_\theta:=\frac{\pi^2}{16}\|\theta'\|_\infty^2$, and
+$|\phi_\delta^{(\ell)}|\le c_{\theta,\ell}\delta^{-\ell}$ for all $\ell\ge 1$.
+For mesh $h>0$, shift $t\in [0,h)^D$, $\rho\in(0,\frac{1}{4})$, and $k\in\Z^D$,
+set $\psi_k^{(t)}(y):=\prod_{r=1}^D\phi_\delta(\frac{y_r-t_r}{h}-k_r)$,
+$\chi_k^{(t)}:=\psi_k^{(t)}\circ\iota\in C^\infty(M)$,
+\begin{align*}
+ K_k^{(t)} &:= \iota^{-1}\!\bigl(t+hk+[-\delta h,(1+\delta)h]^D\bigr),
+ \qquad I_t := \{k\in\Z^D : K_k^{(t)}\neq\emptyset\},\\
+ S_\rho^{(t)} &:= \iota^{-1}\!\Bigl(\Bigl\{y\in\R^D :
+ \exists r\in\{1,\dots,D\},\ \dist\!\Bigl(\frac{y_r-t_r}{h},\Z\Bigr)\le\rho\Bigr\}\Bigr),
+\end{align*}
+$S_{\mathrm{grid}}^{(t)}:=S_\delta^{(t)}$,
+$N(x,t):=\#\{k\in\Z^D:x\in K_k^{(t)}\}$, and
+$G(x,t):=\sum_{k\in I_t}|\nabla_g\chi_k^{(t)}(x)|_g^2$.
+
+\begin{lemma}[Shifted-cube partition]\label{lem:grid}
+Let $\delta\in (0,\frac{1}{8})$ and $h>0$. For every $t\in [0,h)^D$ and
+$x\in M$:
+\begin{enumerate}
+\item[(a)] $\sum_{k\in I_t}(\chi_k^{(t)})^2\equiv 1$,
+$\supp(\chi_k^{(t)})\subset K_k^{(t)}$, $I_t$ is finite, and
+$\diam_g(K_k^{(t)})<2L\sqrt{D}h$ for every $k\in I_t$ (whether or not
+$K_k^{(t)}$ is connected).
+\item[(b)] $G(x,t)\le C_1(\delta h)^{-2}\ind_{S_{\mathrm{grid}}^{(t)}}(x)$
+with $C_1:=DL^2 c_\theta$ (so $G(x,t)=0$ outside $S_{\mathrm{grid}}^{(t)}$).
+Moreover, whenever $\delta h\le 1$,
+$|\nabla_g^\ell\chi_k^{(t)}(x)|_g\le C_\ell(\delta h)^{-\ell}
+\ind_{K_k^{(t)}\cap S_{\mathrm{grid}}^{(t)}}(x)$ for all $\ell\ge 1$.
+\item[(c)] On $M\setminus S_{\mathrm{grid}}^{(t)}$, the multiplicity satisfies
+$N(x,t)=1$ identically.
+\item[(d)] The maps $(x,t)\mapsto N(x,t)$ and
+$(x,t)\mapsto\ind_{S_\rho^{(t)}}(x)$ are jointly Borel measurable, and under
+$t\sim\mathrm{Unif}([0,h)^D)$, for every fixed $x\in M$ and
+$\rho\in[\delta,\frac{1}{4})$,
+\begin{equation}\label{eq:shift-laws}
+\begin{gathered}
+ \PP_t\bigl(x\notin S_\rho^{(t)}\bigr) = (1-2\rho)^D,
+ \qquad
+ \PP_t\bigl(x\in S_\rho^{(t)}\bigr) = 1-(1-2\rho)^D \le 2D\rho,\\
+ \EE_t\bigl[N(x,t)\bigr] = (1+2\delta)^D,\\
+ \EE_t\bigl[N(x,t)\ind_{S_\rho^{(t)}}(x)\bigr]
+ = (1+2\delta)^D-(1-2\rho)^D \le 2D(\delta+\rho)\Bigl(\frac{5}{4}\Bigr)^{D-1}.
+\end{gathered}
+\end{equation}
+In particular, $\kappa_D(\delta):=\EE_t[N(x,t)\ind_{S_{\mathrm{grid}}^{(t)}}(x)]
+=(1+2\delta)^D-(1-2\delta)^D\le 4D(\frac{5}{4})^{D-1}\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) follows from $\sum_j\phi_\delta(s-j)^2\equiv 1$, compactness of
+$\iota(M)$, and~\eqref{eq:bilip} (as $|\iota(x)-\iota(y)|\le\sqrt{D}(1+2\delta)h$
+on $K_k^{(t)}$). For (b), the chain rule, \eqref{eq:bilip}, and the tensor
+factorization
+$\sum_k|\nabla_{\R^D}\psi_k^{(t)}(y)|^2
+=h^{-2}\sum_{r=1}^D\sum_{j\in\Z}\phi_\delta'(\frac{y_r-t_r}{h}-j)^2
+\prod_{q\neq r}\sum_m\phi_\delta(\frac{y_q-t_q}{h}-m)^2$
+yield $G(x,t)\le C_1(\delta h)^{-2}\ind_{S_{\mathrm{grid}}^{(t)}}(x)$. For
+$\ell\ge 2$, the Fa\`a di Bruno formula gives a sum of derivatives of
+$\psi_k^{(t)}$ of orders $1\le j\le\ell$ (scaling as $(\delta h)^{-j}$)
+contracted with covariant derivatives of $\iota$ of total order $\ell$; since
+$\delta h\le 1$, $(\delta h)^{-j}\le(\delta h)^{-\ell}$, and $\chi_k^{(t)}$ is
+locally constant outside $S_{\mathrm{grid}}^{(t)}$.
+
+For (c)--(d), fix $x\in M$ and set
+$u_r:=\{\frac{\iota(x)_r-t_r}{h}\}\in [0,1)$ (fractional part). Coordinate
+$\iota(x)_r$ belongs to $t_r+h(k_r+[-\delta,1+\delta])$ for a unique
+$k_r\in\Z$ if $u_r\in (\delta,1-\delta)$ and for two integers $k_r$ if
+$u_r\in [0,\delta]\cup[1-\delta,1)$ (up to a null set of endpoints). Hence
+$x\notin S_\rho^{(t)}$ ($\rho\ge\delta$) holds if and only if
+$u_r\in(\rho,1-\rho)\subset(\delta,1-\delta)$ for every $r$, forcing $N(x,t)=1$
+identically. Under $t\sim\mathrm{Unif}([0,h)^D)$, the variables
+$u_1,\dots,u_D$ are independent and uniform on $[0,1)$, giving
+$\PP_t(x\notin S_\rho^{(t)})=(1-2\rho)^D$ and
+$\EE_t[N(x,t)]=(1+2\delta)^D$. Subtracting
+$\EE_t[N(x,t)\ind_{M\setminus S_\rho^{(t)}}(x)]=(1-2\rho)^D$ yields the fourth
+identity in~\eqref{eq:shift-laws}, and the mean value theorem gives the linear
+bound. Joint measurability follows because the incidence sets in
+$M\times[0,h)^D$ are closed.
+\end{proof}
+
+\section{Sharp asymptotic CLR and Lieb--Thirring inequalities}\label{sec:clr}
+
+\subsection{General manifolds: IMS decoupling and normal coordinates}\label{subsec:clr-general}
+
+Fix $r_0=r_0(M,g)\in (0,\frac{1}{2}\inj(M,g)]$ such that in geodesic normal
+coordinates $\exp_p:B_{\R^n}(0,r)\to B_g(p,r)$ around any $p\in M$ and all
+$r\in (0,r_0]$, uniformly on $B_{\R^n}(0,r)$ with $C_g r_0^2\le \frac{1}{4}$,
+\begin{equation}\label{eq:normal-dist}
+ (1-C_g r^2)|\xi|^2 \le g^{ij}(y)\xi_i\xi_j \le (1+C_g r^2)|\xi|^2,
+ \qquad
+ 1-C_g r^2 \le \sqrt{\det g(y)} \le 1+C_g r^2.
+\end{equation}
+Set $h_0:=\frac{r_0}{2L\sqrt{D}}$. Given $h\in (0,h_0]$ and
+$\delta\in (0,\frac{1}{8})$, set $r:=2L\sqrt{D}h\le r_0$. For each
+$t\in [0,h)^D$ and $k\in I_t$, choose $p_k\in K_k^{(t)}$ and set
+$B_k:=B_g(p_k,r)$; by Lemma~\ref{lem:grid}(a), $K_k^{(t)}\Subset B_k$.
+
+Since $\sum_k(\chi_k^{(t)})^2\equiv 1$ implies
+$\sum_k\chi_k^{(t)}\nabla_g\chi_k^{(t)}=0$, the pointwise IMS identity gives,
+for every $u\in C^\infty(M)$,
+\begin{align*}
+ |\nabla_g u|_g^2 + (V-\beta)u^2
+ &= \sum_{k\in I_t}\Bigl(|\nabla_g(\chi_k^{(t)}u)|_g^2
+    - \ind_{K_k^{(t)}}\bigl(\beta-V+G(\cdot,t)\bigr)(\chi_k^{(t)}u)^2\Bigr)\\
+ &\ge \sum_{k\in I_t}\Bigl(|\nabla_g(\chi_k^{(t)}u)|_g^2
+    - U_k(\chi_k^{(t)}u)^2\Bigr),
+\end{align*}
+where $U_k:=\ind_{K_k^{(t)}}(\beta+V_-+G(\cdot,t))\in L^{n/2}_+(B_k)$ (using
+$\supp(\chi_k^{(t)})\subset K_k^{(t)}$). On each $H_0^1(B_k)$, the form
+$q_k(v):=\int_{B_k}(|\nabla_g v|_g^2-U_k v^2)\,dv_g$ is continuous, closed,
+semibounded below, and has purely discrete spectrum. Integrating over $M$,
+density of $C^\infty(M)$ in $H^1(M)$ and $H^1$-continuity of $Q_{P-\beta}$ and
+$q_k$ yield $Q_{P-\beta}(u)\ge\sum_{k\in I_t}q_k(\chi_k^{(t)}u)$ for all
+$u\in H^1(M)$. Let $E^-\subset H^1(M)$ and $E_k^-\subset H_0^1(B_k)$ denote the
+spans of the strictly negative eigenfunctions of $P-\beta$ and $q_k$, so
+$\dim E^-=\Nlt(P-\beta)$, $\dim E_k^-=\Nlt(\Delta_g-U_k;H_0^1(B_k))$, and
+$q_k\ge 0$ on $(E_k^-)^\perp$. The linear map
+$\Phi:E^-\to\bigoplus_{k\in I_t}E_k^-$,
+$\Phi(u):=(\Pi_{E_k^-}(\chi_k^{(t)}u))_{k\in I_t}$, is injective: if
+$\Phi(u)=0$, then $\chi_k^{(t)}u\in(E_k^-)^\perp$ for every $k$, whence
+$Q_{P-\beta}(u)\ge\sum_k q_k(\chi_k^{(t)}u)\ge 0$ and thus $u=0$. Therefore
+\begin{equation}\label{eq:ims-decouple}
+ \Nlt(P-\beta) \le \sum_{k\in I_t}\Nlt\bigl(\Delta_g-U_k;\,H_0^1(B_k)\bigr).
+\end{equation}
+
+Pulling $v\in C_c^\infty(B_k)$ back to
+$\tilde v:=v\circ\exp_{p_k}\in C_c^\infty(B_{\R^n}(0,r))\subset H^1(\R^n)$ and
+using~\eqref{eq:normal-dist}, we obtain
+$q_k(v)\ge (1-C_g r^2)^2\int_{\R^n}(|\nabla\tilde v|^2-\widehat U_k\tilde v^2)\,dy$,
+where
+$\widehat U_k(y):=\ind_{B(0,r)}(y)(1-C_g r^2)^{-2}\sqrt{\det g(y)}\,(U_k\circ\exp_{p_k})(y)$.
+By density of $C_c^\infty(B_k)$ in $H_0^1(B_k)$ and the Euclidean CLR
+inequality~\eqref{eq:Ln-def} applied as a black box,
+\begin{align*}
+ \Nlt\bigl(\Delta_g-U_k;\,H_0^1(B_k)\bigr)
+ &\le L_n\int_{\R^n}\widehat U_k^{n/2}\,dy\\
+ &= L_n\int_{B(0,r)}\frac{(\sqrt{\det g(y)})^{\frac{n}{2}-1}}{(1-C_g r^2)^n}
+   (U_k\circ\exp_{p_k})^{n/2}\sqrt{\det g(y)}\,dy\\
+ &\le (1+C_4 h^2)L_n\int_{K_k^{(t)}} U_k^{n/2}\,dv_g,
+\end{align*}
+since $\frac{n}{2}-1>0$. Summing over $k\in I_t$ in~\eqref{eq:ims-decouple}
+gives, for every $t\in [0,h)^D$,
+\begin{equation}\label{eq:pointwise-t}
+ \Nlt(P-\beta)
+ \le (1+C_4 h^2)L_n\int_M N(x,t)\bigl(\beta(x)+V_-(x)+G(x,t)\bigr)^{n/2}\,dv_g(x).
+\end{equation}
+
+Split $M=(M\setminus S_{\mathrm{grid}}^{(t)})\sqcup S_{\mathrm{grid}}^{(t)}$.
+On $M\setminus S_{\mathrm{grid}}^{(t)}$, Lemma~\ref{lem:grid}(b)--(c) gives
+$N=1$ and $G=0$, so convexity of $z\mapsto z^{n/2}$ yields
+$(\beta+V_-)^{n/2}\le (1+\eta)^{\frac{n}{2}-1}\beta^{n/2}
++(1+\eta^{-1})^{\frac{n}{2}-1}V_-^{n/2}$ for any $\eta\in (0,1]$. On
+$S_{\mathrm{grid}}^{(t)}$, $G\le C_1(\delta h)^{-2}$ and Jensen's inequality
+give $N(\beta+V_-+G)^{n/2}\le 3^{\frac{n}{2}-1}N(\beta^{n/2}+V_-^{n/2}
++C_1^{n/2}(\delta h)^{-n})$. No height truncation of $V_-$ is needed.
+Averaging over $t\sim\mathrm{Unif}([0,h)^D)$ by Tonelli's theorem and
+\eqref{eq:shift-laws} (so some shift $t_0(\beta)$ achieves at most the
+expectation) yields
+\begin{equation}\label{eq:master-clr}
+\begin{aligned}
+ \Nlt(P-\beta) \le (1+C_4 h^2)L_n\Bigl[
+ &\bigl((1+\eta)^{\frac{n}{2}-1}(1-2\delta)^D+3^{\frac{n}{2}-1}\kappa_D(\delta)\bigr)
+  \int_M\beta^{n/2}\,dv_g\\
+ &+ \bigl((1+\eta^{-1})^{\frac{n}{2}-1}+3^{\frac{n}{2}-1}\kappa_D(\delta)\bigr)
+    \|V_-\|_{L^{n/2}}^{n/2}\\
+ &+ 3^{\frac{n}{2}-1}C_1^{n/2}\kappa_D(\delta)\,(\delta h)^{-n}\Vol(M,g)\Bigr].
+\end{aligned}
+\end{equation}
+Given $\varepsilon\in(0,1]$, choose $\delta=c_\delta\varepsilon$,
+$\eta=c_\eta\varepsilon$, and $h=c_h\varepsilon^{1/2}$ with small constants
+$c_\delta,c_\eta,c_h>0$ so that the coefficient of $L_n\int_M\beta^{n/2}\,dv_g$
+is at most $1+\varepsilon$. The collar cost scales as
+$\kappa_D(\delta)(\delta h)^{-n}\lesssim\delta^{-(n-1)}h^{-n}
+\asymp\varepsilon^{-(\frac{3n}{2}-1)}$, dominating the $V_-$ term
+$\varepsilon^{-(\frac{n}{2}-1)}$. Lemma~\ref{lem:nle} upgrades $\Nlt$ to $\Nle$
+and proves Theorem~\ref{thm:clr} in the general case.
+
+\subsection{Sharpened remainders: dimension three and locally conformally flat case}\label{subsec:sharpened}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clr} in dimension $n=3$]
+Write $P=P_g+\widetilde V$ with $\widetilde V:=V-\frac{1}{8}\Scal_g\in L^{3/2}(M)$.
+Since $\sum_k(\chi_k^{(t)})^2\equiv 1$, the IMS identity in the fixed metric
+$g$ gives, for $u\in C^\infty(M)$,
+$Q_{P-\beta}(u)\ge\sum_{k\in I_t}\int_{B_k}\bigl((\chi_k^{(t)}u)P_g(\chi_k^{(t)}u)
+-U_k(\chi_k^{(t)}u)^2\bigr)\,dv_g$,
+with $U_k:=\ind_{K_k^{(t)}}(\beta+\widetilde V_-+G(\cdot,t))$. Following Lee
+and Parker~\cite[Theorem~5.1]{LP}, fix $\zeta\in C_c^\infty([0,1))$ equal to
+$1$ on $[0,\frac{1}{2}]$, and for each $p\in M$ define
+$f_p(\exp_p(y)):=\frac{1}{2}A_{ij}(p)y^i y^j\zeta(|y|/r_0)$, where
+$A_{ij}(p):=R_{ij}(p)-\frac{1}{4}\Scal_g(p)g_{ij}(p)$ is the $3$-dimensional
+Schouten tensor. Under $\tilde g_p:=e^{2f_p}g$, we have $f_p(p)=0$,
+$df_p(p)=0$, and $\nabla_g^2 f_p(p)=A(p)$, so
+$\Ric_{\tilde g_p}(p)=\Ric_g(p)-\nabla_g^2 f_p(p)-(\tr_g\nabla_g^2 f_p(p))g(p)=0$.
+Because the Weyl tensor vanishes in dimension three, $\Riem_{\tilde g_p}(p)=0$
+as well. By $C^\infty$-compactness of $\{\tilde g_p:p\in M\}$, there exist
+uniform $r_1>0$ and $C_{\mathrm{cn}},C_S<\infty$ such that for all $p\in M$ and
+$r\in(0,r_1]$, we have $e^{2f_p}\le 2$ on $B_g(p,r)$,
+$B_g(p,r)\subset B_{\tilde g_p}(p,2r)$, and on $B_{\tilde g_p}(p,2r)$ the
+$\tilde g_p$-normal coordinates satisfy
+$|\tilde g_p^{ij}(y)-\delta^{ij}|\le C_{\mathrm{cn}}r^3$,
+$|\sqrt{\det\tilde g_p(y)}-1|\le C_{\mathrm{cn}}r^3$, and
+$|\Scal_{\tilde g_p}(y)|\le C_S$.
+
+On each patch $k\in I_t$ ($h\le\frac{r_1}{2L\sqrt{D}}$, $r=2L\sqrt{D}h$),
+setting $\tilde v:=e^{-f_{p_k}/2}v$ and $\widetilde U_k:=e^{-2f_{p_k}}U_k$,
+conformal covariance of $P_g$ gives, for $v\in C_c^\infty(B_k)$ supported in
+$K_k^{(t)}$,
+\begin{align*}
+ \int_{B_k}\bigl(vP_g v-U_k v^2\bigr)\,dv_g
+ &= \int_{B_k}\Bigl(|\nabla_{\tilde g_{p_k}}\tilde v|_{\tilde g_{p_k}}^2
+   +\frac{1}{8}\Scal_{\tilde g_{p_k}}\tilde v^2-\widetilde U_k\tilde v^2\Bigr)\,dv_{\tilde g_{p_k}}\\
+ &\ge \int_{\widetilde B_k}\Bigl(|\nabla_{\tilde g_{p_k}}\tilde v|_{\tilde g_{p_k}}^2
+     -\bigl(\widetilde U_k+\ind_{K_k^{(t)}}C_S\bigr)\tilde v^2\Bigr)\,dv_{\tilde g_{p_k}},
+\end{align*}
+where $\widetilde B_k:=B_{\tilde g_{p_k}}(p_k,2r)$. Extending to $H^1(M)$ by
+density, applying spectral projection to
+$e^{-f_{p_k}/2}\chi_k^{(t)}u\in H_0^1(\widetilde B_k)$, comparing in
+$\tilde g_{p_k}$-normal coordinates (distortion $1+C_4'h^3$), and using
+$e^{2f_{p_k}}\le 2$ and $e^{-3f_{p_k}}dv_{\tilde g_{p_k}}=dv_g$ yields
+\[
+ \Nlt(P-\beta)
+ \le (1+C_4'h^3)L_3\sum_{k\in I_t}\int_{K_k^{(t)}}
+     \bigl(\beta+\widetilde V_-+2C_S+G(\cdot,t)\bigr)^{3/2}\,dv_g.
+\]
+Splitting and averaging as in~\eqref{eq:master-clr} with
+$\delta=c_\delta\varepsilon$, $\eta=c_\eta\varepsilon$, and
+$h=c_h\varepsilon^{1/3}$ absorbs the bounded term $\widetilde V_-+2C_S$ at cost
+$O(\varepsilon^{-1/2})$ and lowers the collar cost to
+$\kappa_D(\delta)(\delta h)^{-3}\lesssim\varepsilon^{-2}(\varepsilon^{1/3})^{-3}
+=\varepsilon^{-3}$, giving $\gamma_3=3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clr} for locally conformally flat $(M,g)$]
+Cover $M$ by finitely many conformal charts
+$\Phi_\alpha:W_\alpha\to U_\alpha\subset\R^n$ with
+$(\Phi_\alpha^{-1})^*g=e^{2f_\alpha}g_{\mathrm{Euc}}$ and Lebesgue number
+$r_1>0$. Fix $h:=h_1:=\frac{r_1}{2L\sqrt{D}}$ \emph{independently of $\varepsilon$},
+so every $K_k^{(t)}$ lies strictly inside some $W_{\alpha(k)}$. Writing
+$P=P_g+\widetilde V$ and decoupling by IMS as above, conformal covariance maps
+each local form $\int_{W_{\alpha(k)}}(vP_g v-U_k v^2)\,dv_g$ \emph{exactly} to
+$\int_{U_{\alpha(k)}}(|\nabla_{\R^n}\tilde v|^2-\widetilde U_k\tilde v^2)\,dy$
+with $\int_{U_{\alpha(k)}}\widetilde U_k^{n/2}\,dy=\int_{K_k^{(t)}}U_k^{n/2}\,dv_g$
+and zero metric distortion ($C_4=0$). Applying~\eqref{eq:master-clr} with
+$C_4=0$, fixed $h=h_1$, and $\delta,\eta\asymp\varepsilon$ gives an additive
+term $O(\varepsilon^{-(n-1)})$, hence $\gamma_n=n-1$.
+\end{proof}
+
+\begin{remark}[IMS scaling barrier and bounds on $k_+$]\label{rem:tight}
+Within smooth IMS partitions of diameter $h$ and collar width $\delta h$ in
+dimensions $n\ge 4$, $\gamma_n=\frac{3n}{2}-1$ is natural: an intrinsic cover
+improves only the ambient constant ($D\to n$), because the collar potential
+$G\sim(\delta h)^{-2}\ind_S$ has phase-space volume
+$\Theta(\delta^{-(n-1)}h^{-n})$, while the Weyl tensor prevents reducing
+conformal normal-coordinate metric distortion below $O(h^2)$. Note also that
+when $Y(M,[g])<0$, choosing a unit-volume Yamabe metric $g\in[g]$ makes
+$P_g=\Delta_g-|Y(M,[g])|$; applying Theorem~\ref{thm:clr} with $V\equiv 0$ and
+$\beta\equiv |Y(M,[g])|$ gives
+$k_+-1=\Nle(P_g)\le (1+\varepsilon)L_n|Y(M,[g])|^{n/2}+C(M,g)\varepsilon^{-\gamma_n}$,
+trading the geometry-free multiplicative factor $e^{n/2}L_n^{(1)}$
+of~\cite[Theorem~3.4]{HPP26} for the optimal leading coefficient
+$(1+\varepsilon)L_n$ at the cost of the metric-dependent additive remainder
+$C(M,g)\varepsilon^{-\gamma_n}$.
+\end{remark}
+
+\subsection{Consequence: sharp asymptotic Riemannian Lieb--Thirring inequalities}\label{subsec:lt}
+
+Integrating the shifted-cube decoupling over energy shifts transfers the sharp
+Euclidean Lieb--Thirring constants $L_{\gamma,n}$~\cite{LiebThirring75,FLW} to
+every closed Riemannian manifold in all admissible regimes. For $n\ge 1$ and
+$\gamma>0$ (with $\gamma\ge\frac{1}{2}$ if $n=1$), let
+$\Tr(A)_-^\gamma:=\sum_{\lambda_j(A)<0}|\lambda_j(A)|^\gamma$ and let
+$L_{\gamma,n}<\infty$ be the optimal constant in
+$\Tr(-\Delta_{\R^n}-W)_-^\gamma\le L_{\gamma,n}\int_{\R^n} W^{\gamma+n/2}\,dx$.
+
+\begin{corollary}[Sharp asymptotic Riemannian Lieb--Thirring inequality]\label{cor:lt}
+Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $n\ge 1$, let
+$\gamma>0$ with $\gamma\ge\frac{1}{2}$ if $n=1$, and let $P=\Delta_g+V$ with
+$V\in L^{\gamma+n/2}(M)$. There exists
+$C=C(M,g,\gamma,\|V_-\|_{L^{\gamma+n/2}})<\infty$ such that for all
+$\varepsilon\in (0,1]$ and all $\beta\in L^{\gamma+n/2}_+(M)$,
+\begin{equation}\label{eq:lt-riem}
+ \Tr(P-\beta)_-^\gamma
+ \le (1+\varepsilon)L_{\gamma,n}\int_M \beta^{\gamma+\frac{n}{2}}\,dv_g
+     + C\,\varepsilon^{-\gamma_{\mathrm{LT}}},
+\end{equation}
+where $\gamma_{\mathrm{LT}}=3\gamma+\frac{3n}{2}-1$ for $n\ge 2$ and
+$\gamma_{\mathrm{LT}}=2\gamma$ for $n=1$ (in particular $\gamma_{\mathrm{LT}}=1$
+when $n=1$ and $\gamma=\frac{1}{2}$), and $L_{\gamma,n}$ is sharp. In
+particular, for all $\gamma\ge\frac{3}{2}$ and $n\ge 1$,
+$L_{\gamma,n}=L_{\gamma,n}^{\mathrm{cl}}
+:=\frac{\Gamma(\gamma+1)}{(4\pi)^{n/2}\Gamma(\gamma+\frac{n}{2}+1)}$, while
+for $(n,\gamma)=(1,\frac{1}{2})$ it equals $L_{1/2,1}=\frac{1}{2}$.
+\end{corollary}
+
+\begin{proof}
+Set $q:=\gamma+\frac{n}{2}\ge 1$. By Sobolev embedding in every dimension
+$n\ge 1$, $Q_{P-\beta}$ is continuous, closed, and semibounded below on
+$H^1(M)$ for $V,\beta\in L^q(M)$. Since $\sum_k(\chi_k^{(t)})^2\equiv 1$,
+setting $U_k:=\ind_{K_k^{(t)}}(\beta+V_-+G(\cdot,t))$, the IMS identity holds
+at every energy shift $\tau>0$:
+$Q_{P-\beta+\tau}(u)\ge\sum_k\int_{B_k}(|\nabla_g(\chi_k^{(t)}u)|_g^2
+-(U_k-\tau)(\chi_k^{(t)}u)^2)\,dv_g$,
+so~\eqref{eq:ims-decouple} gives
+$\Nlt(P-\beta+\tau)\le\sum_k\Nlt(\Delta_g-U_k+\tau;H_0^1(B_k))$. On each
+normal ball $B_k$ ($n\ge 1$; for $n=1$, $M$ is a flat circle and $C_g=0$),
+\eqref{eq:normal-dist} gives
+\[
+ \int_{B_k}\bigl(|\nabla_g v|_g^2-(U_k-\tau)v^2\bigr)\,dv_g
+ \ge (1-C_g r^2)^2\int_{\R^n}\bigl(|\nabla\tilde v|^2
+     -\widetilde U_k\tilde v^2+\tilde\tau\tilde v^2\bigr)\,dy,
+\]
+with $\widetilde U_k:=\ind_{B(0,r)}(1+C_g r^2)(1-C_g r^2)^{-2}(U_k\circ\exp_{p_k})$
+and $\tilde\tau:=\tau/(1-C_g r^2)$. Integrating against $\gamma\tau^{\gamma-1}\,d\tau$
+via the layer-cake identity
+$\Tr(A)_-^\gamma=\gamma\int_0^\infty\tau^{\gamma-1}\Nlt(A+\tau)\,d\tau$ and
+substituting $\tau=(1-C_g r^2)\tilde\tau$ yields
+\[
+ \Tr(P-\beta)_-^\gamma
+ \le (1-C_g r^2)^\gamma\sum_{k\in I_t}\Tr(-\Delta_{\R^n}-\widetilde U_k)_-^\gamma
+ \le (1+C_{4,\gamma}h^2)L_{\gamma,n}\sum_{k\in I_t}\int_{K_k^{(t)}} U_k^q\,dv_g,
+\]
+since $(1-C_g r^2)^\gamma(1+C_g r^2)^q(1-C_g r^2)^{-(2q+1)}\le 1+C_{4,\gamma}h^2$
+(and equals $1$ for $n=1$). Splitting on $M\setminus S_{\mathrm{grid}}^{(t)}$
+and $S_{\mathrm{grid}}^{(t)}$ (using convexity of $z\mapsto z^q$, $q\ge 1$)
+and averaging via Tonelli's theorem gives~\eqref{eq:lt-riem}: for $n\ge 2$,
+taking $\delta,\eta\asymp\varepsilon$ and $h\asymp\varepsilon^{1/2}$ yields
+collar cost $\kappa_D(\delta)(\delta h)^{-2q}\asymp\varepsilon^{-(3q-1)}
+=\varepsilon^{-(3\gamma+\frac{3n}{2}-1)}$; for $n=1$, $C_g=0$ allows fixing
+$h=h_0$ independently of $\varepsilon$ with $\delta,\eta\asymp\varepsilon$,
+yielding collar cost $\kappa_D(\delta)(\delta h_0)^{-2q}\asymp\varepsilon^{-(2q-1)}
+=\varepsilon^{-2\gamma}$ (dominating the $V_-$ term $\varepsilon^{-(q-1)}$).
+
+For sharpness, given $\sigma\in(0,1)$, dilation invariance and domain
+approximation yield $W\in C_c^\infty(B_{\R^n}(0,1))$, $W\ge 0$, with
+$\Tr(-\Delta_{B(0,1)}^D-W)_-^\gamma>(1-\sigma)L_{\gamma,n}\int_{B(0,1)}W^q\,dy$.
+Setting $W_\rho(x):=\rho^{-2}W(\rho^{-1}\exp_p^{-1}(x))$ on $B_g(p,\rho)$ and
+testing rescaled smooth functions $v(x)=u(\rho^{-1}\exp_p^{-1}(x))$ with
+$u\in C_c^\infty(B_{\R^n}(0,1))$, H\"older's inequality ($q'=\frac{q}{q-1}\in(1,\infty]$)
+gives
+$\int_{B(p,\rho)}|V|v^2\,dv_g\lesssim\|V\|_{L^q(B(p,\rho))}\rho^{n(1-1/q)}\|u\|_{L^{2q'}}^2
+=o(\rho^{n-2})$ as $\rho\to 0^+$ because $n(1-1/q)-(n-2)=\frac{2\gamma}{q}>0$.
+Hence $\liminf_{\rho\to 0^+}\Nlt(P-W_\rho+\rho^{-2}\tau)
+\ge\Nlt(-\Delta_{B(0,1)}^D-W+\tau)$ for every $\tau>0$. By the layer-cake
+identity and Fatou's lemma,
+$\liminf_{\rho\to 0^+}\rho^{2\gamma}\Tr(P-W_\rho)_-^\gamma
+\ge\Tr(-\Delta_{B(0,1)}^D-W)_-^\gamma$, while
+$\int_M W_\rho^q\,dv_g=\rho^{-2\gamma}(1+O(\rho^2))\int_{B(0,1)}W^q\,dy\to\infty$,
+proving sharpness. The explicit values of $L_{\gamma,n}$ are due to Laptev and
+Weidl~\cite{LaptevWeidl} ($\gamma\ge\frac{3}{2}$) and Hundertmark, Lieb, and
+Thomas~\cite{HLT} ($n=1$, $\gamma=\frac{1}{2}$).
+\end{proof}
+
+\section{Universal conformal Weyl law and attainment}\label{sec:weyl}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weyl} and sharpness in Theorem~\ref{thm:clr}]
+\emph{Step 1: Non-coercive lower bound.}
+Fix $k\ge k_*(P)=\Nle(P)+1$. Let $E_{\le 0}\subset H^1(M)$ be the span of the
+nonpositive eigenfunctions of $P$ ($\dim E_{\le 0}=k_*(P)-1$). On its
+$L^2$-orthogonal complement $E_{\le 0}^\perp\cap H^1(M)$, we have both
+$Q_P(u)\ge\lambda_{k_*}(P)\|u\|_{L^2}^2$ (with $\lambda_{k_*}(P)>0$) and
+$Q_P(u)\ge c_1\|u\|_{H^1}^2-C_1\|u\|_{L^2}^2$ (by infinitesimal
+form-boundedness of $V$), so a convex combination gives
+$Q_P(u)\ge c_0\|u\|_{H^1}^2$ with $c_0>0$. Since every $k$-dimensional
+subspace $H\subset H^1(M)$ intersects $E_{\le 0}^\perp$ nontrivially and
+$\int_M\beta u^2\,dv_g\le C_S^2\|\beta\|_{L^{n/2}}\|u\|_{H^1}^2$, we obtain
+$\Lambda_k(P)\ge c_0/C_S^2>0$ directly from~\eqref{eq:minmax}.
+
+Given $\sigma>0$, by~\eqref{eq:minmax} and scale invariance (without assuming
+coercivity, bypassing~\cite[Proposition~4.1]{HPP26}) there exist
+$\beta\in L^{n/2}(M)$ ($\beta>0$ a.e., $\|\beta\|_{L^{n/2}}=1$) with
+$\mu_k(P,\beta)<\Lambda_k(P)+\sigma$ and a $k$-dimensional subspace
+$H\subset H^1(M)$ on which
+$\int_M(|\nabla_g u|_g^2+Vu^2)\,dv_g<(\Lambda_k(P)+2\sigma)\int_M\beta u^2\,dv_g$
+for all $u\in H\setminus\{0\}$. Setting
+$\tilde\beta:=(\Lambda_k(P)+2\sigma)\beta\in L^{n/2}_+(M)$ gives
+$\Nlt(P-\tilde\beta)\ge k$ and
+$\int_M\tilde\beta^{n/2}\,dv_g=(\Lambda_k(P)+2\sigma)^{n/2}$. Inserting
+$\tilde\beta$ into Theorem~\ref{thm:clr} and sending $\sigma\to 0^+$ yields,
+for all $k\ge k_*(P)$ and $\varepsilon\in (0,1]$,
+\begin{equation}\label{eq:k-Lambda}
+ k \le (1+\varepsilon)L_n\Lambda_k(P)^{n/2} + C\,\varepsilon^{-\gamma_n}.
+\end{equation}
+Set $\alpha_n:=\frac{1}{\gamma_n+1}$ and choose
+$\varepsilon=k^{-\alpha_n}\in(0,1]$ in~\eqref{eq:k-Lambda}:
+\[
+ y := L_n k^{-1}\Lambda_k(P)^{n/2}
+ \ge \frac{1-Ck^{-\alpha_n}}{1+k^{-\alpha_n}}
+ = 1 - \frac{(C+1)k^{-\alpha_n}}{1+k^{-\alpha_n}}
+ \ge 1 - (C+1)k^{-\alpha_n}.
+\]
+Because $y\ge 0$ and $\frac{2}{n}\in(0,1)$, any $x>0$ with $y\ge 1-x$ satisfies
+$y^{2/n}\ge 1-x$ (trivially if $x\ge 1$, and by concavity of $s\mapsto s^{2/n}$
+on $[0,1]$ if $x<1$). Hence~\eqref{eq:weyl-quant} holds for all $k\ge k_*(P)$
+with $C':=L_n^{-2/n}(C+1)$.
+
+\emph{Step 2: Matching upper bound and sharpness for arbitrary $V\in L^{n/2}(M)$.}
+Fix $\varepsilon\in (0,1)$. By~\eqref{eq:Ln-def}, density, and dilation
+invariance, there exist $d\ge 1$, nonnegative $W\in C_c^\infty(B_{\R^n}(0,1))$,
+a $d$-dimensional subspace $E\subset C_c^\infty(B_{\R^n}(0,1))$, and $\gamma>0$
+such that $d/\int_{\R^n} W^{n/2}\,dy>(1-\varepsilon)L_n$ and
+$\int_{\R^n}(|\nabla u|^2-Wu^2)\,dy\le -\gamma\int_{\R^n}|\nabla u|^2\,dy$ on
+$E$. Pick $N$ distinct points $p_1,\dots,p_N\in M$ and $\rho\in(0,r_0]$ so
+that the balls $B_g(p_j,\rho)$ are pairwise disjoint. Define
+$W_{j,\rho}(x):=\rho^{-2}W(\rho^{-1}\exp_{p_j}^{-1}(x))$ and
+$E_{j,\rho}:=\{u(\rho^{-1}\exp_{p_j}^{-1}(\cdot)):u\in E\}\subset C_c^\infty(B_g(p_j,\rho))$.
+Changing variables $x=\exp_{p_j}(\rho y)$ and using~\eqref{eq:normal-dist}
+together with H\"older and Euclidean Sobolev ($K_n$), for $v\in E_{j,\rho}$:
+\begin{align*}
+ \int_{B_g(p_j,\rho)}\bigl(|\nabla_g v|_g^2-W_{j,\rho}v^2\bigr)\,dv_g
+ &\le \rho^{n-2}\bigl((1+C_g\rho^2)^2-(1-C_g\rho^2)(1+\gamma)\bigr)
+      \int_{B(0,1)}|\nabla u|^2\,dy,\\
+ \left|\int_{B_g(p_j,\rho)} Vv^2\,dv_g\right|
+ &\le \rho^{n-2}(1+C_g\rho^2)^{\frac{n-2}{n}}K_n^2\|V\|_{L^{n/2}(B_g(p_j,\rho))}
+      \int_{B(0,1)}|\nabla u|^2\,dy.
+\end{align*}
+Since $\max_j\|V\|_{L^{n/2}(B_g(p_j,\rho))}\to 0$ as $\rho\to 0^+$ by absolute
+continuity, $Q_{P-W_{j,\rho}}(v)<0$ on $E_{j,\rho}\setminus\{0\}$ for small
+$\rho>0$. Setting $H_N:=\bigoplus_{j=1}^N E_{j,\rho}$ ($\dim H_N=Nd$) and
+$W_N:=\sum_{j=1}^N W_{j,\rho}$, we have $\Nlt(P-W_N)\ge Nd$ and
+$\int_M W_N^{n/2}\,dv_g\le (1+C_g\rho^2)N\int W^{n/2}<\frac{1+C_g\rho^2}{(1-\varepsilon)L_n}Nd$.
+Sending $\rho\to 0^+$, $N\to\infty$, and $\varepsilon\to 0^+$ proves sharpness
+of $L_n$ in Theorem~\ref{thm:clr}. Moreover, for $Nd\ge k_*(P)$ and $\eta>0$,
+testing $\beta:=W_N+\eta>0$ on $H_N$ gives $\mu_{Nd}(P,\beta)<1$, so
+$\Lambda_{Nd}(P)^{n/2}\le\int_M(W_N+\eta)^{n/2}\,dv_g$; letting $\eta,\rho\to 0^+$
+gives $\Lambda_{Nd}(P)^{n/2}\le\frac{Nd}{(1-\varepsilon)L_n}$. For arbitrary
+$k\ge k_*(P)$, taking $N=\lceil k/d\rceil$ and using monotonicity yields
+$\limsup_{k\to\infty}k^{-2/n}\Lambda_k(P)\le L_n^{-2/n}$, proving
+\eqref{eq:weyl-limit}. Finally, the additive term in~\eqref{eq:clr-main}
+cannot be dropped: for non-coercive $P=\Delta_g$, $\beta\equiv\eta\to 0^+$
+gives $\Nlt(P-\eta)\ge 1$ with $\int\eta^{n/2}\to 0$; for coercive $P=P_g$ on
+any manifold with $L_\infty(M,[g])>L_n$ (such as $\RP^3$ below), taking
+$1+\varepsilon<L_\infty(M,[g])/L_n$ rules out $C=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:attain}]
+Assume $P_g$ is coercive ($k_+=1$) and write $a_j:=\Lambda_j(M,[g])^{n/2}$.
+
+\emph{(a)} Let $\beta\in L^{n/2}_+(M)\setminus\{0\}$ have
+$m:=\Nlt(P_g-\beta)\ge 1$ (if $m=0$, the quotient vanishes). On the
+$m$-dimensional span $E_m^-\subset H^1(M)$ of negative eigenfunctions of
+$P_g-\beta$, compactness of the $H^1$-unit sphere gives $t\in (0,1)$ such that
+$Q_{P_g-t\beta}<0$ on $E_m^-\setminus\{0\}$. Then $\Nlt(P_g-t\beta)\ge m$ while
+$\int_M(t\beta)^{n/2}\,dv_g=t^{n/2}\int_M\beta^{n/2}\,dv_g<\int_M\beta^{n/2}\,dv_g$,
+strictly increasing the quotient. Thus no maximizer exists under $\Nlt$. That
+replacing $\Nlt$ by $\Nle$ preserves both suprema follows from
+$\Nlt(P_g-\beta)\le\Nle(P_g-\beta)\le\Nlt(P_g-(\beta+\sigma))$ as
+$\sigma\to 0^+$.
+
+\emph{(b)} Assume $L_\infty(M,[g])>L_n$. By~\cite[eq.~(5.5)]{HPP26} and
+Theorem~\ref{thm:weyl}, $\inf_{j\ge 1}a_j/j=L_\infty(M,[g])^{-1}<L_n^{-1}
+=\lim_{j\to\infty}a_j/j$, so the infimum is achieved at a minimal finite index
+$i_0\ge 1$. Immediately $L_k(M,[g])=L_\infty(M,[g])$ for all $k\ge i_0$. If
+$i_0=1$, then $\Lambda_1(M,[g])=Y(M,[g])$ is attained by a smooth Yamabe
+metric~\cite{Trudinger,AubinYamabe,Schoen}; if $i_0\ge 2$, minimality of $i_0$
+gives $L_{i_0}(M,[g])>L_{i_0-1}(M,[g])$ and
+$L_{i_0}(M,[g])=L_\infty(M,[g])>L_n\ge L_{i_0}(\Sn^n)$, so
+\cite[Proposition~5.3]{HPP26} (together with~\cite[Theorem~1.2 and Remark~4.3]{HPP25},
+cf.~\cite[Section~5]{HPP26}) guarantees that $\Lambda_{i_0}(M,[g])$ is attained
+by a generalized extremal metric $\beta\in L^{n/2}(M)$ with $\beta>0$ a.e.\ and
+$\|\beta\|_{L^{n/2}}=1$. Set $\tilde\beta:=\Lambda_{i_0}(M,[g])\beta$, so
+$\mu_{i_0}(P_g,\tilde\beta)=1$ and $\int_M\tilde\beta^{n/2}\,dv_g=a_{i_0}$. For
+every $t>0$, $\mu_{i_0}(P_g,(1+t)\tilde\beta)=(1+t)^{-1}<1$, whence
+$\Nlt(P_g-(1+t)\tilde\beta)\ge i_0$. If we had $\Nle(P_g-\tilde\beta)<i_0$,
+then on the $L^2$-orthogonal complement of the nonpositive eigenspace of
+$P_g-\tilde\beta$, positivity of the first positive eigenvalue together with
+infinitesimal form-boundedness of $\tilde\beta$ would yield
+$Q_{P_g-\tilde\beta}(u)\ge c_2\|u\|_{H^1}^2$ ($c_2>0$), forcing
+$Q_{P_g-(1+t)\tilde\beta}>0$ there for small $t>0$ by Sobolev embedding, a
+contradiction. Hence $\Nle(P_g-\tilde\beta)\ge i_0$, and
+$L_\infty(M,[g])=i_0/a_{i_0}\le\Nle(P_g-\tilde\beta)/\int_M\tilde\beta^{n/2}\,dv_g
+\le L_\infty(M,[g])$, proving attainment under $\Nle$.
+
+On $(\Sn^3/\Gamma,g_0)$ with $|\Gamma|\ge 2$, the constant function gives
+$\lambda_1(P_{g_0})=\frac{3}{4}$ and
+$\Vol(\Sn^3/\Gamma,g_0)=2\pi^2/|\Gamma|$, whence
+$\Lambda_1(\Sn^3/\Gamma,[g_0])\le |\Gamma|^{-2/3}\Lambda_1(\Sn^3)$. Using
+$L_3^{(1)}=\Lambda_1(\Sn^3)^{-3/2}=\frac{4}{3\sqrt{3}\pi^2}$ and Lieb's scalar
+bound $L_3\le 6.86924\,L_{0,3}^{\mathrm{cl}}=\frac{6.86924}{6\pi^2}<0.1161$
+(see~\cite{Lieb76,Lieb80}, \cite[Section~4.5]{FrankLT}, \cite[Section~4.5]{FLW},
+and the scalar column of~\cite[Table~1]{HKRV}, where the newer method
+of~\cite{HKRV} gives $7.55151\,L_{0,3}^{\mathrm{cl}}<0.1276$), we obtain
+\begin{equation}\label{eq:rp3-gap}
+ L_\infty(\Sn^3/\Gamma,[g_0]) \ge L_1(\Sn^3/\Gamma,[g_0])
+ \ge |\Gamma|L_3^{(1)} \ge 2L_3^{(1)} = \frac{8}{3\sqrt{3}\pi^2}
+ > 0.1559 > 0.1161 > L_3.
+\end{equation}
+On $M_R=\Sn^1(R)\times\Sn^{n-1}$ ($n\ge 3$) with product metric
+$g_R=R^2d\theta^2+g_{\Sn^{n-1}}$ (and $\omega_{n-1}:=\Vol(\Sn^{n-1},g_{\Sn^{n-1}})$),
+testing $u\equiv 1$ yields
+$\Lambda_1(M_R,[g_R])\le\frac{(n-2)^2}{4}(2\pi R\omega_{n-1})^{2/n}\to 0$ as
+$R\to 0^+$, whence $L_\infty(M_R,[g_R])>L_n$ for small $R$.
+
+\emph{(c)} If $L_k(\Sn^n)=L_n$ for all $k\ge k_0$, then either
+$L_\infty(M,[g])>L_n$ (stabilizing by part~(b)) or $L_\infty(M,[g])=L_n$, in
+which case~\cite[Proposition~5.2]{HPP26} forces
+$L_n=L_k(\Sn^n)\le L_k(M,[g])\le L_\infty(M,[g])=L_n$ for all $k\ge k_0$.
+\end{proof}
+
+\begin{remark}[Consequences for conformal attainment and further geometric operators]\label{rem:outlook}
+Since $\Lambda_\infty(M,[g])=\Lambda_\infty(\Sn^n)$ universally, the leading
+asymptotics of $\Lambda_k(M,[g])$ carry no conformal-geometric information
+beyond the dimension $n$. Ruling out the strict gap
+$\Lambda_\infty(M,[g])<\Lambda_\infty(\Sn^n)$ in~\cite[Theorem~1.4]{HPP26} does
+not exclude infinitely many extremals for other reasons; rather, it redirects
+that question to the subleading behavior of
+$k^{-2/n}\Lambda_k(M,[g])-\Lambda_\infty(\Sn^n)$, where local conformal
+invariants (the Weyl tensor in high dimensions) and global invariants (the ADM
+mass of the conformal Green's function in low dimensions or locally conformally
+flat classes) govern bubble interactions. On the analytic side, because the
+shifted-cube localization treats the sharp model constant purely as a black
+box, it naturally invites extension to nonlocal fractional GJMS operators
+$P_{g,2s}$ ($0<s<n/2$) and to the subelliptic CR Yamabe operator on closed
+strictly pseudoconvex CR manifolds (with Folland--Stein osculating Heisenberg
+balls replacing Euclidean normal balls).
+\end{remark}
+
+\section{Higher-order polyharmonic and GJMS operators}\label{sec:gjms}
+
+Let $(M,g)$ be a closed smooth manifold of dimension $n$, let $m\ge 1$ be an
+integer with $n>2m$, and set $p:=\frac{n}{2m}>1$. Let $\nabla_g^j u$ denote the
+$j$-th covariant derivative tensor of $u\in C^\infty(M)$, with pointwise
+Hilbert--Schmidt norm $|\nabla_g^j u|_g$ induced by $g$, and define
+$A(u):=\int_M |\nabla_g^m u|_g^2\,dv_g$. Because $\Delta_g^m$ and
+$(\nabla_g^m)^*\nabla_g^m$ are formally symmetric smooth differential operators
+with identical principal symbol $|\xi|_g^{2m}$, their difference has order at
+most $2m-1$ and may be absorbed into $R_{2m-1}$. Setting
+$\widetilde R_{2m-1}:=R_{2m-1}+(\Delta_g^m-(\nabla_g^m)^*\nabla_g^m)$, we have
+\[
+ Q_{P-\beta}(u)
+ = A(u) + \int_M u(\widetilde R_{2m-1}u)\,dv_g + \int_M (V-\beta)u^2\,dv_g.
+\]
+Since $n>2m$, $H^m(M)\hookrightarrow L^{\frac{2n}{n-2m}}(M)$ continuously and
+$H^m(M)\hookrightarrow L^2(M)$ compactly, so $Q_{P-\beta}$ is continuous,
+closed, and semibounded below on $H^m(M)$ for $V\in L^p(M)$ and
+$\beta\in L^p_+(M)$. By global Sobolev interpolation on closed $M$, for every
+$1\le j\le m-1$ and $\sigma>0$,
+$\|\nabla_g^j u\|_{L^2}^2\le\sigma A(u)+A_{m,j}(\sigma^{-\frac{j}{m-j}}+1)\|u\|_{L^2}^2$.
+Integrating by parts in $\int_M u(\widetilde R_{2m-1}u)\,dv_g$ to place at most
+$m$ and $m-1$ derivatives on the two factors and applying Young's inequality
+with this interpolation yields, for all $\eta\in(0,\frac{1}{4})$,
+\begin{equation}\label{eq:absorb-R}
+ \left|\int_M u(\widetilde R_{2m-1}u)\,dv_g\right|
+ \le \eta A(u) + C_R\eta^{-(2m-1)}\int_M u^2\,dv_g.
+\end{equation}
+
+The obstacle to higher-order IMS localization is that differentiating a cutoff
+produces lower-order derivatives $\nabla_g^j u$ ($1\le j\le m-1$). A naive
+global interpolation would spread the commutator error across all of $M$ and
+degrade $\gamma_{n,m}$ to $\frac{5n}{2}-1$. We eliminate both losses at once by
+damping the partition on a doubled collar $S_{2\delta}^{(t)}$ so that a
+negative top-order collar energy absorbs every intermediate derivative locally.
+
+\begin{lemma}[Damped higher-order localization]\label{lem:damped}
+Let $\delta\in(0,\frac{1}{16})$ and $h>0$ satisfy $b:=\delta h\le 1$, and let
+$(\chi_k^{(t)})_{k\in I_t}$ be the shifted-cube partition of
+Lemma~\ref{lem:grid}. There exist $z^{(t)}\in C^\infty(M,[0,1])$ with
+$z^{(t)}\equiv 1$ on $S_\delta^{(t)}$ and $\supp(z^{(t)})\subset S_{2\delta}^{(t)}$,
+and a constant $C_m<\infty$ independent of $(\delta,h,t)$, such that with
+$\omega:=1-\frac{1}{2}(z^{(t)})^{2m}\in[\frac{1}{2},1]$ and
+$\tilde\chi_k^{(t)}:=\sqrt{\omega}\,\chi_k^{(t)}$, we have
+$\sum_{k\in I_t}(\tilde\chi_k^{(t)})^2=\omega$,
+$\supp(\tilde\chi_k^{(t)})\subset K_k^{(t)}$, and for all $u\in C^\infty(M)$,
+\begin{equation}\label{eq:damped-ims}
+ \sum_{k\in I_t} A(\tilde\chi_k^{(t)}u)
+ \le A(u) + C_m b^{-2m}\int_M \ind_{S_{2\delta}^{(t)}}u^2\,dv_g.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using the cutoff $\theta$ from Section~\ref{sec:prelim} ($\theta\equiv 0$ on
+$(-\infty,\frac{1}{4}]$, $\theta\equiv 1$ on $[\frac{3}{4},\infty)$), define
+the smooth $1$-periodic function
+$\varphi_\delta(s):=\theta\bigl(\frac{\dist(s,\Z)-\delta}{\delta}\bigr)$
+(which equals $0$ for $\dist(s,\Z)\le\frac{5}{4}\delta$ and $1$ for
+$\dist(s,\Z)\ge\frac{7}{4}\delta$, avoiding the corners of $\dist(\cdot,\Z)$
+at $\Z$ and $\Z+\frac{1}{2}$ since $\frac{7}{4}\delta<\frac{1}{2}$). Set
+\[
+ z(x) := z^{(t)}(x) := 1 - \prod_{r=1}^D\varphi_\delta\!\Bigl(\frac{\iota(x)_r-t_r}{h}\Bigr)
+ \in C^\infty(M,[0,1]).
+\]
+Then $z\equiv 1$ on $S_\delta^{(t)}$, $\supp(z)\subset S:=S_{2\delta}^{(t)}$,
+and since $b=\delta h\le 1$, the product rule and Fa\`a di Bruno formula give
+$|\nabla_g^a z|_g\le C_a'b^{-a}\ind_S$ for every $a\ge 1$.
+
+Write $\tilde\chi_k:=\tilde\chi_k^{(t)}=\sqrt{\omega}\,\chi_k^{(t)}$ with
+$\omega=1-\frac{1}{2}z^{2m}\in[\frac{1}{2},1]$. We claim that for every
+$1\le a\le m$,
+\begin{equation}\label{eq:chi-decay}
+ b^a|\nabla_g^a\tilde\chi_k|_g \le C_a'' z^{2m-a}\ind_{K_k^{(t)}\cap S}.
+\end{equation}
+Indeed, expanding $\nabla_g^a(\sqrt{\omega}\,\chi_k^{(t)})$ by the Leibniz
+rule, every term in which at least one derivative hits $\chi_k^{(t)}$ is
+supported on $K_k^{(t)}\cap S_\delta^{(t)}$, where $z\equiv 1$ (so
+$z^{2m-a}=1$) and Lemma~\ref{lem:grid}(b) gives the bound $O(b^{-a})$. For the
+remaining term $(\nabla_g^a\sqrt{\omega})\chi_k^{(t)}$, applying the Fa\`a di
+Bruno formula to $f(s):=(1-\frac{1}{2}s)^{1/2}$ composed with $z^{2m}$ produces
+products of factors $\nabla_g^{k_1}(z^{2m}),\dots,\nabla_g^{k_\ell}(z^{2m})$
+with $k_1+\dots+k_\ell=a$ and $\ell\ge 1$. Differentiating $z^{2m}$ a total of
+$k_r\le m$ times leaves at least $2m-k_r$ undifferentiated factors of $z$, so
+$|\nabla_g^{k_r}(z^{2m})|_g\lesssim b^{-k_r}z^{2m-k_r}\ind_S$; multiplying
+across $r=1,\dots,\ell$ yields
+$|\nabla_g^a\sqrt{\omega}|_g\lesssim b^{-a}z^{2m\ell-a}\ind_S\le b^{-a}z^{2m-a}\ind_S$,
+proving~\eqref{eq:chi-decay}.
+
+Set $F_j:=b^j\bigl(\int_M\ind_S z^{2j}|\nabla_g^j u|_g^2\,dv_g\bigr)^{1/2}$ for
+$0\le j\le m$. By the tensor Leibniz rule,
+$\nabla_g^m(\tilde\chi_k u)=\tilde\chi_k\nabla_g^m u+\mathcal R_k(u)$ with
+$|\mathcal R_k(u)|_g\lesssim\sum_{a=1}^m|\nabla_g^a\tilde\chi_k|_g|\nabla_g^{m-a}u|_g$.
+By~\eqref{eq:chi-decay} (with $j=m-a$),
+$b^m|\mathcal R_k(u)|_g\lesssim\ind_{K_k^{(t)}\cap S}\,z^m\sum_{j=0}^{m-1}b^j z^j|\nabla_g^j u|_g$.
+Summing $|\nabla_g^m(\tilde\chi_k u)|_g^2$ over $k\in I_t$ (at most $2^D$
+nonzero terms at each $x\in M$), using
+$\sum_k\tilde\chi_k^2=\omega=1-\frac{1}{2}z^{2m}$, and bounding the cross-term
+$2b^{2m}\sum_k\tilde\chi_k\langle\nabla_g^m u,\mathcal R_k(u)\rangle_g$ via
+Cauchy--Schwarz and Young's inequality with coefficient $\frac{1}{4}$ on
+$b^{2m}z^{2m}|\nabla_g^m u|_g^2$, we obtain after integrating over $M$:
+\begin{equation}\label{eq:damped-pre}
+ b^{2m}\sum_{k\in I_t} A(\tilde\chi_k u)
+ \le b^{2m}A(u) - \frac{1}{4}F_m^2 + C_3\sum_{j=0}^{m-1}F_j^2.
+\end{equation}
+If $m=1$, dividing by $b^2$ immediately yields~\eqref{eq:damped-ims}.
+
+Suppose $m\ge 2$ and let $1\le j\le m-1$. Denote by $\nabla_g^*$ the formal
+$L^2$-adjoint of $\nabla_g$ on covariant tensors, given in a local orthonormal
+frame $\{e_a\}$ by
+$(\nabla_g^* W)(\cdot)=-\sum_{a=1}^n(\nabla_{e_a}W)(e_a,\cdot)$, which obeys
+$|\nabla_g^* W|_g\le\sqrt{n}\,|\nabla_g W|_g$ and
+$\nabla_g^*(fW)=f\nabla_g^* W-\iota_{\nabla_g f}W$ for scalar $f$ (without
+commuting derivatives). Applying this to $W=\nabla_g^j u$ and $f=z^{2j}$ gives
+\begin{align*}
+ \int_M z^{2j}|\nabla_g^j u|_g^2\,dv_g
+ &= \int_M\langle\nabla_g(\nabla_g^{j-1}u),\,z^{2j}\nabla_g^j u\rangle_g\,dv_g\\
+ &= \int_M\bigl\langle\nabla_g^{j-1}u,\,
+    z^{2j}\nabla_g^*(\nabla_g^j u)-2jz^{2j-1}\iota_{\nabla_g z}(\nabla_g^j u)\bigr\rangle_g\,dv_g.
+\end{align*}
+Multiplying by $b^{2j}$ and using $|\nabla_g^*(\nabla_g^j u)|_g\le\sqrt{n}\,|\nabla_g^{j+1}u|_g$,
+$b|\nabla_g z|_g\le C_1'\ind_S$, and Cauchy--Schwarz yields
+\[
+ F_j^2 \le K_0 F_{j-1}(F_{j+1}+F_j) \qquad (1\le j\le m-1),
+\]
+with $K_0:=\max(\sqrt{n},2mC_1')$. We claim by induction on $j\in\{1,\dots,m-1\}$
+that for every $\tau>0$ there exists $C_{j,\tau}<\infty$ such that
+$F_j\le\tau F_{j+1}+C_{j,\tau}F_0$. For $j=1$, Young's inequality gives
+$F_1^2\le K_0 F_0 F_2+\frac{1}{2}F_1^2+\frac{1}{2}K_0^2 F_0^2$, hence
+$F_1^2\le\tau^2 F_2^2+K_0^2(\tau^{-2}+1)F_0^2$. For $j\ge 2$, substituting the
+inductive bound $F_{j-1}\le s F_j+C_{j-1,s}F_0$ into
+$F_j^2\le K_0 F_{j-1}(F_{j+1}+F_j)$ and applying Young's inequality with
+$s:=\min\bigl(\frac{1}{4K_0},\frac{\tau}{2\sqrt{2}\,K_0}\bigr)$ gives
+$F_j^2\le\frac{3}{4}F_j^2+\frac{\tau^2}{4}F_{j+1}^2+C'_{j,\tau}F_0^2$, closing
+the induction. Iterating from $j$ up to $m$ shows that for every $\tau'>0$,
+$\sum_{j=0}^{m-1}F_j^2\le\tau' F_m^2+C_{m,\tau'}F_0^2$. Choosing
+$\tau'=\frac{1}{4C_3}$ in~\eqref{eq:damped-pre} cancels $-\frac{1}{4}F_m^2$ and
+dividing by $b^{2m}$ yields~\eqref{eq:damped-ims}.
+\end{proof}
+
+\begin{lemma}[Higher-order normal-coordinate comparison]\label{lem:ho-normal}
+There exist $r_0=r_0(M,g,m)\in(0,\frac{1}{2}\inj(M,g)]$ and $C_{g,m}<\infty$
+such that for all $p\in M$, $r\in (0,r_0]$, and $v\in C_c^\infty(B_g(p,r))$
+with $\tilde v:=v\circ\exp_p\in C_c^\infty(B_{\R^n}(0,r))$,
+\begin{equation}\label{eq:ho-normal}
+ \int_{B_g(p,r)} |\nabla_g^m v|_g^2\,dv_g
+ \ge (1-C_{g,m}r^2)\int_{\R^n} |\nabla_{\R^n}^m\tilde v|^2\,dy
+ = (1-C_{g,m}r^2)\int_{\R^n} \tilde v(-\Delta_{\R^n})^m\tilde v\,dy.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The equality on the right of~\eqref{eq:ho-normal} is Plancherel's identity in
+$\R^n$. In geodesic normal coordinates $y\in B_{\R^n}(0,r)$ at $p$, the
+Christoffel symbols satisfy $\Gamma^k_{ij}(y)=O(|y|)$ with all higher
+derivatives uniformly bounded in $p\in M$. By induction on $m$, the coordinate
+components of $\nabla_g^m v$ satisfy
+\[
+ (\nabla_g^m\tilde v)_{i_1\cdots i_m} - \partial_{i_1}\cdots\partial_{i_m}\tilde v
+ = \sum_{|\alpha|=m-1} a^{(m-1)}_{i_1\cdots i_m,\alpha}(y)\partial^\alpha\tilde v
+   + \sum_{1\le |\alpha|\le m-2} a^{(|\alpha|)}_{i_1\cdots i_m,\alpha}(y)\partial^\alpha\tilde v,
+\]
+with no zeroth-order term (as $\nabla_g(1)=0$), where each $a^{(m-1)}$ is
+linear in the undifferentiated Christoffel symbols (so $|a^{(m-1)}(y)|\le Cr$)
+and each $a^{(|\alpha|)}$ ($|\alpha|\le m-2$) is uniformly bounded. By
+Poincar\'e's inequality on $B_{\R^n}(0,r)$ iterated $m-|\alpha|$ times,
+$\|\partial^\alpha\tilde v\|_{L^2}\le (C_P r)^{m-|\alpha|}\|\nabla_{\R^n}^m\tilde v\|_{L^2}$,
+so both sums have $L^2(B(0,r),dy)$-norm $O(r^2)\|\nabla_{\R^n}^m\tilde v\|_{L^2}$.
+Combining $\|\nabla_g^m\tilde v-\nabla_{\R^n}^m\tilde v\|_{L^2}\le C_0 r^2\|\nabla_{\R^n}^m\tilde v\|_{L^2}$
+with~\eqref{eq:normal-dist} yields~\eqref{eq:ho-normal}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gjms}]
+Fix $\delta\in(0,\frac{1}{16})$, $\eta\in(0,\frac{1}{4})$, and
+$h\in(0,\min(h_0,1)]$ (so $b=\delta h\le 1$). Combining~\eqref{eq:absorb-R}
+and Lemma~\ref{lem:damped} with the identity
+$1=\omega^{-1}\sum_{k\in I_t}(\tilde\chi_k^{(t)})^2$ gives, for all
+$u\in C^\infty(M)$ and hence by $H^m$-density for all $u\in H^m(M)$,
+\[
+ Q_{P-\beta}(u)
+ \ge (1-\eta)\sum_{k\in I_t}\int_{B_k}\Bigl(|\nabla_g^m(\tilde\chi_k^{(t)}u)|_g^2
+     - U_k(\tilde\chi_k^{(t)}u)^2\Bigr)\,dv_g,
+\]
+where
+$U_k:=\ind_{K_k^{(t)}}(1-\eta)^{-1}\omega^{-1}
+(\beta+V_-+C_R\eta^{-(2m-1)}+C_m b^{-2m}\ind_{S_{2\delta}^{(t)}})$.
+Projecting the negative eigenspace of $P-\beta$ onto the direct sum of the
+negative eigenspaces of $(\nabla_g^m)^*\nabla_g^m-U_k$ on $H_0^m(B_k)$,
+applying Lemma~\ref{lem:ho-normal} and Rozenblum's polyharmonic CLR
+inequality~\eqref{eq:Lnm-def} on each $B_k$ ($p=\frac{n}{2m}>1$), and summing
+over $k\in I_t$ yields
+\[
+ \Nlt(P-\beta)
+ \le (1+C_{4,m}h^2)L_{n,m}\sum_{k\in I_t}\int_{K_k^{(t)}} U_k^p\,dv_g.
+\]
+Split $M=(M\setminus S_{2\delta}^{(t)})\sqcup S_{2\delta}^{(t)}$. On
+$M\setminus S_{2\delta}^{(t)}$, we have $N=1$, $\omega=1$, and
+$\ind_{S_{2\delta}^{(t)}}=0$, so convexity of $s\mapsto s^p$ gives, for any
+$\sigma\in(0,1]$,
+\[
+ \sum_{k\in I_t} U_k^p
+ \le (1-\eta)^{-p}\Bigl[(1+\sigma)^{p-1}\beta^p
+     + 2^{p-1}(1+\sigma^{-1})^{p-1}\bigl(V_-^p+C_R^p\eta^{-(2m-1)p}\bigr)\Bigr].
+\]
+On $S_{2\delta}^{(t)}$, we have $(1-\eta)^{-1}\omega^{-1}\le 4$, so Jensen's
+inequality gives
+\[
+ \sum_{k\in I_t} U_k^p
+ \le 4^{2p-1}N(x,t)\bigl(\beta^p+V_-^p+C_R^p\eta^{-(2m-1)p}+C_m^p b^{-2mp}\bigr),
+\]
+where $b^{-2mp}=(\delta h)^{-n}$. Averaging over $t\sim\mathrm{Unif}([0,h)^D)$
+by Tonelli's theorem and~\eqref{eq:shift-laws} with $\rho=2\delta$ (so
+$\tilde\kappa_D(\delta):=\EE_t[N\ind_{S_{2\delta}^{(t)}}]\le 6D(\frac{5}{4})^{D-1}\delta$)
+gives
+\begin{align*}
+ \Nlt(P-\beta) \le (1+C_{4,m}h^2)L_{n,m}\Bigl[
+ &\bigl((1-\eta)^{-p}(1+\sigma)^{p-1}(1-4\delta)^D+4^{2p-1}\tilde\kappa_D(\delta)\bigr)
+  \int_M\beta^p\,dv_g\\
+ &+ C_5\sigma^{-(p-1)}\bigl(\|V_-\|_{L^p}^p+\eta^{-(2m-1)p}\Vol(M,g)\bigr)\\
+ &+ C_6\tilde\kappa_D(\delta)(\delta h)^{-n}\Vol(M,g)\Bigr].
+\end{align*}
+Choosing $\delta,\eta,\sigma\asymp\varepsilon$ and $h\asymp\varepsilon^{1/2}$
+makes the leading coefficient at most $(1+\varepsilon)L_{n,m}$. Since
+$p=\frac{n}{2m}$, the $\widetilde R_{2m-1}$ cost scales as
+$\sigma^{-(p-1)}\eta^{-(2m-1)p}\asymp\varepsilon^{1-2mp}=\varepsilon^{-(n-1)}$,
+the $V_-$ cost scales as $\varepsilon^{-(\frac{n}{2m}-1)}$, and the collar cost
+scales as $\tilde\kappa_D(\delta)(\delta h)^{-n}\asymp\varepsilon^{-(\frac{3n}{2}-1)}$,
+which dominates both. Lemma~\ref{lem:nle} upgrades $\Nlt$ to $\Nle$ and proves
+the CLR bound.
+
+Converting the CLR bound to
+$k^{-2m/n}\Lambda_k(P)\ge L_{n,m}^{-2m/n}-C'k^{-\frac{2}{3n}}$ repeats Step~1
+of Section~\ref{sec:weyl} on $H^m(M)$ using $\frac{2m}{n}\in(0,1)$. The
+matching upper bound $\limsup_{k\to\infty}k^{-2m/n}\Lambda_k(P)\le L_{n,m}^{-2m/n}$
+and sharpness of $L_{n,m}$ repeat Step~2 of Section~\ref{sec:weyl} with
+$W_{j,\rho}(x):=\rho^{-2m}W(\rho^{-1}\exp_{p_j}^{-1}(x))$: the principal term
+scales as $\rho^{n-2m}(1+O(\rho^2))$, $R_{2m-1}$ contributes $O(\rho^{n-2m+1})$,
+and $V\in L^p(M)$ contributes $O(\|V\|_{L^p(B(p_j,\rho))})\rho^{n-2m}=o(\rho^{n-2m})$.
+For $P_{g,2m}$ under $h=wg$, the conformal covariance
+$w^{\frac{n+2m}{4}}P_{h,2m}(w^{-\frac{n-2m}{4}}u)=P_{g,2m}u$ gives
+\[
+ \lambda_k(P_{h,2m})\Vol(M,h)^{2m/n}=\mu_k(P_{g,2m},\beta)\|\beta\|_{L^p}
+\]
+for $\beta:=w^m$, so smooth approximation yields
+$\Lambda_k(P_{g,2m})=\Lambda_k^{(2m)}(M,[g])$~\cite{HPP25}. On $(\Sn^n,g_0)$,
+stereographic projection maps $P_{g_0,2m}$ to $(-\Delta_{\R^n})^m$, and since
+$n>2m$ a single point $\{N\}$ has zero $H^m$-capacity (smooth radial cutoffs on
+$B(N,2\rho)$ have $H^m$-error $O(\rho^{(n-2m)/2})\to 0$), so
+$C_c^\infty(\Sn^n\setminus\{N\})$ is dense in $H^m(\Sn^n)$ and
+$\Lambda_\infty^{(2m)}(\Sn^n)=L_{n,m}^{-2m/n}$.
+\end{proof}
+
+\section{Compact manifolds with smooth boundary}\label{sec:boundary}
+
+Let $(M,g)$ be a compact smooth Riemannian manifold of dimension $n\ge 3$ with
+smooth boundary $\partial M\neq\emptyset$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+\emph{(a) Dirichlet.} Attaching a collar $\partial M\times[0,1]$ and doubling
+smoothly embeds $(M,g)$ isometrically into a closed smooth manifold
+$(\widehat M,\hat g)$. Choose a smooth extension $\widetilde R$ of $R_{2m-1}$
+of order at most $2m-1$ on $\widehat M$ and symmetrize it via its formal
+$L^2(\widehat M,dv_{\hat g})$-adjoint:
+$\widehat R_{2m-1}:=\frac{1}{2}(\widetilde R+\widetilde R^*)$. Because
+$R_{2m-1}$ is formally symmetric on $(M,g)$, $\widehat R_{2m-1}$ is smooth,
+formally symmetric on $(\widehat M,\hat g)$, and agrees with $R_{2m-1}$ on $M$.
+Extending $V$ and $\beta$ by $0$ outside $M$, zero extension
+$H_0^m(M)\hookrightarrow H^m(\widehat M)$ preserves the quadratic form and
+gives $\Nle(P-\beta;H_0^m(M))\le\Nle(\widehat P-\hat\beta;H^m(\widehat M))$.
+Theorems~\ref{thm:clr} and~\ref{thm:gjms} on $(\widehat M,\hat g)$ immediately
+yield the sharp CLR and Weyl bounds with constant $L_{n,m}$ (for locally
+conformally flat $(M,g)$ with $m=1$, cover $M$ directly by finitely many
+conformal charts and apply Section~\ref{subsec:sharpened} to
+$u\in C_c^\infty(\operatorname{int}M)$). The same zero-extension bound holds
+for any relatively compact open subset $\Omega\Subset\widehat M$ with no
+regularity assumption on $\partial\Omega$, extending~\cite[Corollary~4.36]{FLW}.
+Sharpness and the upper bound for $\Lambda_k$ follow from interior points
+$p_1,\dots,p_N\in\operatorname{int}M$ as in Section~\ref{sec:weyl}.
+
+\emph{(b) Half-space constant and boundary obstruction.} Even reflection across
+$\{y_n=0\}$ injects $H^1(\R^n_+)$ into $H^1(\R^n)$ while doubling both the
+quadratic form and $\int W^{n/2}\,dy$, proving $L_n^{\mathcal N}(\R^n_+)\le 2L_n$.
+For the lower bound in~\eqref{eq:half-bounds}, fix any $d\ge 1$ and any
+$W\in L^{n/2}_+(\R^n)\setminus\{0\}$ with mass $M_W:=\int_{\R^n}W^{n/2}\,dx>0$
+and $m_W:=\Nlt(-\Delta_{\R^n}-W)\ge 1$. Set $k:=\min(d,m_W)\in\{1,\dots,d\}$.
+By continuity of $s\mapsto\int_{\{x_n<s\}}W^{n/2}\,dx$, choose a hyperplane
+$\{x_n=s\}$ splitting $\R^n$ into half-spaces $H_-,H_+$ with masses
+$M_-:=\int_{H_-}W^{n/2}\,dx=\frac{1}{k+1}M_W$ and
+$M_+:=\int_{H_+}W^{n/2}\,dx=\frac{k}{k+1}M_W$. Restriction injects $H^1(\R^n)$
+into $H^1(H_-)\times H^1(H_+)$ while preserving the quadratic form, so
+$k\le m_W\le d_-+d_+$, where
+$d_\pm:=\Nlt(-\Delta_{H_\pm}^{\mathcal N}-W|_{H_\pm})$. Either $d_-\ge 1$
+(giving $d_-/M_-\ge(k+1)/M_W$) or $d_-=0$ and hence $d_+\ge k$ (giving
+$d_+/M_+\ge(k+1)/M_W$). Identifying $H_\pm$ isometrically with $\R^n_+$ and
+using $\frac{k+1}{k}\ge\frac{d+1}{d}$, we obtain
+\[
+ L_n^{\mathcal N}(\R^n_+) \ge \frac{k+1}{M_W}
+ = \frac{k+1}{k}\cdot\frac{\min(d,\Nlt(-\Delta_{\R^n}-W))}{\int_{\R^n}W^{n/2}\,dx}
+ \ge \frac{d+1}{d}\cdot\frac{\min(d,\Nlt(-\Delta_{\R^n}-W))}{\int_{\R^n}W^{n/2}\,dx}.
+\]
+Taking the supremum over $W$ (and recalling the stereographic identification of
+$L_d(\Sn^n)$~\cite[eqs.~(5.8)--(5.10)]{HPP26}) proves~\eqref{eq:half-bounds}.
+Evaluating~\eqref{eq:half-bounds} at $d=1$ gives
+$L_n^{\mathcal N}(\R^n_+)\ge 2L_n^{(1)}$, while letting $d\to\infty$ gives
+$L_n^{\mathcal N}(\R^n_+)\ge L_n$; if $L_d(\Sn^n)=L_n$ for some finite $d$,
+then $L_n^{\mathcal N}(\R^n_+)\ge\frac{d+1}{d}L_n>L_n$. In dimension $n=3$,
+\eqref{eq:rp3-gap} gives $L_3^{\mathcal N}(\R^3_+)\ge 2L_3^{(1)}>0.1559>0.1161>L_3$.
+
+\emph{(c) Neumann and Robin via a two-scale boundary split.} Let
+$y_n(x):=d_g(x,\partial M)$. By compactness and smoothness of $\partial M$,
+there exist $r_*>0$ and $C_\partial<\infty$ such that $y_n$ is smooth on the
+collar $U_*:=\{y_n<4r_*\}$ with $|\nabla_g y_n|_g\equiv 1$ and
+$\Vol_g(\{y_n<\rho\})\le C_\partial\rho$ for all $\rho\in(0,3r_*]$. For each
+$q\in\partial M$, let
+$\Phi_q(y',y_n):=\exp^\perp_{\exp^{\partial M}_q(y')}(y_n(-\nu))$ be Fermi
+coordinates on the half-cylinder $H(3r):=B_{\R^{n-1}}(0,3r)\times[0,3r)$. By
+Gauss's lemma, there exist $r_0\in(0,r_*]$ and $C_F<\infty$ ($C_F r_0\le\frac{1}{8}$)
+such that for all $q\in\partial M$ and $r\in(0,r_0]$, uniformly on $H(3r)$,
+\begin{equation}\label{eq:fermi-dist}
+ (1-C_F r)|\xi|^2 \le g^{ij}(y)\xi_i\xi_j \le (1+C_F r)|\xi|^2,
+ \qquad 1-C_F r \le \sqrt{\det g(y)} \le 1+C_F r.
+\end{equation}
+On $H(3r)$ we therefore have $g_{ij}\xi^i\xi^j\ge(1+C_F r)^{-1}|\xi|^2\ge\frac{8}{9}|\xi|^2$.
+Any curve starting at $q=\Phi_q(0)$ and exiting $\Phi_q(H(3r))$ first hits
+$\partial_{\mathrm{int}}H(3r)=\{\max(|y'|,y_n)=3r\}$ (where $|y|\ge 3r$), hence
+has $g$-length at least $\sqrt{8/9}\cdot 3r=2\sqrt{2}\,r>2r$. Consequently,
+\begin{equation}\label{eq:fermi-ball}
+ B_g(q,2r)\cap M \Subset \Phi_q(H(3r)) \qquad \forall q\in\partial M,\ r\in(0,r_0].
+\end{equation}
+
+By trace interpolation on $U_*$, $\int_{\partial M}u^2\,d\sigma_g
+\le\eta_0\int_M|\nabla_g u|_g^2\,dv_g+C_T\eta_0^{-1}\int_M u^2\,dv_g$ for all
+$\eta_0\in(0,1]$ and $u\in H^1(M)$. Setting
+$\eta_0=\eta/(\|\alpha_-\|_{L^\infty}+1)$ ($\eta\in(0,\frac{1}{4})$) and
+$W:=(1-\eta)^{-1}(\beta+V_-+C_\alpha\eta^{-1})$ with
+$C_\alpha:=C_T\|\alpha_-\|_{L^\infty}(\|\alpha_-\|_{L^\infty}+1)$ absorbs the
+Robin boundary integral:
+\[
+ Q_{P_{\mathrm{Rob}}-\beta}(u)
+ \ge (1-\eta)\int_M\bigl(|\nabla_g u|_g^2-Wu^2\bigr)\,dv_g.
+\]
+
+Fix $\varepsilon\in(0,1]$, $\delta\in(0,\frac{1}{8})$, and a collar scale
+$\ell\in(0,\frac{r_0}{2}]$, and set $r:=2\ell\le r_0$ and
+$h_{\mathrm{b}}:=\frac{\ell}{2L\sqrt{D}}$. For $s\in[\ell,2\ell]$, define
+smooth cutoffs $\chi_{\mathrm{int}}^{(s)},\chi_{\mathrm{bdry}}^{(s)}\in C^\infty(M,[0,1])$
+depending only on $y_n$ by
+$\chi_{\mathrm{int}}^{(s)}(x):=\sin\bigl(\frac{\pi}{2}\theta(\frac{y_n(x)-s+\delta\ell}{2\delta\ell})\bigr)$
+and
+$\chi_{\mathrm{bdry}}^{(s)}(x):=\cos\bigl(\frac{\pi}{2}\theta(\frac{y_n(x)-s+\delta\ell}{2\delta\ell})\bigr)$
+on the shell $A^{(s)}:=\{|y_n-s|\le\delta\ell\}\subset U_*$, extended smoothly
+by $(0,1)$ for $y_n\le s-\delta\ell$ and $(1,0)$ for $y_n\ge s+\delta\ell$.
+Then $(\chi_{\mathrm{int}}^{(s)})^2+(\chi_{\mathrm{bdry}}^{(s)})^2\equiv 1$,
+$G_{\mathrm{cut}}(\cdot,s):=|\nabla_g\chi_{\mathrm{int}}^{(s)}|_g^2
++|\nabla_g\chi_{\mathrm{bdry}}^{(s)}|_g^2\le c_\theta(\delta\ell)^{-2}\ind_{A^{(s)}}$,
+$\supp(\chi_{\mathrm{int}}^{(s)})\subset\{y_n>s-\delta\ell\}\Subset\operatorname{int}M$,
+and $\supp(\chi_{\mathrm{bdry}}^{(s)})\subset M_s:=\{y_n<s+\delta\ell\}\subset\{y_n<3\ell\}$.
+
+Applying the pointwise IMS identity first to $(\chi_{\mathrm{int}}^{(s)},\chi_{\mathrm{bdry}}^{(s)})$
+and then applying the shifted-cube partition $(\chi_k^{(t)})_{k\in I_t}$ of
+Lemma~\ref{lem:grid} at mesh $h_{\mathrm{b}}$ ($t\in[0,h_{\mathrm{b}})^D$) to
+$\chi_{\mathrm{bdry}}^{(s)}u$ yields (with no boundary terms, extended to
+$H^1(M)$ by density):
+\begin{align*}
+ \int_M\bigl(|\nabla_g u|_g^2-Wu^2\bigr)\,dv_g
+ &= \int_M\bigl(|\nabla_g(\chi_{\mathrm{int}}^{(s)}u)|_g^2
+    - W_{\mathrm{int}}^{(s)}(\chi_{\mathrm{int}}^{(s)}u)^2\bigr)\,dv_g\\
+ &\quad + \sum_{k\in I_{t,s}}\int_{\Omega_k}
+    \Bigl(|\nabla_g(\chi_k^{(t)}\chi_{\mathrm{bdry}}^{(s)}u)|_g^2
+    - U_k^{(s,t)}(\chi_k^{(t)}\chi_{\mathrm{bdry}}^{(s)}u)^2\Bigr)\,dv_g,
+\end{align*}
+where $I_{t,s}:=\{k\in I_t:K_k^{(t)}\cap M_s\neq\emptyset\}$,
+$G_{\mathrm{grid}}(\cdot,t):=\sum_{k\in I_t}|\nabla_g\chi_k^{(t)}|_g^2$,
+$W_{\mathrm{int}}^{(s)}:=\ind_{\{y_n\ge s-\delta\ell\}}(W+G_{\mathrm{cut}}(\cdot,s))$,
+and
+$U_k^{(s,t)}:=\ind_{K_k^{(t)}\cap M_s}(W+G_{\mathrm{cut}}(\cdot,s)+G_{\mathrm{grid}}(\cdot,t))$.
+For each $k\in I_{t,s}$, picking $p_k\in K_k^{(t)}\cap M_s$ and a nearest point
+$q_k\in\partial M$ gives $d_g(p_k,q_k)<3\ell$; since
+$\diam_g(K_k^{(t)})<2L\sqrt{D}h_{\mathrm{b}}=\ell$, every $x\in K_k^{(t)}$
+obeys $d_g(x,q_k)<4\ell=2r$, so~\eqref{eq:fermi-ball} yields
+$K_k^{(t)}\Subset\Omega_k:=\Phi_{q_k}(H(3r))$. Let
+$H^1_{\partial_{\mathrm{int}}}(\Omega_k)$ be the $H^1(\Omega_k)$-closure of
+$\{v\in C^\infty(\overline{\Omega_k}):\supp(v)\subset\Omega_k\}$ (vanishing
+near $\overline{\Omega_k}\setminus\Omega_k$, free on $\Omega_k\cap\partial M$).
+Since $\chi_{\mathrm{int}}^{(s)}u\in H_0^1(M)$ and
+$\chi_k^{(t)}\chi_{\mathrm{bdry}}^{(s)}u\in H^1_{\partial_{\mathrm{int}}}(\Omega_k)$,
+spectral projection gives
+\[
+ \Nlt(P_{\mathrm{Rob}}-\beta)
+ \le \Nlt\bigl(\Delta_g-W_{\mathrm{int}}^{(s)};\,H_0^1(M)\bigr)
+   + \sum_{k\in I_{t,s}}\Nlt\bigl(\Delta_g-U_k^{(s,t)};\,H^1_{\partial_{\mathrm{int}}}(\Omega_k)\bigr).
+\]
+
+On the interior term we apply part~(a) ($m=1$, $V\equiv 0$, parameter $\eta$)
+and $L_n\le L_n^{\mathcal N}(\R^n_+)$:
+\[
+ \Nlt\bigl(\Delta_g-W_{\mathrm{int}}^{(s)};\,H_0^1(M)\bigr)
+ \le (1+\eta)L_n^{\mathcal N}(\R^n_+)\int_{\{y_n\ge s-\delta\ell\}}
+     \bigl(W+G_{\mathrm{cut}}(\cdot,s)\bigr)^{n/2}\,dv_g
+   + C_{\mathrm{Dir}}\eta^{-\gamma_n}.
+\]
+On each collar tile $k\in I_{t,s}$, pulling
+$v\in C^\infty(\overline{\Omega_k})$ ($\supp(v)\subset\Omega_k$) back via
+$\Phi_{q_k}$ and extending by $0$ outside $H(3r)$ produces a function in
+$C_c^\infty(\overline{\R^n_+})\subset H^1(\R^n_+)$; comparing
+via~\eqref{eq:fermi-dist} ($r=2\ell$) and applying~\eqref{eq:Ln-half} gives
+\begin{align*}
+ \sum_{k\in I_{t,s}}\Nlt\bigl(\Delta_g-U_k^{(s,t)};\,H^1_{\partial_{\mathrm{int}}}(\Omega_k)\bigr)
+ &\le (1+C_4'\ell)L_n^{\mathcal N}(\R^n_+)\\
+ &\quad\times\int_{M_s}N(x,t)
+      \bigl(W+G_{\mathrm{cut}}(x,s)+G_{\mathrm{grid}}(x,t)\bigr)^{n/2}\,dv_g.
+\end{align*}
+Split $\{y_n\ge s-\delta\ell\}=\{y_n>s+\delta\ell\}\sqcup A^{(s)}$ and
+$M_s=((M_s\setminus A^{(s)})\setminus S_{\mathrm{grid}}^{(t)})
+\sqcup((M_s\setminus A^{(s)})\cap S_{\mathrm{grid}}^{(t)})\sqcup A^{(s)}$.
+The two main regions $\{y_n>s+\delta\ell\}$ and
+$(M_s\setminus A^{(s)})\setminus S_{\mathrm{grid}}^{(t)}$ are disjoint, with
+$N=1$ and $G_{\mathrm{cut}}=G_{\mathrm{grid}}=0$ on them. On $A^{(s)}$ and
+$M_s\cap S_{\mathrm{grid}}^{(t)}$, both $G_{\mathrm{cut}}$ and
+$G_{\mathrm{grid}}$ are $O((\delta\ell)^{-2})$. Averaging over independent
+$s\sim\mathrm{Unif}([\ell,2\ell])$ and $t\sim\mathrm{Unif}([0,h_{\mathrm{b}})^D)$
+by Tonelli's theorem, we have
+$\PP_s(x\in A^{(s)})\le 2\delta\ind_{\{y_n<3\ell\}}(x)$ and
+$\EE_{s,t}[N\ind_{M_s\cap S_{\mathrm{grid}}^{(t)}}]\le\kappa_D(\delta)\ind_{\{y_n<3\ell\}}(x)$
+for every $x\in M$, whence
+\begin{align*}
+ \Nlt(P_{\mathrm{Rob}}-\beta)
+ &\le (1+C_5(\eta+\ell+\delta))L_n^{\mathcal N}(\R^n_+)\int_M W^{n/2}\,dv_g\\
+ &\quad + C_6\delta(\delta\ell)^{-n}\Vol_g(\{y_n<3\ell\})
+        + C_{\mathrm{Dir}}\eta^{-\gamma_n}.
+\end{align*}
+Expanding $W^{n/2}$ via convexity with parameter $\sigma\in(0,1]$ and choosing
+$\delta,\eta,\sigma,\ell\asymp\varepsilon$ makes the coefficient of
+$L_n^{\mathcal N}(\R^n_+)\int_M\beta^{n/2}\,dv_g$ at most $1+\varepsilon$.
+Because $\Vol_g(\{y_n<3\ell\})\le 3C_\partial\ell$, the collar and cut-shell
+cost scales as
+$\delta(\delta\ell)^{-n}\ell=\delta^{-(n-1)}\ell^{-(n-1)}\asymp\varepsilon^{-(2n-2)}$,
+dominating the interior Dirichlet cost $\varepsilon^{-\gamma_n}$ (since
+$\gamma_n\le\frac{3n}{2}-1<2n-2$ for all $n\ge 3$), the Robin cost
+$\sigma^{-(\frac{n}{2}-1)}\eta^{-n/2}\asymp\varepsilon^{-(n-1)}$, and the $V_-$
+cost $\varepsilon^{-(\frac{n}{2}-1)}$. Lemma~\ref{lem:nle} upgrades $\Nlt$ to
+$\Nle$, and Step~1 of Section~\ref{sec:weyl} gives
+$k^{-2/n}\Lambda_k(P_{\mathrm{Rob}})\ge L_n^{\mathcal N}(\R^n_+)^{-2/n}-C'k^{-\frac{1}{2n-1}}$.
+
+For sharpness and the matching upper bound, choose $d\ge 1$, nonnegative
+$W\in C_c^\infty(\overline{\R^n_+})$ and a $d$-dimensional subspace
+$E\subset C_c^\infty(\overline{\R^n_+})$ supported in $H(1)$ with
+$d/\int_{\R^n_+}W^{n/2}\,dy>(1-\varepsilon)L_n^{\mathcal N}(\R^n_+)$ and
+$\int_{\R^n_+}(|\nabla u|^2-Wu^2)\,dy\le -\gamma\int_{\R^n_+}|\nabla u|^2\,dy$
+on $E$. Transporting $W$ and $E$ into disjoint Fermi half-cylinders
+$\Phi_{q_j}(H(\rho))$ at $N$ distinct boundary points $q_1,\dots,q_N\in\partial M$
+via $W_{j,\rho}(\Phi_{q_j}(y)):=\rho^{-2}W(y/\rho)$ and
+$v(\Phi_{q_j}(y)):=u(y/\rho)$, the kinetic and $W_{j,\rho}$ terms scale as
+$\rho^{n-2}(1+O(\rho))$, the bulk $V$ term is $o(\rho^{n-2})$ by absolute
+continuity, and the Robin boundary term is subcritical by a full power of $\rho$:
+\[
+ \left|\int_{\partial M}\alpha v^2\,d\sigma_g\right|
+ \le C\|\alpha\|_{L^\infty(\partial M)}\rho^{n-1}\int_{\R^{n-1}}u(y',0)^2\,dy'
+ = O(\rho)\cdot\rho^{n-2} = o(\rho^{n-2}).
+\]
+Thus $Q_{P_{\mathrm{Rob}}-W_{j,\rho}}(v)<0$ on $E_{j,\rho}\setminus\{0\}$ for
+small $\rho>0$, and concluding as in Step~2 of Section~\ref{sec:weyl}
+completes the proof.
+\end{proof}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AmmannHumbert}
+B.~Ammann and E.~Humbert.
+\emph{The second Yamabe invariant}.
+J.\ Funct.\ Anal.\ 235 (2006), no.~2, 377--412.
+
+\bibitem{AubinYamabe}
+T.~Aubin.
+\emph{\'Equations diff\'erentielles non lin\'eaires et probl\`eme de Yamabe
+concernant la courbure scalaire}.
+J.\ Math.\ Pures Appl.\ (9) 55 (1976), no.~3, 269--296.
+
+\bibitem{BS72}
+M.~Sh.~Birman and M.~Z.~Solomyak.
+\emph{Spectral asymptotics of nonsmooth elliptic operators.\ I}.
+Trans.\ Moscow Math.\ Soc.\ 27 (1972), 1--52.
+
+\bibitem{BS92}
+M.~Sh.~Birman and M.~Z.~Solomyak.
+\emph{Schr\"odinger operator.\ Estimates for number of bound states as
+function-theoretical problem}.
+Amer.\ Math.\ Soc.\ Transl.\ (2) 150 (1992), 1--54.
+
+\bibitem{Conlon}
+J.~G.~Conlon.
+\emph{A new proof of the Cwikel--Lieb--Rosenbljum bound}.
+Rocky Mountain J.\ Math.\ 15 (1985), no.~1, 117--122.
+
+\bibitem{Cwikel}
+M.~Cwikel.
+\emph{Weak type estimates for singular values and the number of bound states
+of Schr\"odinger operators}.
+Ann.\ of Math.\ (2) 106 (1977), no.~1, 93--100.
+
+\bibitem{CFKS}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch, and B.~Simon.
+\emph{Schr\"odinger Operators with Applications to Quantum Mechanics and
+Global Geometry}.
+Texts and Monographs in Physics, Springer-Verlag, Berlin, 1987.
+
+\bibitem{Dietze}
+C.~Dietze.
+\emph{Semiclassical estimates for Schr\"odinger operators with Neumann boundary
+conditions on H\"older domains}.
+Math.\ Ann.\ 393 (2025), no.~3--4, 2747--2800.
+
+\bibitem{Escobar}
+J.~F.~Escobar.
+\emph{The Yamabe problem on manifolds with boundary}.
+J.\ Differential Geom.\ 35 (1992), no.~1, 21--84.
+
+\bibitem{FrankLT}
+R.~L.~Frank.
+\emph{The Lieb--Thirring inequalities: recent results and open problems}.
+In \emph{Nine Mathematical Challenges---an Elucidation},
+Proc.\ Sympos.\ Pure Math.\ 104, Amer.\ Math.\ Soc., Providence, RI, 2021,
+pp.~45--86.
+
+\bibitem{FGL}
+R.~L.~Frank, D.~Gontier, and M.~Lewin.
+\emph{Optimizers for the finite-rank Lieb--Thirring inequality}.
+Amer.\ J.\ Math.\ 147 (2025), no.~2, 503--560.
+
+\bibitem{FLW}
+R.~L.~Frank, A.~Laptev, and T.~Weidl.
+\emph{Schr\"odinger Operators: Eigenvalues and Lieb--Thirring Inequalities}.
+Cambridge Studies in Advanced Mathematics 200,
+Cambridge University Press, Cambridge, 2023.
+
+\bibitem{GGM}
+V.~Glaser, H.~Grosse, and A.~Martin.
+\emph{Bounds on the number of eigenvalues of the Schr\"odinger operator}.
+Comm.\ Math.\ Phys.\ 59 (1978), no.~2, 197--212.
+
+\bibitem{GJMS}
+C.~R.~Graham, R.~Jenne, L.~J.~Mason, and G.~A.~J.~Sparling.
+\emph{Conformally invariant powers of the Laplacian, I: Existence}.
+J.\ London Math.\ Soc.\ (2) 46 (1992), no.~3, 557--565.
+
+\bibitem{GKS}
+M.~J.~Gursky, C.~L.~Kelleher, and J.~Streets.
+\emph{Index-energy estimates for Yang--Mills connections and Einstein metrics}.
+Comm.\ Math.\ Phys.\ 376 (2020), no.~1, 117--143.
+
+\bibitem{HPP25}
+E.~Humbert, R.~Petrides, and B.~Premoselli.
+\emph{Extremising eigenvalues of the GJMS operators in a fixed conformal class}.
+\arX{2505.08280v2}, 2025.
+
+\bibitem{HPP26}
+E.~Humbert, R.~Petrides, and B.~Premoselli.
+\emph{A Weyl law for conformal eigenvalues and Cwikel--Lieb--Rozenblum
+inequalities on manifolds}.
+\arX{2612.12858v1}, 2026.
+
+\bibitem{HKRV}
+D.~Hundertmark, P.~Kunstmann, T.~Ried, and S.~Vugalter.
+\emph{Cwikel's bound reloaded}.
+Invent.\ Math.\ 231 (2023), no.~1, 111--167.
+
+\bibitem{HLT}
+D.~Hundertmark, E.~H.~Lieb, and L.~E.~Thomas.
+\emph{A sharp bound for an eigenvalue moment of the one-dimensional
+Schr\"odinger operator}.
+Adv.\ Theor.\ Math.\ Phys.\ 2 (1998), no.~4, 719--731.
+
+\bibitem{LaptevWeidl}
+A.~Laptev and T.~Weidl.
+\emph{Sharp Lieb--Thirring inequalities in high dimensions}.
+Acta Math.\ 184 (2000), no.~1, 87--111.
+
+\bibitem{LP}
+J.~M.~Lee and T.~H.~Parker.
+\emph{The Yamabe problem}.
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) 17 (1987), no.~1, 37--91.
+
+\bibitem{Levin97}
+D.~Levin.
+\emph{On an analogue of the Rozenblum--Lieb--Cwikel inequality for the
+biharmonic operator on a Riemannian manifold}.
+Math.\ Res.\ Lett.\ 4 (1997), no.~6, 855--869.
+
+\bibitem{LevinSolomyak}
+D.~Levin and M.~Solomyak.
+\emph{The Rozenblum--Lieb--Cwikel inequality for Markov generators}.
+J.\ Anal.\ Math.\ 71 (1997), 173--193.
+
+\bibitem{Lieb76}
+E.~H.~Lieb.
+\emph{Bounds on the eigenvalues of the Laplace and Schroedinger operators}.
+Bull.\ Amer.\ Math.\ Soc.\ 82 (1976), no.~5, 751--753.
+
+\bibitem{Lieb80}
+E.~H.~Lieb.
+\emph{The number of bound states of one-body Schroedinger operators and the
+Weyl problem}.
+In \emph{Geometry of the Laplace Operator},
+Proc.\ Sympos.\ Pure Math.\ 36, Amer.\ Math.\ Soc., Providence, RI, 1980,
+pp.~241--252.
+
+\bibitem{LiebThirring75}
+E.~H.~Lieb and W.~E.~Thirring.
+\emph{Bound for the kinetic energy of fermions which proves the stability of
+matter}.
+Phys.\ Rev.\ Lett.\ 35 (1975), no.~11, 687--689.
+
+\bibitem{LiebYau}
+E.~H.~Lieb and H.-T.~Yau.
+\emph{The stability and instability of relativistic matter}.
+Comm.\ Math.\ Phys.\ 118 (1988), no.~2, 177--213.
+
+\bibitem{OuhabazPoupaud}
+E.~M.~Ouhabaz and C.~Poupaud.
+\emph{Remarks on the Cwikel--Lieb--Rozenblum and Lieb--Thirring estimates for
+Schr\"odinger operators on Riemannian manifolds}.
+Acta Appl.\ Math.\ 110 (2010), no.~3, 1449--1459.
+
+\bibitem{Paneitz}
+S.~M.~Paneitz.
+\emph{A quartic conformally covariant differential operator for arbitrary
+pseudo-Riemannian manifolds (summary)}.
+SIGMA 4 (2008), Paper 036, 3~pp.
+
+\bibitem{Rozenblum72}
+G.~V.~Rozenbljum.
+\emph{Distribution of the discrete spectrum of singular differential operators}.
+Dokl.\ Akad.\ Nauk SSSR 202 (1972), no.~5, 1012--1015;
+English transl.\ in Soviet Math.\ Dokl.\ 13 (1972), 245--249.
+
+\bibitem{Rozenblum76}
+G.~V.~Rozenbljum.
+\emph{Distribution of the discrete spectrum of singular differential operators}.
+Izv.\ Vyssh.\ Uchebn.\ Zaved.\ Mat.\ 1976, no.~1(164), 75--86;
+English transl.\ in Soviet Math.\ (Iz.\ VUZ) 20 (1976), no.~1, 63--71.
+
+\bibitem{Schoen}
+R.~Schoen.
+\emph{Conformal deformation of a Riemannian metric to constant scalar curvature}.
+J.\ Differential Geom.\ 20 (1984), no.~2, 479--495.
+
+\bibitem{Talenti}
+G.~Talenti.
+\emph{Best constant in Sobolev inequality}.
+Ann.\ Mat.\ Pura Appl.\ (4) 110 (1976), 353--372.
+
+\bibitem{Trudinger}
+N.~S.~Trudinger.
+\emph{Remarks concerning the conformal deformation of Riemannian structures on
+compact manifolds}.
+Ann.\ Scuola Norm.\ Sup.\ Pisa (3) 22 (1968), 265--274.
+
+\bibitem{Whitney}
+H.~Whitney.
+\emph{Differentiable manifolds}.
+Ann.\ of Math.\ (2) 37 (1936), no.~3, 645--680.
+\end{thebibliography}
+}
+\end{document}

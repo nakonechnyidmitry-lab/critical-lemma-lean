@@ -1,0 +1,932 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{18,77,87}
+\definecolor{slate}{RGB}{68,86,101}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Quantitative stability, Riesz equilibria, and sign-changing multi-bump solutions for fractional Schrodinger equations},
+  pdfauthor={Dmitry Nakonechnyi},
+  pdfsubject={Signed and complex fractional NLS multi-bubble stability, Riesz equilibria, and one-sided sign-changing bound states}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small D. Nakonechnyi}
+\fancyhead[R]{\small\itshape Stability and sign-changing solutions for fractional NLS}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sn}{\mathbb{S}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Aop}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\GE}{\Gamma_{\mathrm{E}}}
+\newcommand{\brak}[1]{\langle #1\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\vspan}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\pv}{p.v.}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\renewcommand{\Re}{\RePart}
+\renewcommand{\Im}{\ImPart}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Quantitative stability, Riesz equilibria, and sign-changing\\[2pt]
+multi-bump solutions for fractional Schr\"odinger equations\par}
+\vspace{12pt}
+{\large Dmitry Nakonechnyi\par}
+\vspace{6pt}
+{\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We establish a sharp stability dichotomy and one-sided gluing mechanism for the signed and complex multi-bubble problems left open by Chen, Fan, and Liao~\cite{CFL26} for the subcritical fractional Schr\"odinger equation $(-\Delta)^s u+u-|u|^\alpha u=0$ on $\R^n$ ($n\ge 1$, $0<s<1$). Near widely separated sums of ground states carrying relative signs $\varepsilon_i\in\{\pm 1\}$, the leading interaction is governed by the signed Riesz energy $W_p(y,\varepsilon)=-\sum_{i<j}\varepsilon_i\varepsilon_j|y_i-y_j|^{-p}$ ($p=n+2s$). The positive-bubble three-regime modulus $\Phi_{p+1}(\Gamma(u))$ persists sharply whenever $\varepsilon$ has no force-balanced sub-list, and we prove that no finite equilibrium exists in $n=1$ for any $p>0$ ($m_*(1,s)=\infty$), for $m\le d+2$ in affine dimension $d\ge 2$ when $p\ge 2(d+1)/3$, or for $m\le 5$ in \emph{any} dimension $n\ge 1$ and $s\in(0,1)$ ($m_*(n,s)\ge 6$) via two independent pure-integer sign-free covers for all $p\ge 2$. Conversely, in $n\in\{3,4\}$ we certify six nondegenerate signed equilibria yielding seven resonant pairs $(n,s_*)$ ($m\in\{8,9,10\}$) where $\Phi_{p+1}$ breaks down for every admissible $\alpha>0$ and degrades locally to the sharp modulus $\Phi_{q+1}(\Gamma(u))$ with denominator $q+1=n+4s+1$---a local bound we establish at any signed equilibrium with $s\ne 1/2$ and $W_q\ne 0$, without Hessian nondegeneracy. An exact core--tail cancellation identity strips all spurious nonlinear tail powers $T^{-(1+k\alpha)p}$ through order $T^{-q}$ from the reduced energy (and $T^{-q-1}$ from the forces) even when $\alpha p<2s$. Across each certified resonance, an equivariant Brouwer fixed-point reduction in full $H^s(\R^n)$ produces genuine finite-energy sign-changing $m$-bump bound states for all $s$ near $s_*$ on a unique side ($s>s_*$ in six cases, $s<s_*$ in one case above $s=1/2$ where the second resolvent coefficient changes sign), with necessity of the side and scaling law $2(s-s_*)T^{2s}\to\xi_*$ proved without symmetry or Hessian assumptions. For complex phases $e^{i\theta_i}\in\Sn^1$, a uniform $U(1)$ phase-torque gap upgrades stability to $\Phi_p(\Gamma(u))$---linear stability above $\alpha_*=n/(2p)$---and we establish a uniform joint gap for $m\in\{2,3\}$ together with the sharp full-angle transition for two bubbles.
+\end{abstract}
+
+\medskip
+\noindent{\small\textit{2020 Mathematics Subject Classification.} 35R11, 35B35, 35J61, 35Q55, 35B32.\\
+\textit{Keywords.} Fractional Schr\"odinger equation, quantitative stability, signed Riesz equilibrium, sign-changing multi-bump solutions, complex phase torque, Lyapunov--Schmidt reduction.}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $n\ge 1$, $0<s<1$, and let $\alpha>0$ satisfy the Sobolev-subcritical restriction
+\begin{equation}\label{eq:subcrit}
+ 0<\alpha<\frac{4s}{n-2s}\quad\text{if }n>2s,
+ \qquad
+ 0<\alpha<\infty\quad\text{if }n\le 2s.
+\end{equation}
+We study the stationary fractional nonlinear Schr\"odinger equation
+\begin{equation}\label{eq:fnls}
+ (-\Delta)^s u + u - |u|^\alpha u = 0 \qquad\text{in }\R^n,
+\end{equation}
+where $(-\Delta)^s$ has Fourier symbol $|\xi|^{2s}$. Set $\lambda:=2s\in(0,2)$, $p:=n+\lambda$, $q:=p+\lambda=n+4s$, $b:=\alpha p$, and $\alpha_*:=n/(2p)$. We use the real Hilbert space structure even for complex functions, with pointwise inner product $v\cdot w:=\Re(v\bar w)$, norm $\|v\|_{H^s}^2:=\|v\|_{L^2}^2+\|(-\Delta)^{s/2}v\|_{L^2}^2$, and dual pairing $\brak{\cdot,\cdot}$ between $H^{-s}$ and $H^s$. Setting $L:=1+(-\Delta)^s$, $N(v):=|v|^\alpha v$, and $F(v):=|v|^{2+\alpha}/(2+\alpha)$, define
+\[
+ I(u):=\frac12\|u\|_{H^s}^2-\int F(u)\,dx,
+ \qquad
+ E(u):=I'(u)=Lu-N(u),
+ \qquad
+ \Gamma(u):=\|E(u)\|_{H^{-s}}.
+\]
+Under~\eqref{eq:subcrit}, $L\colon H^s\to H^{-s}$ is an isometric isomorphism and $E\colon H^s\to H^{-s}$ is locally Lipschitz. By Felmer, Quaas, and Tan~\cite{FQT12}, Frank and Lenzmann~\cite{FL13}, and Frank, Lenzmann, and Silvestre~\cite{FLS16}, equation~\eqref{eq:fnls} admits a unique positive radial ground state $Q\in H^{2s+1}(\R^n)\cap C^\infty(\R^n)$, strictly radially decreasing, satisfying $LQ=Q^{1+\alpha}=:H$ and the nondegeneracy condition
+\begin{equation}\label{eq:ground}
+ \ker\bigl(L-(1+\alpha)Q^\alpha\bigr)=\vspan_{\R}\{\partial_1 Q,\dots,\partial_n Q\}.
+\end{equation}
+Put $M:=\int H\,dx=\int Q\,dx$. Unlike the exponentially decaying local ground state ($s=1$), $Q$ has the algebraic tail $Q(x)=c_Q|x|^{-p}+o(|x|^{-p})$ as $|x|\to\infty$ ($c_Q=M g_1>0$ in Section~\ref{sec:expansion}).
+
+Fix $m\ge 2$. For centers $-y_i\in\R^n$ (keeping the translation convention $Q_i(x):=Q(x+y_i)$ of~\cite{CFL26}) and unit phases $z=(z_1,\dots,z_m)\in(\Sn^1)^m$ ($z_i=e^{i\theta_i}$, or $z_i=\varepsilon_i\in\{\pm 1\}$ in the signed problem), set $\sigma:=\sum_{i=1}^m z_i Q_i$, $R:=\min_{i<j}|y_i-y_j|$, and $c_{ij}:=z_i\cdot z_j=\cos(\theta_i-\theta_j)$. Define the Riesz interaction energies and $U(1)$ phase torques
+\[
+ W_\nu(y,z):=-\sum_{1\le i<j\le m} c_{ij}|y_i-y_j|^{-\nu},
+ \qquad
+ \tau_i(y,z):=\sum_{j\ne i}\sin(\theta_j-\theta_i)|y_i-y_j|^{-p}=-\partial_{\theta_i}W_p(y,z),
+\]
+so $\nabla_{y_i}W_p(y,z)=p\sum_{j\ne i}c_{ij}(y_i-y_j)|y_i-y_j|^{-p-2}$. Let $d_\varepsilon(u)$, $d_\pm(u)$, and $d_\C(u)$ denote the $H^s$-distances from $u$ to the families of $m$-profile sums with fixed signs $\varepsilon\in\{\pm 1\}^m$, arbitrary signs, and arbitrary unit phases, respectively. Set $a:=p-(n/2-b)_+$, $\ell:=\frac12\1_{\{2b=n\}}$, $A(R):=R^{-a}(1+\log R)^\ell$, and for $D>0$,
+\begin{equation}\label{eq:PhiD}
+ \Phi_D(t):=t^{a/D}(1+|\log t|)^\ell \quad(0<t\le 1),
+ \qquad \Phi_D(0):=0.
+\end{equation}
+Notice that $b>n/2$, $b=n/2$, and $b<n/2$ correspond to $\alpha>\alpha_*$, $\alpha=\alpha_*$, and $0<\alpha<\alpha_*$; thus $\Phi_{p+1}$ recovers the three-regime modulus of~\cite{CFL26} (with exponent $\frac{p}{p+1}$ for $\alpha>\alpha_*$, a $|\log t|^{1/2}$ factor at $\alpha=\alpha_*$, and exponent $\frac{(1+\alpha)p-n/2}{p+1}$ for $\alpha<\alpha_*$).
+
+Quantitative stability for Euler--Lagrange equations near sums of bubbles was developed in the critical Sobolev setting~\cite{BE1991,Struwe84,CFM18,FG20,Wei} and its fractional analogues~\cite{NK23,Aryan23,CKW25}, and recently for massive subcritical ground states in the local~\cite{CFL25} and fractional~\cite{CFL26} cases. In the local cubic equation ($s=1$, $1\le n<4$), Chen, Fan, and Liao~\cite[Theorem~4.1]{CFL25} established linear $H^1/H^{-1}$ stability for complex profiles under the uniform cosine sign restriction $\cos(\theta_i-\theta_j)>c$ for all $i\ne j$ or $\cos(\theta_i-\theta_j)<-c$ for all $i\ne j$, which includes zero-torque configurations and excludes quadrature pairs $(0,\pi/2)$ with maximal sine. In the fractional setting~\cite{CFL26}, positivity enforces three structural properties simultaneously: a universal force gap $\max_i|\nabla_i W_p|\gtrsim R^{-p-1}$, the pointwise gradient bound $|\nabla f|\lesssim f$ yielding $\|f\|_{H^{-s}}\asymp\|f\|_{L^2}\asymp\|f\|_{H^s}$, and the comparison $\sigma\ge Q_i$ supporting weighted pointwise inverses. All three break down for mixed signs or complex phases, which~\cite{CFL26} explicitly left open.
+
+Throughout, integrals without a specified domain are over $\R^n$, $\log$ is the natural logarithm, and implicit constants in $\lesssim,\gtrsim,\asymp$ depend only on $(n,s,\alpha,m)$ (and any displayed gap parameter $c>0$ or local neighborhood radius). A \emph{signed $p$-equilibrium} is a collision-free configuration $(y,\varepsilon)\in(\R^n)^m\times\{\pm 1\}^m$ ($m\ge 2$) with $\nabla_i W_p(y,\varepsilon)=0$ for all $i$. Define the threshold $m_*(n,s):=\inf\{m\ge 2:\text{a signed }(n+2s)\text{-equilibrium of size }m\text{ exists in }\R^n\}\in\N\cup\{\infty\}$.
+
+\begin{theorem}[Riesz equilibrium obstructions and force-gap dichotomy]\label{thm:riesz}
+Let $n\ge 1$ and $p>0$.
+\textup{(i)}~For fixed $\varepsilon\in\{\pm 1\}^m$ ($m\ge 2$), $\inf_{\min_{i<j}|y_i-y_j|=1}\max_i|\nabla_i W_p(y,\varepsilon)|=0$ if and only if some sub-list of size at least $2$ admits a signed $p$-equilibrium in $\R^n$.
+\textup{(ii)}~In $n=1$, every signed configuration of size $m\ge 2$ has a nonzero force for every $p>0$; hence $m_*(1,s)=\infty$ for all $s\in(0,1)$.
+\textup{(iii)}~Every signed $p$-equilibrium of affine dimension $d\ge 2$ with $p\ge 2(d+1)/3$ satisfies $m\ge d+3$; in particular $m_*(n,s)\ge 5$ for all $n\ge 1$ and $s\in(0,1)$.
+\textup{(iv)}~No planar signed $p$-equilibrium of size $m=5$ exists for any $p\ge 2$ (via two independent pure-integer sign-free covers). Combined with~\textup{(ii)}--\textup{(iii)}, $m_*(n,s)\ge 6$ for all $n\ge 1$ and $s\in(0,1)$.
+\textup{(v)}~No fixed distinct configuration is a signed $p$-equilibrium on a nonempty $p$-interval. For fixed $m,n$, the resonant set of $p>0$ is a finite union of points and intervals, and the subset admitting an equilibrium with $\partial_p W_p\ne 0$ is finite.
+\end{theorem}
+
+\begin{theorem}[Stability away from balance and complex-phase upgrade]\label{thm:away}
+Assume~\eqref{eq:subcrit} and fix $m\ge 2$ and $c>0$. For sufficiently small $\varepsilon_0>0$ and large $R_0>1$, any $u\in H^s(\R^n)$ within $\varepsilon_0$ of $\sum_{i=1}^m\tilde z_i Q(\cdot+\tilde y_i)$ with $\min_{i<j}|\tilde y_i-\tilde y_j|\ge 2R_0$ admits nearby modulated parameters $(y,z)$ with separation $R\ge R_0$ satisfying~\eqref{eq:mod-ortho} and the following sharp bounds.
+\textup{(i)}~\emph{Real signed gap.} If $u$ and $z=\varepsilon$ are real and $\max_i|\nabla_i W_p(y,\varepsilon)|\ge c R^{-p-1}$, then
+\begin{equation}\label{eq:stab-real}
+ R^{-p-1}\lesssim\Gamma(u),
+ \qquad
+ \|u-\sigma\|_{H^s}\lesssim\Phi_{p+1}(\Gamma(u)).
+\end{equation}
+Whenever $\varepsilon$ has no equilibrated sub-list (all $m\ge 2$ in $n=1$, and all $m\le 5$ in every dimension $n\ge 1$),~\eqref{eq:stab-real} holds uniformly over all separated centers and is sharp in all three regimes, even for $d_\C(u)$.
+\textup{(ii)}~\emph{Complex torque gap.} If $u$ is complex and $\max_i|\tau_i(y,z)|\ge c R^{-p}$, then
+\begin{equation}\label{eq:stab-complex}
+ R^{-p}\lesssim\Gamma(u),
+ \qquad
+ \|u-\sigma\|_{H^s}\lesssim\Phi_p(\Gamma(u)),
+\end{equation}
+yielding \emph{linear stability} $\|u-\sigma\|_{H^s}\lesssim\Gamma(u)$ for $\alpha>\alpha_*$, $\Gamma(u)(1+|\log\Gamma(u)|)^{1/2}$ at $\alpha=\alpha_*$, and $\Gamma(u)^{(p+b-n/2)/p}$ for $\alpha<\alpha_*$, sharply in all three regimes. At fixed positions with $A_{ij}:=|y_i-y_j|^{-p}(1-\delta_{ij})$, the leading torque-zero locus $\tau(y,z)=0$ is characterized modulo $O(2)$ by real symmetric matrices $B\succeq 0$ with $\diag(B)=\mathbf{1}$, $\rank(B)\le 2$, and $AB=\diag(AB)B$.
+\textup{(iii)}~\emph{Arbitrary phases for $m\in\{2,3\}$.} For $m\in\{2,3\}$ and all $n\ge 1$, $s\in(0,1)$, the uniform joint gap $\max_i(R^p|\tau_i|+R^{p+1}|\nabla_i W_p|)\gtrsim 1$ holds, giving~\eqref{eq:stab-real} uniformly for all complex sums. For $m=2$ and $\eta:=|\sin(\theta_2-\theta_1)|$, the corrected state $U_\sigma$ of Section~\ref{sec:LS} obeys the sharp full-angle transition
+\begin{equation}\label{eq:two-bubble-trans}
+ \Gamma(U_\sigma)\asymp R^{-p}(\eta+R^{-1}),
+ \qquad
+ d_\C(U_\sigma)\asymp A(R).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Certified equilibria, breakdown of $\Phi_{p+1}$, and degraded local modulus]\label{thm:breakdown}
+Assume~\eqref{eq:subcrit} and $n\ge 2$.
+\textup{(i)}~Within the family of two orthogonal regular polygons with an optional signed center ($k+l+|o|\le 10$, $n\le 4$), there are precisely six isolated nondegenerate equilibria yielding seven physical pairs $(n,s_*)$ (Cases~\textup{A--G} in Tables~\ref{tab:cases-geom}--\ref{tab:cases-spec}, $m\in\{8,9,10\}$ in $n\in\{3,4\}$). Each has $s_*\ne 1/2$, $\partial_p W_{p_*}(X_*)\ne 0$, $W_{q_*}(X_*)\ne 0$, position-Hessian nullity $n+\binom{n}{2}+1$, and phase-Hessian nullity $1$. Hence $m_*(3,s_*)\le 8$ (\textup{A, D}), $m_*(3,s_*)\le 9$ (\textup{F}), $m_*(4,s_*)\le 9$ (\textup{B, G}), and $m_*(4,s_*)\le 10$ (\textup{C, E}).
+\textup{(ii)}~At any signed $p$-equilibrium $(X_*,\varepsilon)$ in $\R^n$ with $b<n/2$ or some row sum $B_i:=\sum_{j\ne i}\varepsilon_i\varepsilon_j|X_{*,i}-X_{*,j}|^{-p}\ne 0$, the corrected states $U_{TX_*}$ obey $\Gamma(U_{TX_*})=o(T^{-p-1})$ and $d_\C(U_{TX_*})\asymp d_\pm(U_{TX_*})\asymp A(T)$, refuting $\Phi_{p+1}$; placing extra sites at scale $T^K$ extends breakdown to all $m'>m$.
+\textup{(iii)}~If $s\ne 1/2$ and $(X_*,\varepsilon)$ is any signed $p$-equilibrium in $\R^n$ with $W_q(X_*,\varepsilon)\ne 0$ (no position- or phase-Hessian nondegeneracy is assumed), then on a small normalized neighborhood of the similarity (and, in the complex case, common-phase) orbit of $(X_*,\varepsilon)$ at large scale $T:=\|y-\bar y\|/\|X_*-\bar X_*\|$ ($\bar y:=\frac{1}{m}\sum_{i=1}^m y_i$), every nearby $u\in H^s(\R^n)$ satisfies
+\begin{equation}\label{eq:stab-degraded}
+ T^{-q-1}\lesssim\Gamma(u),
+ \qquad
+ \|u-\sigma\|_{H^s}\lesssim\Phi_{q+1}(\Gamma(u)),
+ \qquad q+1=n+4s+1.
+\end{equation}
+In particular, at fixed $s=s_*$, no exact bound state approaches widely separated rescalings of the orbit. In all seven Cases~\textup{A--G}, $\Phi_{q+1}$ is attained sharply for \emph{every} admissible $\alpha>0$ (including~\textup{C}, where $B_i\equiv 0$ but subcriticality forces $b<n/2$).
+\end{theorem}
+
+\begin{theorem}[One-sided existence of sign-changing multi-bump bound states]\label{thm:existence}
+Fix $n\ge 2$, $s_*\in(0,1)\setminus\{1/2\}$, and $\alpha>0$ strictly satisfying~\eqref{eq:subcrit} at $(n,s_*)$, and set $p_*:=n+2s_*$ and $q_*:=n+4s_*$. For any signed $p_*$-equilibrium $(X_*,\varepsilon)$ with $\partial_p W_{p_*}(X_*,\varepsilon)\ne 0$ and $W_{q_*}(X_*,\varepsilon)\ne 0$, define
+\begin{equation}\label{eq:xi-star}
+ \xi_*:=-\,\frac{q_*\,g_2(s_*)\,W_{q_*}(X_*,\varepsilon)}{p_*\,g_1(s_*)\,\partial_p W_{p_*}(X_*,\varepsilon)}\ne 0,
+\end{equation}
+using the resolvent coefficients~\eqref{eq:gj}.
+\textup{(i)}~If $(n,s_*,X_*,\varepsilon)$ is any certified configuration~\textup{A--G} (with parameters $(k,l,e,o)$ and ratio $h_*$), then $\xi_*>0$ in~\textup{A--E, G} and $\xi_*<0$ in~\textup{F} ($s_*>1/2$, where $g_2>0$). For every $s$ sufficiently close to $s_*$ on the side $\delta\xi_*>0$ ($\delta:=2(s-s_*)$, i.e., $s>s_*$ in~\textup{A--E, G} and $s<s_*$ in~\textup{F}), equation~\eqref{eq:fnls} admits a genuine finite-energy, real-valued, sign-changing $m$-bump solution $u_s\in H^s(\R^n)$, invariant under the symmetry group of $X_*$, of the form $u_s=\sum_{i=1}^m\varepsilon_i Q_s(\cdot+T_s X_i(h_s))+w_s$ with $\|w_s\|_{H^s}\to 0$, $\|w_s\|_{L^\infty}=O(T_s^{-p_s})$, and
+\begin{equation}\label{eq:asymp-law}
+ \delta\,T_s^{2s}\longrightarrow\xi_*,
+ \qquad
+ h_s=h_*+\delta v_*+o(\delta)
+ \qquad(\delta\to 0,\ \delta\xi_*>0),
+\end{equation}
+with $v_*$ given in~\eqref{eq:vstar}.
+\textup{(ii)}~Conversely, for any signed $p_*$-equilibrium $(X_*,\varepsilon)$ as above---without imposing symmetry or Hessian nondegeneracy---if $s_j\to s_*$ and exact (real or complex) solutions $u_j\in H^{s_j}(\R^n)$ satisfy $\|u_j-\sum_{i=1}^m z_i^{(j)}Q_{s_j}(\cdot+y_i^{(j)})\|_{H^{s_j}}\to 0$ with scale $T_j:=\|y^{(j)}-\bar y^{(j)}\|/\|X_*-\bar X_*\|\to\infty$ such that the normalized shapes $(y^{(j)}-\bar y^{(j)})/T_j$ and phases $z^{(j)}$ approach the similarity-and-phase orbit of $(X_*,\varepsilon)$, then $2(s_j-s_*)T_j^{2s_j}\to\xi_*$; hence no such sequence exists for $\delta\xi_*<0$ or $s=s_*$.
+\end{theorem}
+
+Cases~F and~G exhibit the nonlocal sign-flip mechanism directly: both share the identical $9$-point geometry $(6,2,-,-)$ at $p_*\approx 4.988618$, yet $n=3$ places $s_*\approx 0.994309>1/2$ ($g_2>0$, bifurcation from below $s_*$) whereas $n=4$ places $s_*\approx 0.494309<1/2$ ($g_2<0$, bifurcation from above $s_*$). Because existence uses the Brouwer fixed-point theorem, Theorem~\ref{thm:existence} gives no claim of uniqueness, continuous selection in $s$, or explicit interval width.
+
+We distinguish Theorem~\ref{thm:existence} from prior existence results for nodal fractional states. For the autonomous pure-power equation~\eqref{eq:fnls}, finite-energy sign-changing solutions were previously obtained variationally---radial solutions for $n\ge 2$ by Wang and Zhou~\cite{WZ16} and nonradial solutions in block-antisymmetric spaces for $n\ge 4$ by Ikoma~\cite{Ikoma20}---without yielding separated translates of $Q$. Conversely, for $n=1$ and $s=1/2$, He~\cite{He26} recently constructed autonomous whole-line three-pulse sign-changing states by tuning an asymmetric (non-pure-power) nonlinearity whose central pulse has adjustable amplitude $a_R\to 1/8$; for the symmetric pure-power equation~\eqref{eq:fnls} with equal unit amplitudes, Theorem~\ref{thm:riesz}(ii) excludes finite signed equilibria in $n=1$, whereas Theorem~\ref{thm:existence} realizes autonomous equal-amplitude multi-bump gluing in $n\in\{3,4\}$.
+
+\paragraph{Organization.}
+Section~\ref{sec:riesz} proves Theorem~\ref{thm:riesz}(i)--(iii) and~(v) via the 1D Laplace cross-cut, rank-one stress-matrix factorization, o-minimal finiteness (Proposition~\ref{prop:omin}), and gradient domination near equilibria (Lemma~\ref{lem:grad-dom}). Section~\ref{sec:certified} establishes the two-polygon reduction, certifies Cases~A--G, and completes Theorem~\ref{thm:riesz}(iv) through two pure-integer sign-free five-site covers for all $p\ge 2$. Section~\ref{sec:interaction} proves the uniform bulk bound via far-field harmonic moments, replaces~\cite[Lemma~2.2]{CFL26} via dyadic-annulus Taylor approximation, and establishes modulation. Section~\ref{sec:LS} develops the Lyapunov--Schmidt reduction with a constant-weight $L^\infty$ inverse across nodal sets. Section~\ref{sec:expansion} proves the resolvent expansion, the exact core--tail cancellation identity~\eqref{eq:core-tail-cancel}, and the $s=1/2$ refinement (Proposition~\ref{prop:half}). Sections~\ref{sec:away}--\ref{sec:existence} prove Theorems~\ref{thm:away}--\ref{thm:existence}, and Section~\ref{sec:remarks} records the verification scripts, open problems (Remark~\ref{rem:open}), and broader nonlocal remarks (Remark~\ref{rem:broader}).
+
+\section{Geometry of signed Riesz equilibria}\label{sec:riesz}
+
+This section establishes parts~\textup{(i)--(iii)} and~\textup{(v)} of Theorem~\ref{thm:riesz}; part~\textup{(iv)} is proved in Section~\ref{sec:certified}. Homogeneity of degree $-p$ of $W_p(\cdot,z)$ gives Euler's identity and its gradient:
+\begin{equation}\label{eq:euler}
+ \sum_{i=1}^m y_i\cdot\nabla_i W_p(y,z)=-p\,W_p(y,z),
+ \qquad
+ D_y^2 W_p(y,z)\,y=-(p+1)\nabla_y W_p(y,z).
+\end{equation}
+Thus $W_p=0$ at every equilibrium, and $\ker D_y^2 W_p$ always contains the $n+\binom{n}{2}+1$ generators of translations, rotations, and dilation; nondegeneracy always refers to the complement of this similarity subspace.
+
+\begin{lemma}[Force-gap dichotomy]\label{lem:gap-dichotomy}
+Fix $n\ge 1$, $p>0$, $m\ge 2$, and $\varepsilon\in\{\pm 1\}^m$. Then $\inf_{\min_{i<j}|y_i-y_j|=1}\max_i|\nabla_i W_p(y,\varepsilon)|=0$ if and only if some subset $S\subseteq\{1,\dots,m\}$ with $|S|\ge 2$ admits a signed $p$-equilibrium in $\R^n$ with signs $(\varepsilon_i)_{i\in S}$.
+\end{lemma}
+
+\begin{proof}
+If $y^{(k)}$ has minimum separation $1$ and $\max_i|\nabla_i W_p(y^{(k)},\varepsilon)|\to 0$, extract a subsequence fixing a closest pair $\{i_0,j_0\}$ so every distance $|y_i^{(k)}-y_j^{(k)}|$ either converges in $[1,\infty)$ or diverges. Let $S$ be the bounded-distance equivalence class of $\{i_0,j_0\}$ ($|S|\ge 2$). Translating $y_{i_0}^{(k)}$ to $0$, a subsequence of $(y_i^{(k)})_{i\in S}$ converges to a collision-free configuration with vanishing exterior forces, hence an equilibrium. Conversely, placing extra sites at mutually diverging distances from a normalized equilibrium on $S$ drives $\max_i|\nabla_i W_p|\to 0$ (without yielding equilibria of size $m$).
+\end{proof}
+
+\begin{proposition}[1D obstruction]\label{prop:1d}
+For every $p>0$, $m\ge 2$, ordered configuration $x_1<\dots<x_m$ in $\R$, and $\varepsilon\in\{\pm 1\}^m$, at least one site has $\nabla_i W_p(x,\varepsilon)\ne 0$. Hence $m_*(1,s)=\infty$ for all $s\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Set $S_0:=0$ and $S_r:=\sum_{i=1}^r\varepsilon_i$ ($1\le r\le m$).
+
+\emph{Case 1: An internal global extremum exists.} Flipping all signs if needed, assume $S_k=\max_{0\le r\le m}S_r$ for some $1\le k\le m-1$. Then the leftward sums $L_a:=S_k-S_{a-1}\ge 0$ ($1\le a\le k$) have $L_k=\varepsilon_k=1$, and the rightward sums $R_b:=S_b-S_k\le 0$ ($k+1\le b\le m$) have $R_{k+1}=\varepsilon_{k+1}=-1$. For every $t>0$, summation by parts with strictly monotone exponentials gives
+\begin{align*}
+ \sum_{i=1}^k \varepsilon_i e^{t x_i}
+ &= L_1 e^{t x_1} + \sum_{i=2}^k L_i\bigl(e^{t x_i}-e^{t x_{i-1}}\bigr) > 0,\\
+ \sum_{j=k+1}^m \varepsilon_j e^{-t x_j}
+ &= R_m e^{-t x_m} + \sum_{j=k+1}^{m-1} R_j\bigl(e^{-t x_j}-e^{-t x_{j+1}}\bigr) < 0,
+\end{align*}
+including $k=1$ or $k=m-1$. Multiplying and integrating against $t^p/\GE(p+1)$ over $(0,\infty)$ (using $(x_j-x_i)^{-p-1}=\GE(p+1)^{-1}\int_0^\infty t^p e^{-t(x_j-x_i)}\,dt$) yields
+\[
+ \sum_{i=1}^k \nabla_i W_p(x,\varepsilon)
+ = -p\sum_{i=1}^k\sum_{j=k+1}^m \varepsilon_i\varepsilon_j(x_j-x_i)^{-p-1} > 0,
+\]
+as internal pairwise forces in $\{1,\dots,k\}$ cancel.
+
+\emph{Case 2: Neither extremum is internal.} Since $S_1=\pm 1\ne 0$, $S_0\ne S_m$; flipping signs if needed puts the unique global minimum at $S_0=0$ and maximum at $S_m>0$. Integrality gives $S_r\ge 1$ for all $r\ge 1$ and $S_2\ne 0$, forcing $\varepsilon_1=\varepsilon_2=1$. Thus $T_b:=S_b-1\ge 0$ ($2\le b\le m$) with $T_2=1>0$. Writing $w_j:=(x_j-x_1)^{-p-1}$ (strictly decreasing), summation by parts yields
+\[
+ \nabla_1 W_p(x,\varepsilon)
+ =-p\biggl(T_m w_m + \sum_{j=2}^{m-1} T_j(w_j-w_{j+1})\biggr) < 0.
+\]
+Note that Case~2 uses equal unit magnitudes $|\varepsilon_i|=1$; by contrast, He~\cite{He26} constructs autonomous one-dimensional three-pulse equilibria for $s=1/2$ using an asymmetric (non-pure-power) nonlinearity with an adjustable central amplitude $a_R\to 1/8$.
+\end{proof}
+
+\begin{proposition}[Rank-one stress obstruction]\label{prop:stress}
+Every signed $p$-equilibrium $(y,\varepsilon)$ of size $m$ and affine dimension $d\ge 2$ with $p\ge 2(d+1)/3$ satisfies $m\ge d+3$. In particular, $m_*(n,s)\ge 5$ for all $n\ge 1$ and $s\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+A simplex ($m=d+1$) has linearly independent edge vectors at each vertex, making $\nabla_i W_p=0$ impossible. Assume $m=d+2$ with $d\ge 2$ and $p\ge 2(d+1)/3$. The symmetric stress matrix $\Omega$ with off-diagonal entries $\Omega_{ij}:=-\varepsilon_i\varepsilon_j r_{ij}^{-p-2}$ ($r_{ij}:=|y_i-y_j|$) and zero row sums annihilates $\mathbf{1}$ and all coordinate columns of $y$, so $1\le\rank(\Omega)\le m-(d+1)=1$. Letting $\eta\in\R^m\setminus\{0\}$ span the unique affine dependence ($\sum\eta_i=0$, $\sum\eta_i y_i=0$), we obtain $\Omega=\kappa\,\eta\eta^T$ ($\kappa\ne 0$). Comparing off-diagonal entries forces $\eta_i\ne 0$, $r_{ij}^2=u_i u_j$ with $u_i:=|\kappa|^{-1/(p+2)}|\eta_i|^{-2/(p+2)}>0$, and (multiplying sign relations around any triangle) $\kappa<0$; fixing the sign of $\eta$ gives $\eta_i=\mu\,\varepsilon_i v_i^{(p+2)/2}$ with $v_i:=u_i^{-1}$ and $\mu>0$.
+
+The squared distance matrix $D=(r_{ij}^2)=uu^T-\diag(u_i^2)$ satisfies $(D\eta)_i=\sum_j|y_j|^2\eta_j=:C$ identically. Comparing with $u_i(u\cdot\eta)-u_i^2\eta_i$ yields
+\begin{equation}\label{eq:eta-quad}
+ \eta_i = A v_i - C v_i^2,
+ \qquad A:=\sum_{j=1}^m u_j\eta_j.
+\end{equation}
+Both $A$ and $C$ are nonzero (else $\eta_i$ has constant sign, contradicting $\sum\eta_i=0$). Summing~\eqref{eq:eta-quad} gives $C/A=\sum v_i/\sum v_i^2>0$. Put $t_i:=(C/A)v_i>0$; summing~\eqref{eq:eta-quad} and its product with $u_i$ gives $\sum t_i=\sum t_i^2=m-1$, hence
+\begin{equation}\label{eq:t-identities}
+ \sum_{i=1}^m(1-t_i)=\sum_{i=1}^m(1-t_i)^2=1,
+ \qquad
+ |1-t_i|=K\,t_i^{p/2}\quad(K>0).
+\end{equation}
+Since $t_i\ne 1$ ($\eta_i\ne 0$),~\eqref{eq:t-identities} ensures that both $I_-:=\{i:t_i<1\}$ and $I_+:=\{j:t_j>1\}$ are nonempty, with $|I_-|\le m-1=d+1$. Let $a:=\max_{i\in I_-}(1-t_i)\in(0,1)$ and pick any $j\in I_+$ with $c:=t_j-1>0$. Then $(d+1)a\ge\sum_{i\in I_-}(1-t_i)=1+\sum_{l\in I_+}(t_l-1)\ge 1+c$. Setting $r:=c/a>0$, the second relation in~\eqref{eq:t-identities} yields $r=((1+c)/(1-a))^{p/2}$, whence
+\[
+ \log r
+ = \frac{p}{2}\int_{1-a}^{1+c}\frac{dt}{t}
+ > \frac{p}{2}\,\frac{a+c}{1+c}
+ \ge \frac{p}{2}\,\frac{a+c}{(d+1)a}
+ = \frac{p(1+r)}{2(d+1)}.
+\]
+On the other hand, $g(r):=\frac{1+r}{3}-\log r$ attains its global minimum on $(0,\infty)$ at $r=3$, where $e^{4/3}>1+\frac{4}{3}+\frac{8}{9}=\frac{29}{9}>3$ gives $g(3)=\frac{4}{3}-\log 3>0$; hence $\log r<\frac{1+r}{3}$ for all $r>0$. Thus $p<2(d+1)/3$, a contradiction proving $m\ge d+3$. Since $p=n+2s>n\ge d\ge 2(d+1)/3$ for $d\ge 2$, combining with Proposition~\ref{prop:1d} ($d=1$) rules out all $m\le 4$.
+\end{proof}
+
+\begin{proposition}[Exponent rigidity and o-minimal finiteness]\label{prop:omin}
+Fix $n\ge 1$ and $m\ge 2$. No fixed collision-free configuration $(y,\varepsilon)$ is a signed $p$-equilibrium on a nonempty interval of $p$. Moreover, the resonant set $P_{n,m}:=\{p>0:\text{a signed }p\text{-equilibrium of size }m\text{ exists in }\R^n\}$ is a finite union of points and intervals, and the subset admitting an equilibrium with $\partial_p W_p\ne 0$ is finite.
+\end{proposition}
+
+\begin{proof}
+For fixed distinct $y_i$, $p^{-1}\nabla_i W_p(y,\varepsilon)$ is entire in $p\in\C$; vanishing on an interval forces vanishing at $p=-2$, giving $(\sum\varepsilon_j)y_i=\sum\varepsilon_j y_j$, hence $\sum\varepsilon_j=0$. Continuation of $W_p=0$ to $p=0$ then gives $0=W_0=-\frac12((\sum\varepsilon_j)^2-m)=m/2$, impossible.
+
+For finiteness, normalizing $\min_{i<j}|y_i-y_j|=1$ and writing $r_{ij}^{-p-2}=\exp(-(p+2)\log r_{ij})$ expresses the equilibrium locus as a definable set in the o-minimal exponential field $\R_{\exp}$~\cite{Wilkie96,vdD98}. Its projection $P_{n,m}$ onto $(0,\infty)$ is therefore a finite union of points and intervals. If infinitely many $p$ admitted an equilibrium with $\partial_p W_p\ne 0$, definable choice and piecewise differentiability in $\R_{\exp}$ would yield a $C^1$ arc $p\mapsto y(p)$ of equilibria on an open interval with $\partial_p W_p(y(p),\varepsilon)\ne 0$, contradicting $\frac{d}{dp}W_p(y(p),\varepsilon)=\partial_p W_p(y(p),\varepsilon)=0$.
+\end{proof}
+
+\begin{lemma}[Gradient domination near equilibria]\label{lem:grad-dom}
+Let $(X_*,\varepsilon)$ be a signed $p_*$-equilibrium in $\R^n$ ($p_*>0$, $m\ge 2$). Then as $(X,z)\to(X_*,\varepsilon)$ in $(\R^n)^m\times(\Sn^1)^m$,
+\begin{equation}\label{eq:grad-dom}
+ |W_{p_*}(X,z)| = o\bigl(|\nabla_X W_{p_*}(X,z)| + |\partial_\theta W_{p_*}(X,z)|\bigr),
+\end{equation}
+and likewise $|W_{p_*}(X,\varepsilon)|=o(|\nabla_X W_{p_*}(X,\varepsilon)|)$ as $X\to X_*$ for fixed signs $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Parametrize $z_i=\varepsilon_i e^{i\phi_i}$ near $\phi_i=0$ by rational coordinates $t_i=\tan(\phi_i/2)$, so $\cos(\theta_i-\theta_j)=\varepsilon_i\varepsilon_j\frac{(1-t_i^2)(1-t_j^2)+4t_i t_j}{(1+t_i^2)(1+t_j^2)}$ and $|\nabla_{(X,t)}F|\asymp|\nabla_X W_{p_*}|+|\partial_\theta W_{p_*}|$ near $u_*=(X_*,0)$, where $F(X,t):=W_{p_*}(X,z(t))$ satisfies $F(u_*)=0$. On a small collision-free ball $B_{r_0}(u_*)$, both $F$ and $\nabla F$ are definable in $\R_{\exp}$. If~\eqref{eq:grad-dom} fails, there exists $c>0$ such that $u_*\in\overline{S}$ for the definable set $S:=\{u\in B_{r_0}(u_*):0<|F(u)|\text{ and }c|\nabla F(u)|\le|F(u)|\}$. By o-minimality, $\{|u-u_*|:u\in S\}$ contains an interval $(0,\varepsilon)$, and definable choice~\cite{vdD98} yields a definable map $\gamma\colon(0,\varepsilon)\to S$ with $|\gamma(\rho)-u_*|=\rho$. Shrinking $\varepsilon>0$, $\gamma$ is $C^1$ with every coordinate monotone, giving finite Euclidean length $\int_0^\varepsilon|\gamma'(\rho)|\,d\rho\le\sum_k|\gamma_k(\varepsilon)-u_{*,k}|<\infty$. Yet $|\frac{d}{d\rho}\log|F(\gamma(\rho))||\le\frac{|\nabla F(\gamma(\rho))|}{|F(\gamma(\rho))|}|\gamma'(\rho)|\le c^{-1}|\gamma'(\rho)|$ keeps $\log|F(\gamma(\rho))|$ bounded as $\rho\downarrow 0$, contradicting $F(\gamma(\rho))\to F(u_*)=0$. Restricting to $t=0$ proves the fixed-sign bound identically.
+\end{proof}
+
+\section{Certified equilibria, model classification, and five-site exclusion}\label{sec:certified}
+
+\subsection{Two orthogonal regular polygons with an optional center}
+
+Fix $k\ge l\ge 2$, $e\in\{\pm 1\}$, and $o\in\{-1,0,1\}$. Place $k$ vertices of sign $+1$ on a unit regular $k$-gon in $\R^2$ (or $\pm 1$ on $\R$ if $k=2$), $l$ vertices of sign $e$ on a regular $l$-gon of radius $h>0$ in an orthogonal plane (or $\pm h$ on an orthogonal line if $l=2$), and the origin with sign $o$ when $o\ne 0$. Set $n_0:=4-\1_{\{k=2\}}-\1_{\{l=2\}}$, $m:=k+l+|o|$, and $A_j(\nu):=\frac12\sum_{r=1}^{j-1}(2\sin(\pi r/j))^{-\nu}$. The dihedral symmetry group $G_{\mathrm{sym}}:=D_k\times D_l$ (with axis reflection for $2$-point orbits and spare-coordinate reflection in codimension~$1$) fixes only the origin, reducing equilibrium on $X(h)$ to two radial equations for
+\begin{equation}\label{eq:W-poly}
+ W_\nu(X(h)) = -k\bigl(A_k(\nu)+o\bigr) - l\bigl(A_l(\nu)+eo\bigr)h^{-\nu} - e k l(1+h^2)^{-\nu/2}.
+\end{equation}
+
+\begin{proposition}[Algebraic equilibrium reduction]\label{prop:poly-red}
+Put $U(p):=-e(A_k(p)+o)/l$ and $V(p):=-e(A_l(p)+eo)/k$. Then $X(h)$ is a signed $p$-equilibrium if and only if $U(p)>0$, $V(p)>0$, and
+\begin{equation}\label{eq:poly-eq}
+ t=V(p)^{2/(p+2)},\qquad h^2=\frac{t}{1-t},\qquad U(p)^{2/(p+2)}+V(p)^{2/(p+2)}=1.
+\end{equation}
+At any root, $0<t<1$ and $\partial_{hh} W_p(X(h)) = e k l p(p+2)(1+h^2)^{-p/2-2}\ne 0$. Moreover, a single regular $k$-gon ($k\ge 3$) with an opposite center ($o=-1$, $l=0$) has no equilibrium for any $p>2$.
+\end{proposition}
+
+\begin{proof}
+By symmetry and~\eqref{eq:euler}, equilibrium is equivalent to $W_p=\partial_h W_p=0$ in~\eqref{eq:W-poly}. Solving $\partial_h W_p=p l(A_l(p)+eo)h^{-p-1}+eklph(1+h^2)^{-p/2-1}=0$ gives $t:=h^2/(1+h^2)=V(p)^{2/(p+2)}\in(0,1)$ with $V(p)>0$; substituting into $W_p=0$ yields $1-t=U(p)^{2/(p+2)}$, proving~\eqref{eq:poly-eq}. Differentiating $\partial_h W_p$ once more and eliminating $A_l(p)+eo$ gives the formula for $\partial_{hh} W_p$. For a single $k$-gon with $o=-1$, equilibrium requires $A_k(p)=1$: for $k\in\{3,4,5\}$ every chord exceeds $1$ and $A_3(2)=1/3$, $A_4(2)=5/8$, $A_5(2)=1$, so $A_k(p)<1$ for $p>2$; for $k\ge 6$, $2\sin(\pi/k)\le 1$ forces $A_k(p)\ge 1+\frac12\cdot 2^{-p}>1$.
+\end{proof}
+
+\subsection{Certified enclosures for Cases A--G and exhaustive model cover}
+
+In radius-one coordinates (before dividing by $\min_{i<j}|X_{*,i}-X_{*,j}|$; note that in Case~A the minimum distance is $2h_*\approx 0.9091<1$), the six roots of~\eqref{eq:poly-eq} with $k+l+|o|\le 10$ and $n<p<n+2$ ($n\le 4$) yield the seven pairs~A--G in Tables~\ref{tab:cases-geom}--\ref{tab:cases-spec}. In Case~C, $k=l=5$ forces $h_*=1$ and transitivity up to sign reversal with $\sum B_i=-2W_p=0$ gives $B_i\equiv 0$.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Geometric data for the seven certified resonant pairs~\textup{A--G}. Each $p_*$ is enclosed to error $<10^{-17}$; remaining entries are rounded. Orbit row sums $B_i=\sum_{j\ne i}\varepsilon_i\varepsilon_j|X_{*,i}-X_{*,j}|^{-p_*}$ appear in order: first polygon, second polygon, and origin ($o\ne 0$).}\label{tab:cases-geom}
+\begin{tabular}{@{}cccrrrlc@{}}
+\toprule
+Case & $(n,m)$ & $(k,l,e,o)$ & \multicolumn{1}{c}{$p_*$} & \multicolumn{1}{c}{$s_*$} & \multicolumn{1}{c}{$h_*$} & \multicolumn{1}{c}{$B_i$} & Regimes \\
+\midrule
+A & $(3,8)$ & $(6,2,-,0)$ & $3.80707275412574760$ & $0.4035364$ & $0.4545636$ & $0.920,\,-2.759$ & all $3$ \\
+B & $(4,9)$ & $(6,3,-,0)$ & $4.33781208475023267$ & $0.1689060$ & $0.6048399$ & $0.708,\,-1.417$ & $b<n/2$ \\
+C & $(4,10)$ & $(5,5,-,0)$ & $4.32013544425647928$ & $0.1600677$ & $1.0000000$ & $0,\,0$ & $b<n/2$ \\
+D & $(3,8)$ & $(5,2,+,-)$ & $3.22324294274772482$ & $0.1116215$ & $1.0591510$ & $1.034,\,0.746,\,-6.662$ & $b<n/2$ \\
+E & $(4,10)$ & $(5,4,+,-)$ & $4.06261613402881964$ & $0.0313081$ & $1.0597200$ & $1.050,\,0.727,\,-8.160$ & $b<n/2$ \\
+F & $(3,9)$ & $(6,2,-,-)$ & $4.98861803893459414$ & $0.9943090$ & $1.2286354$ & $0.959,\,-0.235,\,-5.284$ & all $3$ \\
+G & $(4,9)$ & $(6,2,-,-)$ & $4.98861803893459414$ & $0.4943090$ & $1.2286354$ & $0.959,\,-0.235,\,-5.284$ & all $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Spectral, drift, and bifurcation data for Cases~\textup{A--G} ($q_*=2p_*-n$). Hessian minors are certified across the entire final 384-bit Arb bracket; $\xi_*$ is in radius-one coordinates.}\label{tab:cases-spec}
+\begin{tabular}{@{}crrccrc@{}}
+\toprule
+Case & \multicolumn{1}{c}{$\partial_p W_{p_*}$} & \multicolumn{1}{c}{$W_{q_*}$} & Position minor & Phase minor & \multicolumn{1}{c}{$\xi_*$} & Side \\
+\midrule
+A & $-0.369421$ & $-0.370235$ & $17\times 17,\ -6.94062\times 10^{16}$ & $0.129765$ & $1.623792848$ & $s>s_*$ \\
+B & $-0.905871$ & $-0.306581$ & $25\times 25,\ 5.58526\times 10^{24}$ & $-0.0323970$ & $0.843580283$ & $s>s_*$ \\
+C & $-0.734593$ & $-0.220845$ & $29\times 29,\ -1.11690\times 10^{19}$ & $-0.000140538$ & $0.744295613$ & $s>s_*$ \\
+D & $1.97510\phantom{0}$ & $0.421584$ & $17\times 17,\ -7.54858\times 10^{9}\phantom{0}$ & $-2.67703\phantom{0000}$ & $0.492127086$ & $s>s_*$ \\
+E & $2.48701\phantom{0}$ & $0.153778$ & $29\times 29,\ -5.38491\times 10^{15}$ & $-1.53204\phantom{0000}$ & $0.130303574$ & $s>s_*$ \\
+F & $-0.120431$ & $-0.146725$ & $20\times 20,\ 1.17893\times 10^{19}$ & $-0.00134837\phantom{0}$ & $-66.498720919$ & $s<s_*$ \\
+G & $-0.120431$ & $-0.094166$ & $25\times 25,\ -2.68543\times 10^{20}$ & $-0.00134837\phantom{0}$ & $0.111601023$ & $s>s_*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Certified enclosures and exhaustive model cover]\label{prop:cert}
+\textup{(i)}~Every entry in Tables~\ref{tab:cases-geom}--\ref{tab:cases-spec} is a genuine signed $p_*$-equilibrium with $p_*$ enclosed within $10^{-17}$, $s_*\ne 1/2$, $\partial_p W_{p_*}(X_*)\ne 0$, $W_{q_*}(X_*)\ne 0$, $\xi_*\ne 0$, exact position-Hessian nullity $n+\binom{n}{2}+1$, and exact phase-Hessian nullity $1$; each is locally isolated in $(p,X)$ modulo similarities.
+\textup{(ii)}~Among all orthogonal two-polygon configurations with optional center satisfying $2\le l\le k$, $k+l+|o|\le 10$, and $n<p<n+2$ ($n\le 4$), Cases~\textup{A--G} are the only equilibria.
+\end{proposition}
+
+\begin{proof}
+In \texttt{certify.py} (384-bit Arb balls), each root of~\eqref{eq:poly-eq} is bracketed by strict opposite signs of the first-orbit radial force and refined through $195$ bisections. Evaluating all subsequent quantities on the \emph{entire} final enclosure certifies the signs of $\partial_p W_{p_*}$, $W_{q_*}$, and $\xi_*$, together with nonvanishing principal minors of the position Hessian $H_{\mathrm{pos}}=D_y^2 W_p$ (deleting $n+\binom{n}{2}+1$ coordinates via a triangular frame) and phase Hessian $H_{\mathrm{phase}}=D_\theta^2 W_p$ (deleting row and column~$1$). In Cases~A--F the orbits span $\R^n$, and in codimension-one Case~G they span $\R^3\times\{0\}\subset\R^4$; since no nonzero skew-symmetric $4\times 4$ matrix annihilates $\R^3\times\{0\}$, all $n+\binom{n}{2}+1$ similarity generators are linearly independent and exhaust $\ker H_{\mathrm{pos}}$. Independently, \texttt{verify.py} (320-bit Arb, no shared code) encodes exact algebraic chord lengths, refines each $\pm 10^{-17}$ bracket by $128$ bisections, and verifies exact nullities without choosing principal minors by certifying $0\notin\det(H_{\mathrm{pos}}+Z^T Z)$ and $0\notin\det(H_{\mathrm{phase}}+\mathbf{1}\mathbf{1}^T)$, where $Z$ lists the similarity generators. Local isolation in $(p,X)$ modulo similarities follows from the block-triangular Jacobian of $(W_p,\nabla_{\text{slice}}W_p)$ on a transverse slice.
+
+For~(ii), \texttt{cover.py} (192-bit Arb) covers all $(k,l,e,o)$ ($k+l+|o|\le 10$, $p\in[n_0,6]$) by recursive bisection, pruning whenever $U,V<0$ or $U^{2/(p+2)}+V^{2/(p+2)}-1$ excludes zero and resolving boxes whose derivative excludes zero; it terminates in $130$ pieces isolating precisely the six roots. Independently, \texttt{verify.py} confirms the same six roots on a uniform mesh of width $1/64$ in $p/2$.
+\end{proof}
+
+\subsection{Certified five-site exclusion in all dimensions}
+
+\begin{proposition}[All-$p$ five-site exclusion]\label{prop:five}
+No planar signed $p$-equilibrium of size $m=5$ exists for any $p\ge 2$. Consequently, $m_*(n,s)\ge 6$ for every $n\ge 1$ and $s\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{prop:1d} and~\ref{prop:stress}, any signed $p$-equilibrium of size $m\le 5$ in $\R^n$ with $p=n+2s>n\ge d$ cannot have affine dimension $d=1$ or $d\ge 3$ (which forces $m\ge d+3\ge 6$), nor $d=2$ with $m\le 4$. Thus only planar five-site configurations with $p>2$ remain. Normalize a closest pair to $y_1=(-1/2,0)$ and $y_2=(1/2,0)$ with $r_{12}=1$ and all $r_{ij}\ge 1$, split $\R^2$ into $Q_4=[-4,4]^2$ and its unbounded exterior $\R^2\setminus[-4,4]^2$, and let $m_{\mathrm{in}}\in\{2,3,4,5\}$ be the number of sites in $Q_4$ (including $y_1,y_2$). Ignoring signs makes the problem invariant under both reflections $(x,y)\mapsto(x,-y)$ and $(x,y)\mapsto(-x,y)$, allowing the first free interior site (when $m_{\mathrm{in}}\ge 3$) to be restricted to $[0,4]^2$ on the initial split.
+
+For $p\ge 2$ and $r_{ij}\ge 1$, the unsigned stresses $\omega_{ij}:=r_{ij}^{-p-2}$ satisfy $\omega_{ij}\le\max(1,\inf r_{ij}^2)^{-2}\le 1$ with $\omega_{12}=1$; nodes with $\sup r_{ij}^2<1$ are pruned immediately. For each direction $v\in\{(1,0),(0,1),(1,1),(1,-1)\}$, let $[a_{ij},b_{ij}]$ be the exact interval bounds on $|v\cdot(y_i-y_j)|$ over the interior boxes $B_i,B_j$. For any exterior site $y_l\notin[-4,4]^2$, $r_{il}\ge d_i:=\max(1,\operatorname{dist}_{\ell^\infty}(B_i,\R^2\setminus(-4,4)^2))\ge 1$ and $|v\cdot(y_i-y_l)|r_{il}^{-p-2}\le\|v\|_1 r_{il}^{-p-1}\le\|v\|_1 d_i^{-3}$. Projecting $\nabla_i W_p=0$ onto $v$ and applying the triangle inequality therefore yields the sign-free symmetric update
+\[
+ U_{ij}' := \min\biggl(U_{ij},\,\frac{(5-m_{\mathrm{in}})\|v\|_1 d_i^{-3}+\sum_{k\ne i,j}b_{ik}U_{ik}}{a_{ij}}\biggr)
+ \qquad(a_{ij}>0),
+\]
+valid for every $p\ge 2$ simultaneously. Rounding initial bounds, $d_i^{-3}$, and quotients upward to the strictly next grid point capped at $1$, sweeping over all interior sites and directions, and pruning whenever $U_{12}<1$ (since $\omega_{12}=1$) requires no square roots, no sign enumeration, and no $p$-bisection; surviving nodes quarter the first widest free square.
+
+Two independent pure-integer Python implementations (raising an exception if any survivor reaches lattice resolution) exhaust the cover with zero survivors: \texttt{five\_allp.py} ($Q_4=[-4,4]^2$, anchors $(\pm 1/2,0)$, $L=2^{14}$, grid $2^{-16}$, three simultaneous symmetric sweeps) visits $1$, $10$, $1{,}018$, and $973{,}274$ nodes for $m_{\mathrm{in}}=2,3,4,5$ (total $974{,}303$, max depth~$21$); \texttt{five\_allp\_independent.py} (side-$7$ square $[-3,4]\times[-7/2,7/2]$, anchors $(0,0),(1,0)$, $S=8192$, decimal grid $10^{-5}$, four Gauss--Seidel sweeps with strict integer quotient assertions) visits $1$, $10$, $994$, and $696{,}894$ nodes (total $697{,}899$, max depth~$21$).
+\end{proof}
+
+Table~\ref{tab:diagram} summarizes the certified force-gap diagram for $m\le 10$ (supplementary searches in \texttt{phase\_diagram.py} and \texttt{planar.py} supply $189$ numerical upper-bound witnesses checked to $10^{-9}$, without proving gaps in open cells).
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Certified status of $\inf_{\varepsilon\in\{\pm 1\}^m}\inf_{\min|y_i-y_j|=1}\max_i|\nabla_i W_p(y,\varepsilon)|$ for $n\ge 1$, $p\in(n,n+2)$, and $m\le 10$. Letters refer to the critical exponents $p_*$ of Cases~\textup{A--G}; other exponents in those cells remain open.}\label{tab:diagram}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $p$-range & $m\le 5$ & $m=6,7$ & $m=8$ & $m=9,10$ \\
+\midrule
+$1$ & $(1,3)$ & gap & gap & gap & gap \\
+$2$ & $(2,4)$ & gap & open & open & open \\
+$3$ & $(3,5)$ & gap & open & zeros A, D & zero F ($m=9$); infimum $0$ at A, D, F \\
+$4$ & $(4,6)$ & gap & open & open & zeros B, G ($m=9$), C, E ($m=10$); infimum $0$ at B, G \\
+$\ge 5$ & $(n,n+2)$ & gap & open & open & open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Signed and complex interaction estimates and modulation}\label{sec:interaction}
+
+Set $f:=N(\sigma)-\sum_{i=1}^m z_i H_i=-E(\sigma)$, $r_i(x):=|x+y_i|$, $r(x):=\min_i r_i(x)$, and $\brak{x}:=(1+|x|^2)^{1/2}$. Throughout Sections~\ref{sec:interaction}--\ref{sec:breakdown}, $m\ge 2$ is fixed and $R\ge R_0$ is large.
+
+\begin{proposition}[Interaction error bounds]\label{prop:f-bounds}
+For all $z\in(\Sn^1)^m$ and $R\ge 2$,
+\begin{equation}\label{eq:f-upper}
+ \begin{aligned}
+  |f|+|\nabla f| &\lesssim \sum_{1\le i<j\le m}\max(Q_i,Q_j)^\alpha\min(Q_i,Q_j),\\
+  \|f\|_{H^{-s}} &\le \|f\|_{L^2}\le\|f\|_{H^s}\lesssim A(R),
+  \qquad \|f\|_{L^\infty}\lesssim R^{-p}.
+ \end{aligned}
+\end{equation}
+Write $Y_i:=y_i/R$ and $D_i:=\sum_{j\ne i} z_j|Y_j-Y_i|^{-p}$.
+\textup{(i)}~If $|D_i|\ge c>0$ for some $i$ and $b\ge n/2$, then $\|f\|_{L^2}\gtrsim_c A(R)$ for $R$ large.
+\textup{(ii)}~Without any condition on $(D_i)$, for every $b>0$ and all large $R$,
+\begin{equation}\label{eq:bulk-lower}
+ \|f\|_{L^2}\gtrsim B_R:=R^{-p-b+n/2},
+\end{equation}
+uniformly over all unit phases $z\in(\Sn^1)^m$ and configurations of minimum separation $R$.
+\end{proposition}
+
+\begin{proof}
+At any $x\in\R^n$, let $P:=\max_j Q_j(x)=Q_i(x)$, $v:=\sum_{j\ne i}z_j Q_j(x)$, and $d:=\sum_{j\ne i}Q_j(x)$. Recall $DN(w)=|w|^\alpha(I+\alpha\hat w\otimes\hat w)$ ($w\ne 0$). If $d\le P/2$, $\|DN(z_i P+v)-DN(z_i P)\|\lesssim P^{\alpha-1}d$; integrating along the segment and differentiating via $|\nabla Q|\lesssim Q$~\cite[Lemma~2.1]{CFL26} gives $|f|+|\nabla f|\lesssim P^\alpha d$. If $d>P/2$, some competitor is comparable to $P$ and $|f|+|\nabla f|\lesssim P^{1+\alpha}$ suffices (even at zeros of $\sigma$). Integrating squared over $\{Q_i>Q_j\}$ as in~\cite[Lemma~2.4]{CFL26} and using $H^1\hookrightarrow H^s$ proves~\eqref{eq:f-upper}.
+
+For~(i), on $r_i\le\eta R$ the distant sum is $R^{-p}(c_Q D_i+O(\eta)+o(1))$. Since $DN(z_i Q_i)$ has least singular value $Q_i^\alpha$, Taylor's theorem yields $|f|\ge\frac12 c_Q|D_i|Q_i^\alpha R^{-p}$ on $\{r_i\le\eta R:Q_i\ge C_0 R^{-p}\}$; squaring and integrating yields $\|f\|_{L^2}\gtrsim_c A(R)$, retaining the logarithm at $2b=n$.
+
+For~(ii), if~\eqref{eq:bulk-lower} fails along $R_k\to\infty$, extract a closest-pair cluster $C$ ($|C|\ge 2$) as in Lemma~\ref{lem:gap-dichotomy} with limiting sites $Y_j$ ($\min|Y_i-Y_j|=1$) and phases $z_j\in\Sn^1$. Rescaling $x=R_k\tilde x$, $R_k^{p+b}f_k(R_k\tilde x)$ converges locally uniformly off $\{-Y_j:j\in C\}$ to $c_Q^{1+\alpha}\Psi(\tilde x)$, where
+\[
+ \Psi(x):=N\biggl(\sum_{j\in C} z_j|x+Y_j|^{-p}\biggr) - \sum_{j\in C} z_j|x+Y_j|^{-p-b},
+\]
+forcing $\Psi\equiv 0$. Set $S:=\sum_{j\in C} z_j$. Letting $|x|=r\to\infty$ in $\Psi(x)=0$ yields $N(S)=S$, so $|S|\in\{0,1\}$. By a global phase rotation, assume $S\in\{0,1\}$; if $S=1$, translate coordinates so that $\Re\sum_{j\in C}z_j Y_j=0$. Pick $\xi\in\R^n$ with pairwise distinct values $t_j:=Y_j\cdot\xi$ ($j\in C$). Because the Vandermonde matrix $(t_j^{m-1})_{1\le m\le|C|}$ is invertible and $|C|\ge 2$, the homogeneous moment polynomials $P_m(\xi):=\sum_{j\in C}z_j(Y_j\cdot\xi)^m$ cannot all vanish for $m\ge 1$. Let $k\ge 1$ be minimal with $P_k\not\equiv 0$, and decompose $P_k(\xi)=\sum_{0\le 2j\le k}|\xi|^{2j}H_{k-2j}(\xi)$ into harmonic homogeneous polynomials $H_{k-2j}$ (for $n=1$, only the single term $k-2j\in\{0,1\}$ occurs). For $r>\max_j|Y_j|$ and $x=r\omega$ ($\omega\in\Sn^{n-1}$), Taylor expansion gives $r^\nu\sum_{j\in C}z_j|r\omega+Y_j|^{-\nu}=S+r^{-k}\frac{1}{k!}(P_k(\nabla)|x|^{-\nu})(\omega)+O(r^{-k-1})$. Iterating $\Delta|x|^{-\nu}=\nu(\nu+2-n)|x|^{-\nu-2}$ and applying $H_{k-2j}(\nabla)$ (all trace contractions vanish by harmonicity) yields
+\begin{equation}\label{eq:Psi-harm}
+ (P_k(\nabla)|x|^{-\nu})(\omega)
+ =(-2)^k\sum_{0\le 2j\le k}c_{k,j}(\nu)\,H_{k-2j}(\omega),
+ \qquad
+ c_{k,j}(\nu):=\Bigl(\frac{\nu}{2}\Bigr)_{k-j}\Bigl(\frac{\nu+2-n}{2}\Bigr)_j,
+\end{equation}
+where $(a)_r:=\prod_{l=0}^{r-1}(a+l)$ is the rising factorial. In~\eqref{eq:Psi-harm}, since $\nu\ge p>n$, every $c_{k,j}(\nu)>0$, and orthogonality of spherical harmonics of distinct degrees makes the $r^{-k}$ coefficients $A_k(\omega)$ (at $\nu=p$) and $B_k(\omega)$ (at $\nu=p+b$) both nonzero. If $S=0$, then $N(\sum_{j\in C}z_j|x+Y_j|^{-p})=O(r^{-p-b-(1+\alpha)k})=o(r^{-p-b-k})$, forcing $B_k\equiv 0$, impossible. If $S=1$, matching the $r^{-p-b-k}$ term in $\Psi(x)=0$ yields $DN(1)[A_k]=B_k$. Because $DN(1)[w]=(1+\alpha)\Re w+i\Im w$ preserves each harmonic degree, $c_{k,j}(p)\,DN(1)[H_{k-2j}]=c_{k,j}(p+b)H_{k-2j}$ for every $j$. Writing $p+b=(1+\alpha)p$ and noting $k-j\ge 1$, the first factor of $c_{k,j}(p+b)/c_{k,j}(p)$ is $1+\alpha$ while the remaining $k-1$ factors strictly exceed $1$. For $k\ge 2$ this gives $c_{k,j}(p+b)/c_{k,j}(p)>1+\alpha=\|DN(1)\|$, forcing every $H_{k-2j}\equiv 0$. For $k=1$ ($j=0$), the normalization $\Re\sum_{j\in C}z_j Y_j=0$ makes $H_1(\omega)=i(\Im\sum_{j\in C}z_j Y_j)\cdot\omega$ purely imaginary, so $DN(1)[H_1]=H_1=(1+\alpha)H_1$, again forcing $H_1\equiv 0$, a contradiction.
+\end{proof}
+
+Because $f=0$ while $|\nabla f|>0$ on the bisector of opposite signs, $|\nabla f|\lesssim|f|$~\cite[Lemma~2.2]{CFL26} fails. Using the resolvent bounds $|D^j G(x)|\lesssim_j|x|^{-p-j}$ ($|x|\ge 1$) and $\|G\|_{L^1}=1$ (Lemma~\ref{lem:resolvent}), we first record higher-order profile decay.
+
+\begin{lemma}[Higher-order profile decay]\label{lem:Q-deriv}
+For every integer $j\ge 0$,
+\begin{equation}\label{eq:Q-deriv}
+ |D^j Q(x)|\lesssim_j\brak{x}^{-p-j},
+ \qquad
+ |D^j H(x)|\lesssim_j\brak{x}^{-p-b-j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $j\ge 1$ (with $j=0$ standard). The chain rule gives $D^j H=(1+\alpha)Q^\alpha D^j Q+O(\brak{x}^{-p-b-j})$. Taking coordinate difference quotients $\Delta_h D^{j-1}Q=G*\Delta_h D^{j-1}H$ ($0<|h|\le 1$), local smoothness on a large ball $B_D$ and smallness of $Q^\alpha$ outside allow absorption with $\|G\|_{L^1}=1$, giving $D^j Q\in L^\infty$. For $|x|=r\gg 1$, splitting $H$ with a frozen smooth cutoff $\chi_r$ supported on $B_{r/2}$ ($\chi_r\equiv 1$ on $B_{r/3}$) and differentiating $G$ on $\chi_r H$ and $(1-\chi_r)H$ outside improves any bound $|D^j Q|\lesssim\brak{x}^{-e}$ to $O(r^{-p-j}+r^{-e-b})$; finitely many iterations from $e=0$ yield~\eqref{eq:Q-deriv}.
+\end{proof}
+
+\begin{proposition}[Signed and complex norm equivalence]\label{prop:norm-equiv}
+For fixed $m\ge 2$, all $z\in(\Sn^1)^m$, and all sufficiently large $R$,
+\begin{equation}\label{eq:norm-equiv}
+ \|\nabla f\|_{L^2}\lesssim\|f\|_{L^2},
+ \qquad
+ \|f\|_{H^s}\asymp\|f\|_{L^2}\asymp\|f\|_{H^{-s}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $\eta\in(0,1/4)$ so on disjoint cores $U_i:=\{r_i<\eta R\}$, $B:=\sum_{j\ne i}z_j Q_j$ satisfies $|B|\le Q_i/4$. Since $DN(z_i Q_i+t B)$ has singular values $\asymp Q_i^\alpha$, integrating along $t\in[0,1]$ yields $Q_i^\alpha|B|\lesssim|f|+R^{-p-b}$ and $|\nabla f|\lesssim Q_i^\alpha(|B|+|\nabla B|)+R^{-p-b-1}$ on $U_i$. Let $P_K$ be the order-$K$ Taylor polynomial of $B$ at $-y_i$ with $K+1>b$. By Lemma~\ref{lem:Q-deriv}, $|B-P_K|\lesssim R^{-p-K-1}\brak{r_i}^{K+1}$ and $|\nabla(B-P_K)|\lesssim R^{-p-K-1}\brak{r_i}^K$, so weighting by $Q_i^\alpha$ gives $\|Q_i^\alpha(B-P_K)\|_{L^2(U_i)}+\|Q_i^\alpha\nabla(B-P_K)\|_{L^2(U_i)}\lesssim B_R$. Partition $U_i$ into dyadic annuli $A_\nu=\{\rho_\nu/2\le r_i<\rho_\nu\}$ ($\rho_\nu=2^{-\nu}\eta R\ge 1$) and a core ball $B_{\rho_*}$ ($\rho_*\in[1,2)$). On each piece $Q_i^\alpha\asymp\rho_\nu^{-b}$ is nearly constant, and rescaled finite-dimensional polynomial norm equivalence gives $\|\nabla P_K\|_{L^2(A_\nu)}\lesssim\rho_\nu^{-1}\|P_K\|_{L^2(A_\nu)}\le\|P_K\|_{L^2(A_\nu)}$. Summing squares yields $\|Q_i^\alpha\nabla B\|_{L^2(U_i)}\lesssim\|Q_i^\alpha B\|_{L^2(U_i)}+B_R\lesssim\|f\|_{L^2(U_i)}+B_R$. Off $\bigcup_i U_i$,~\eqref{eq:f-upper} bounds $|f|+|\nabla f|$ by $C\sum_i\brak{r_i}^{-p-b}$, contributing $O(B_R)$ in $L^2$. Invoking~\eqref{eq:bulk-lower} gives $\|\nabla f\|_{L^2}\lesssim\|f\|_{L^2}$, and interpolation $\|(-\Delta)^{s/2}f\|_{L^2}\le\|f\|_{L^2}^{1-s}\|\nabla f\|_{L^2}^s$ with duality yields~\eqref{eq:norm-equiv}.
+\end{proof}
+
+Let $Z$ consist of $Z_{i,a}:=z_i\partial_a Q_i$ ($1\le i\le m$, $1\le a\le n$) in the real problem, plus $Z_{i,0}:=i z_i Q_i$ in the complex problem. Set $\F:=\vspan_\R Z$ and $P:=P_{\F^\perp}$ in $H^s$. As $R\to\infty$, the $H^s$ Gram matrix of $Z$ converges uniformly to a positive diagonal matrix.
+
+\begin{lemma}[Modulation and distance comparison]\label{lem:mod}
+For small $\varepsilon_0>0$ and large $R_0>1$, if $\|u-\tilde\sigma\|_{H^s}\le\varepsilon_0$ and $\min_{i<j}|\tilde y_i-\tilde y_j|\ge 2R_0$, there exist nearby $(y,z)$ with $|y_i-\tilde y_i|+|z_i-\tilde z_i|\lesssim\|u-\tilde\sigma\|_{H^s}$ and $R\ge R_0$ satisfying
+\begin{equation}\label{eq:mod-ortho}
+ u-\sigma\in\F^\perp,
+ \qquad\text{i.e.,}\quad \brak{u-\sigma,Z_{i,\mu}}_{H^s}=0\quad\forall\,Z_{i,\mu}\in Z.
+\end{equation}
+Moreover, whenever $w\in\F^\perp$ with $\|w\|_{H^s}\le\varepsilon_0$ and $R\ge R_0$,
+\begin{equation}\label{eq:dist-equiv}
+ d(\sigma+w)\asymp\|w\|_{H^s}
+\end{equation}
+for every distance $d\in\{d_\varepsilon,d_\pm,d_\C\}$ whose comparison family contains $\sigma$ (specifically, $d=d_\C$ in the complex problem, and all three $d\in\{d_\varepsilon,d_\pm,d_\C\}$ when $u,\sigma$ are real with signs $\varepsilon$, since a real $w\in\F_\R^\perp$ is automatically orthogonal to every $i\varepsilon_i Q_i$).
+\end{lemma}
+
+\begin{proof}
+Minimizing $\|u-\sigma(y,z)\|_{H^s}^2$ on a small closed ball around $(\tilde y,\tilde z)$ (lifting phases locally) gives an interior minimum by the uniform least singular value and $o(|\Delta y|+|\Delta\theta|)$ Taylor remainder of the tangent map, proving~\eqref{eq:mod-ortho}. For the lower bound in~\eqref{eq:dist-equiv}, any competitor $\hat\sigma=\sum\hat z_j Q(\cdot+\hat y_j)$ within $2\|w\|_{H^s}$ of $\sigma+w$ must place a unique matched center $-\hat y_{\pi(i)}$ at bounded distance from each $-y_i$ (otherwise local $L^2$ convergence gives $z_i Q=0$). Compactness of $\Sn^1$ and strict radial decrease of $Q$ force $\hat y_{\pi(i)}-y_i\to 0$ and $\hat z_{\pi(i)}-z_i\to 0$ uniformly; first-order Taylor expansion with $w\perp\F$ then yields $\|\sigma+w-\hat\sigma\|_{H^s}\gtrsim\|w\|_{H^s}$.
+\end{proof}
+
+\section{Lyapunov--Schmidt reduction across nodal sets}\label{sec:LS}
+
+At a single profile $Q$, $L-DN(Q)$ splits into $L_+:=L-(1+\alpha)Q^\alpha$ (kernel $\vspan_\R\{\nabla Q\}$ by~\eqref{eq:ground}) and $L_-:=L-Q^\alpha$.
+
+\begin{lemma}[Imaginary kernel]\label{lem:Lminus}
+$\ker_{H^s(\R^n;\R)}(L_-)=\vspan_\R\{Q\}$.
+\end{lemma}
+
+\begin{proof}
+Testing $LQ=Q^{1+\alpha}$ against $v^2/Q$ for $v\in C_c^\infty(\R^n;\R)$ yields, via the Gagliardo form of $(-\Delta)^s$,
+\[
+ \brak{L_- v,v}
+ =\frac{C_{n,s}}{2}\iint_{\R^n\times\R^n}\frac{Q(x)Q(y)}{|x-y|^{n+2s}}\left|\frac{v(x)}{Q(x)}-\frac{v(y)}{Q(y)}\right|^2 dx\,dy.
+\]
+Approximating $v\in\ker L_-$ in $H^s$ by $C_c^\infty$ functions and applying Fatou's lemma forces $v/Q$ to be constant.
+\end{proof}
+
+Write $V:=DN(\sigma)$, $\Aop:=P(I-L^{-1}V)|_{\F^\perp}$, $N_\sigma(w):=N(\sigma+w)-N(\sigma)-Vw$, and $\gamma:=\min(1,\alpha)$.
+
+\begin{proposition}[Uniform $H^s$ inverse and Lyapunov--Schmidt correction]\label{prop:LS-Hs}
+For all sufficiently large $R$, $\Aop$ is invertible on $\F^\perp$ with $\|\Aop^{-1}\|_{\mathcal{L}(\F^\perp)}\lesssim 1$. There is a unique small $w=w_\sigma\in\F^\perp$ solving $P L^{-1}E(\sigma+w)=0$, continuous in $(y,z)$ for fixed $s$. Putting $U:=\sigma+w$ and $J(y,z):=I(U)$,
+\begin{equation}\label{eq:LS-bounds}
+ \|w\|_{H^s}\asymp\|PL^{-1}f\|_{H^s}\lesssim A(R),
+ \qquad
+ \Gamma(U)\asymp\max_{Z_{i,\mu}\in Z}|\brak{E(U),Z_{i,\mu}}|.
+\end{equation}
+For any modulated $u=\sigma+\rho$ ($\rho\in\F^\perp$, $\|\rho\|_{H^s}\le\varepsilon_0$),
+\begin{equation}\label{eq:compare-U}
+ \|u-U\|_{H^s}\lesssim\Gamma(u),
+ \qquad
+ \Gamma(U)\lesssim\Gamma(u),
+ \qquad
+ \|\rho\|_{H^s}\lesssim\Gamma(u)+A(R).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Decay of $V$ and Rellich compactness make $L^{-1}V$ compact on $H^s$, so $\Aop$ is Fredholm of index~$0$. If uniform invertibility fails, pick unit $v_k\in\F_k^\perp$ with $\Aop_k v_k\to 0$ as $R_k\to\infty$. Writing $(I-L^{-1}V_k)v_k=\sum c_{k,i,\mu}Z_{k,i,\mu}+o_{H^s}(1)$ and testing against $Z_{k,i,\mu}$ (using $LZ_{k,i,\mu}=DN(z_i Q_i)Z_{k,i,\mu}$ and $\|(V_k-DN(z_i Q_i))Z_{k,i,\mu}\|_{L^2}\to 0$) gives $c_{k,i,\mu}\to 0$. Centering and rotating at each site, weak $H^s$ limits solve $(L-DN(Q))v_\infty=0$ orthogonal to its kernel, hence vanish by~\eqref{eq:ground} and Lemma~\ref{lem:Lminus}. Local $L^2$ vanishing and $\|V_k\|\lesssim(1+r)^{-b}$ yield $\int v_k\cdot V_k v_k\to 0$, contradicting $\|v_k\|_{H^s}=1$.
+
+By H\"older's inequality and $H^s\hookrightarrow L^{2+\alpha}$, the pointwise increment bound for $N_\sigma$ yields, on the unit ball of $H^s$ (including across nodal sets),
+\begin{equation}\label{eq:Nsigma-lip}
+ \|N_\sigma(v)-N_\sigma(w)\|_{H^{-s}}\lesssim (\|v\|_{H^s}^\gamma+\|w\|_{H^s}^\gamma)\|v-w\|_{H^s}.
+\end{equation}
+Thus $w=\Aop^{-1}P L^{-1}(f+N_\sigma(w))$ contracts on a ball of radius $C A(R)$ in $\F^\perp$, giving $w_\sigma$ (continuous by extending $\Aop$ as the identity on $\F$) and~\eqref{eq:LS-bounds}. Subtracting $PL^{-1}E(U)=0$ from $PL^{-1}E(u)$ cancels $f$; inverting $\Aop$ and absorbing~\eqref{eq:Nsigma-lip} yields $\|u-U\|_{H^s}\lesssim\Gamma(u)$, whence local Lipschitz continuity of $E$ gives~\eqref{eq:compare-U}.
+\end{proof}
+
+\begin{proposition}[Constant-weight $L^\infty$ inverse and localization of $w$]\label{prop:Linf}
+For large $R$ and $g\in L^2\cap L^\infty$, $v=\Aop^{-1}P L^{-1}g$ satisfies
+\begin{equation}\label{eq:Linf-inv}
+ v = G*(Vv+g)-\sum_{i,\mu} c_{i,\mu} Z_{i,\mu},
+ \qquad
+ \|v\|_{L^\infty}\lesssim\|g\|_{L^\infty}.
+\end{equation}
+Consequently, $w=w_\sigma$ obeys
+\begin{equation}\label{eq:w-Linf}
+ \|w\|_{L^\infty}\lesssim R^{-p},
+ \qquad
+ \lim_{D\to\infty}\limsup_{R\to\infty}\sup_{r(x)>D} R^p|w(x)| = 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Starting from $v\in L^2$, Young's inequality with $G\in L^1\cap L^{n/(n-\beta)}$ ($0<\beta<\min(n,\lambda)$, Lemma~\ref{lem:resolvent}) bootstraps $v\in L^\infty$. If uniformity fails, take $\|v_k\|_{L^\infty}=1$, $\|g_k\|_{L^\infty}\to 0$ as $R_k\to\infty$. Testing~\eqref{eq:Linf-inv} against $Z_{k,i,\mu}$ gives $c_{k,i,\mu}\to 0$ (using $\|(V_k-DN(z_i Q_i))Z_{k,i,\mu}\|_{L^1}\to 0$). Equicontinuity of $G*(V_k v_k+g_k)$ yields bounded local limits $v_0=G*(DN(Q)v_0)$ orthogonal to $L Z_0\in L^1$. Because $G*\brak{\cdot}^{-e}\lesssim\brak{x}^{-e}$ for $0<e\le p$ (by a half-radius split), iterating gains $b$ per step up to $p$, placing $v_0\in H^s$, so $v_0=0$ by~\eqref{eq:ground} and Lemma~\ref{lem:Lminus}. Splitting $G*(V_k v_k)$ into fixed large cores and their small-$V_k$ exterior contradicts $\|v_k\|_{L^\infty}=1$.
+
+By~\eqref{eq:f-upper} and~\eqref{eq:Linf-inv}, the fixed-point map for $w$ also contracts in $\{w\in\F^\perp:\|w\|_{H^s}\le C A(R),\ \|w\|_{L^\infty}\le C R^{-p}\}$, proving $\|w\|_{L^\infty}\lesssim R^{-p}$. Multiplying the integral equation for $w$ by $R^p$, the source $V(R^p w)+R^p f+R^p N_\sigma(w)$ is uniformly bounded and vanishes uniformly outside large cores while $R^p c_{i,\mu}=O(1)$; convolution with $G\in L^1$ preserves this localization, giving~\eqref{eq:w-Linf}.
+\end{proof}
+
+Put $G_i:=\brak{E(U),z_i\nabla Q_i}$, $G_i^0:=\brak{E(\sigma),z_i\nabla Q_i}$, and (in the complex case) $T_i:=\brak{E(U),i z_i Q_i}$, $T_i^0:=\brak{E(\sigma),i z_i Q_i}$.
+
+\begin{proposition}[Correction errors]\label{prop:corr-err}
+Uniformly for large $R$, $|I(U)-I(\sigma)|\lesssim A(R)^2=o(R^{-q})$, and
+\begin{equation}\label{eq:proj-corr}
+ G_i-G_i^0 = o(R^{-p-1})\ (n\ge 1),
+ \qquad
+ G_i-G_i^0 = o(R^{-q-1})\ (n\ge 2),
+ \qquad
+ T_i-T_i^0 = o(R^{-q})\ (n\ge 1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Taylor expansion of $I$ gives $|I(U)-I(\sigma)|\lesssim A(R)^2$, and $2a-q=\min(n,2b)>0$ implies $A(R)^2=o(R^{-q})$. For projections, let $Z_i$ be $z_i\partial_a Q_i$ ($j=1$) or $i z_i Q_i$ ($j=0$). Moving $L$ onto $Z_i$ via $LZ_i=DN(z_i Q_i)Z_i$ yields
+\begin{equation}\label{eq:proj-id}
+ \brak{E(U)-E(\sigma),Z_i} = -\int\bigl[(V-DN(z_i Q_i))w+N_\sigma(w)\bigr]\cdot Z_i\,dx.
+\end{equation}
+On the core $\{r_i<\eta R\}$ (where distant profiles and $w$ total at most $Q_i/2$), the integrand is $O(R^{-2p}\brak{r_i}^{-b-j})$, contributing at most
+\begin{equation}\label{eq:core-err}
+ C R^{-2p}\biggl(1+\int_1^{\eta R} t^{n-1-b-j}\,dt\biggr)
+ \lesssim R^{-p-j-\min(p-j,\lambda+b)}(1+\log R)
+ = R^{-q-j-\min(n-j,b)}(1+\log R).
+\end{equation}
+On $\{r_i\ge\eta R\}$, $|N_\sigma(w)|\lesssim R^{-(1+\gamma)p}$ against $\|Z_i\|_{L^1(r_i\ge\eta R)}\lesssim R^{-\lambda-j}$ gives $O(R^{-q-j-p\gamma})$, while the linear error is bounded (splitting each $\brak{r_l}^{-b}$ at $r_l=R$) by $O(R^{-q-j-\min(b,n)}(1+\log R))$. Comparing with $q+j$: the exterior terms are always $o(R^{-q-j})$, while in~\eqref{eq:core-err} the margin over $q+j$ is $\min(n-j,b)$, which is positive for $j=0$ ($n\ge 1$) and for $j=1$ ($n\ge 2$); for $n=j=1$, $n-b-j=-b<0$ makes the core integral converge, leaving $O(R^{-2p})=o(R^{-p-1})$.
+\end{proof}
+
+\section{Resolvent asymptotics and exact core--tail cancellation}\label{sec:expansion}
+
+\subsection{Exact resolvent tail and implicit ground-state expansion}
+
+With inverse Fourier normalization $(2\pi)^{-n}\int e^{ix\cdot\xi}\widehat\varphi(\xi)\,d\xi$, let $G$ be the Green kernel of $L=1+(-\Delta)^s$ ($\widehat G(\xi)=(1+|\xi|^{2s})^{-1}$, $Q=G*H$). For $j\ge 1$, set
+\begin{equation}\label{eq:gj}
+ g_j:=\frac{(-1)^j 4^{js}\,\GE(n/2+js)}{\pi^{n/2}\,\GE(-js)}
+ =\frac{(-1)^{j-1}4^{js}\sin(\pi js)\,\GE(1+js)\,\GE(n/2+js)}{\pi^{n/2+1}},
+\end{equation}
+vanishing whenever $js\in\N$. In particular, for $s\in(0,1)$, $g_1>0$, $g_2<0$ for $s<1/2$, $g_2=0$ at $s=1/2$, and $g_2>0$ for $s>1/2$.
+
+\begin{lemma}[Resolvent kernel asymptotics]\label{lem:resolvent}
+The kernel $G$ is positive, radial, satisfies $\int G=1$, lies in $L^1\cap L^{n/(n-\beta)}$ for all $0<\beta<\min(n,\lambda)$, and obeys for every fixed $K\ge 1$
+\begin{equation}\label{eq:G-asymp}
+ G(x)=\sum_{j=1}^K g_j|x|^{-n-j\lambda}+O\bigl(|x|^{-n-(K+1)\lambda}\bigr)\qquad(|x|\ge 1),
+\end{equation}
+and similarly after any fixed number $l$ of spatial derivatives with remainder $O(|x|^{-n-(K+1)\lambda-l})$, uniformly on compact subintervals of $s\in(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Applying Cauchy's formula to $(1+z^s)^{-1}$ on $\C\setminus(-\infty,0]$ gives $(1+x^s)^{-1}=\int_0^\infty\frac{\omega(v)}{x+v}\,dv$ with $\omega(v):=\frac{\sin(\pi s)}{\pi}\frac{v^s}{1+2v^s\cos(\pi s)+v^{2s}}>0$, hence the heat representation
+\begin{equation}\label{eq:G-heat}
+ G(x)=\int_0^\infty (4\pi t)^{-n/2}e^{-|x|^2/(4t)}k(t)\,dt,
+ \qquad
+ k(t):=\int_0^\infty e^{-tv}\omega(v)\,dv>0.
+\end{equation}
+Taking $x\downarrow 0$ yields $\int G=\int_0^\infty k=1$. Small-$t$ asymptotics $k(t)\lesssim t^{s-1}$ give the $L^{n/(n-\beta)}$ integrability. At large $t$, expanding $\omega(v)=\sum_{j=1}^K\frac{(-1)^{j-1}\sin(\pi js)}{\pi}v^{js}+O(v^{(K+1)s})$ near $0$ (with exponentially small tail) and substituting $u=|x|^2/(4t)$ into~\eqref{eq:G-heat} produces~\eqref{eq:G-asymp} and its derivatives via~\eqref{eq:gj}, uniformly on compact subintervals of $(0,1)$.
+\end{proof}
+
+\begin{proposition}[Implicit two-term ground-state tail]\label{prop:Q-tail}
+Put $c_Q:=M g_1>0$. As $r=|x|\to\infty$,
+\begin{equation}\label{eq:Q-implicit}
+ Q(r)-Q(r)^{1+\alpha} = M g_1 r^{-p} + M g_2 r^{-q} + o(r^{-q}).
+\end{equation}
+When $s\ne 1/2$, $Q(r)=c_Q r^{-p}+\kappa r^{-p-\min(b,\lambda)}+o(r^{-p-\min(b,\lambda)})$ with $\kappa=c_Q^{1+\alpha}$ ($b<\lambda$), $\kappa=c_Q^{1+\alpha}+M g_2$ ($b=\lambda$), or $\kappa=M g_2$ ($b>\lambda$), giving the exact first correction except possibly if $b=\lambda$ and $s<1/2$ (where $g_2<0$ allows cancellation). At $s=1/2$ ($g_2=0$), $Q(r)=c_Q r^{-p}+\kappa_{1/2} r^{-p-\min(b,2)}+o(r^{-p-\min(b,2)})$ with $\kappa_{1/2}=c_Q^{1+\alpha}$ ($b<2$) or $\kappa_{1/2}=M g_3+g_1\frac{p(p+2-n)}{2n}m_2+\1_{\{b=2\}}c_Q^{1+\alpha}$ ($b\ge 2$), where $m_2:=\int|x|^2 H\,dx$.
+\end{proposition}
+
+\begin{proof}
+Split $Q=G*H$ into $\{|y|<r/3\}$, $\{|x-y|<r/3\}$, and the complement. On $\{|y|<r/3\}$, radial symmetry cancels first moments of $H$, leaving $M G(x)+O(r^{-p-\min(2,\lambda+b)}(1+\log r))$. On $\{|x-y|<r/3\}$, Lemma~\ref{lem:Q-deriv} and $\int_{|z|<r/3}|z|^2 G=O(r^{2-\lambda})$ leave $H(x)+O(r^{-p-b-\lambda})$; the rest is $O(r^{-p-b-\lambda})$. Since $\lambda<2$, Lemma~\ref{lem:resolvent} yields~\eqref{eq:Q-implicit}, and inverting $u-u^{1+\alpha}=v$ recovers the explicit correction through order $q$ (including all intermediate nonlinear powers $r^{-(1+k\alpha)p}$ with $kb\le\lambda$ when $b<\lambda$). At $s=1/2$ with $b\ge 2$, retaining $m_2$ via $\Delta|x|^{-p}=p(p+2-n)|x|^{-p-2}$ gives the stated $r^{-p-2}$ coefficient.
+\end{proof}
+
+\subsection{Exact core--tail cancellation and two-term reduced expansions}
+
+By Proposition~\ref{prop:Q-tail}, whenever $b<\lambda$, the nonlinear tail $c_Q^{1+\alpha}r^{-(1+\alpha)p}$ in $Q(r)$ dominates the resolvent correction $M g_2 r^{-q}$. Inserting $Q$'s asymptotics separately into the kinetic or potential terms of $I(\sigma)$ would therefore create spurious interaction powers $T^{-(1+k\alpha)p}$ ($kb\le\lambda$). The exact identity below cancels all core--tail cross-terms identically.
+
+Write $y_i=T X_i$ with normalized distances bounded below (so $R\gtrsim T$), and write $O_{C^1},o_{C^1}$ for simultaneous bounds in $(X,\theta)$ and their first derivatives at fixed $T$. Fix a smooth radial cutoff $\chi\in C_c^\infty(B_\eta)$ equal to $1$ near $0$ (with disjoint balls $B_{2\eta}(-X_i)$), set $C_i(x):=\chi((x+y_i)/T)H_i(x)$, $D_i:=H_i-C_i$, and define
+\[
+ \Rcal:=\int\biggl[F(\sigma)-\sum_{i=1}^m F(Q_i)-\sum_{i\ne j}c_{ij}C_i Q_j\biggr]dx.
+\]
+
+\begin{theorem}[Exact core--tail cancellation and two-term projections]\label{thm:expansion}
+For all $y_i=T X_i$ and $z\in(\Sn^1)^m$,
+\begin{equation}\label{eq:core-tail-cancel}
+ I(\sigma)-m I(Q)
+ = -\sum_{1\le i<j\le m} c_{ij}\int C_i(G*C_j)\,dx
+   + \sum_{1\le i<j\le m} c_{ij}\int D_i(G*D_j)\,dx
+   - \Rcal.
+\end{equation}
+With $a_j:=M^2 g_j$, uniformly as $T\to\infty$ over normalized shapes with minimum distance bounded below,
+\begin{equation}\label{eq:energy-two-term}
+ \begin{aligned}
+  I(\sigma) &= m I(Q) + a_1 T^{-p}W_p(X,z) + a_2 T^{-q}W_q(X,z) + o_{C^1}(T^{-q}),\\
+  J(y,z) &= m I(Q) + a_1 T^{-p}W_p(X,z) + a_2 T^{-q}W_q(X,z) + o(T^{-q}),
+ \end{aligned}
+\end{equation}
+and the exact mode projections satisfy
+\begin{equation}\label{eq:proj-two-term}
+ \begin{aligned}
+  G_i &= a_1 T^{-p-1}\nabla_{X_i}W_p(X,z) + a_2 T^{-q-1}\nabla_{X_i}W_q(X,z) + o(T^{-q-1})\quad(n\ge 2),\\
+  T_i &= a_1 T^{-p}\partial_{\theta_i}W_p(X,z) + a_2 T^{-q}\partial_{\theta_i}W_q(X,z) + o(T^{-q})\quad(n\ge 1),
+ \end{aligned}
+\end{equation}
+with $G_i=a_1 T^{-p-1}\nabla_{X_i}W_p(X,z)+o(T^{-p-1})$ for $n=1$. At any signed $p$-equilibrium ($n\ge 2$),
+\begin{equation}\label{eq:radial-drift}
+ \sum_{i=1}^m X_i\cdot G_i = -q\,a_2\,W_q(X,z)\,T^{-q-1}+o(T^{-q-1}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By $LQ_i=H_i$, $Q_j=G*H_j$, and the definition of $\Rcal$, $I(\sigma)-mI(Q)=\sum_{i<j}c_{ij}\int(H_i Q_j-C_i Q_j-C_j Q_i)-\Rcal$. Substituting $H_i=C_i+D_i$ and $Q_j=G*(C_j+D_j)$ gives
+\begin{align*}
+ \int(H_i Q_j-C_i Q_j-C_j Q_i)\,dx
+ &=\int D_i(G*C_j)+\int D_i(G*D_j)-\int C_j(G*C_i)-\int C_j(G*D_i)\\
+ &=-\int C_i(G*C_j)+\int D_i(G*D_j),
+\end{align*}
+by symmetry of $G$, proving~\eqref{eq:core-tail-cancel}.
+
+We bound the three terms of~\eqref{eq:core-tail-cancel} in $C^1(X,\theta)$. First, $\|D_i\|_{L^2}+\|\nabla_X D_i\|_{L^2}=O(T^{-p-b+n/2})$ by Lemma~\ref{lem:Q-deriv}, so $\|G\|_{L^1}=1$ bounds the tail--tail sum by $O_{C^1}(T^{-q-2b})=o_{C^1}(T^{-q})$. Second, using a smooth scaled partition of unity isolating each core (inside $\{\chi((x+y_i)/T)=1\}$) from the exterior $\{r\gtrsim T\}$: translating and rotating each core to fix $Q$ leaves Taylor remainder $O(Q^\alpha T^{-2p})+O(T^{-2p-b})$ in value and $(X,\theta)$-derivatives, while on the exterior the integrand and its derivatives are $O(\sum_i\brak{r_i}^{-2p-b})$ (valid across zeros). Integrating yields
+\begin{equation}\label{eq:Rcal-bound}
+ \Rcal = O_{C^1}\biggl(T^{-2p}\biggl[1+\int_1^T r^{n-1-b}\,dr\biggr]+T^{-p-\lambda-b}\biggr)
+ = O_{C^1}\bigl(T^{-q-\min(n,b)}(1+\log T)\bigr)=o_{C^1}(T^{-q}),
+\end{equation}
+since $2p-q=n\ge 1$. Third, in each core--core integral $\iint\chi(u/T)H(u)\chi(v/T)H(v)G(T(X_i-X_j)+u-v)\,du\,dv$, expanding $G$ to second order around $T(X_i-X_j)$ via Lemma~\ref{lem:resolvent} (through three derivatives) cancels odd moments by radial symmetry and leaves $M^2 G(T(X_i-X_j))+O_{C^1}(T^{-p-\min(2,\lambda+b)}(1+\log T))$. Inserting~\eqref{eq:G-asymp} proves the first line of~\eqref{eq:energy-two-term}, and Proposition~\ref{prop:corr-err} gives the second. Differentiating the first line via $\partial_{y_i}\sigma=z_i\nabla Q_i$, $\partial_{\theta_i}\sigma=iz_i Q_i$ and applying~\eqref{eq:proj-corr} establishes~\eqref{eq:proj-two-term}, and contracting with $X_i$ yields~\eqref{eq:radial-drift} (negative in A, B, C, G; positive in D, E, F).
+\end{proof}
+
+\subsection{The exceptional half-Laplacian power \texorpdfstring{$s=1/2$}{s = 1/2}}
+
+At $s=1/2$ ($p=n+1$, $\lambda=1$, $g_2=0$), set $K(x):=|x|^{-p}$, $D_p:=p(p+2-n)$, $\omega_{n-1}:=|\Sn^{n-1}|$, $h_0:=c_Q^{1+\alpha}$, and $m_2:=\int|x|^2 H\,dx$.
+
+\begin{proposition}[Next-order expansion at $s=1/2$]\label{prop:half}
+For $s=1/2$ and $n\ge 2$, locally uniformly over separated normalized $(X,z)$,
+\[
+ J(TX,z)=m I(Q)+a_1 T^{-p}W_p(X,z)+\Bcal(X,z)\,T^{-p-\mu}L_T+o(T^{-p-\mu}L_T),
+\]
+where: \textup{(i)}~for $b>1$, $\mu=2$, $L_T=1$, $\Bcal=(M^2 g_3+M g_1 D_p m_2/n)W_{p+2}$; \textup{(ii)}~for $b=1$, $\mu=2$, $L_T=\log T$, $\Bcal=(M g_1 D_p h_0\omega_{n-1}/n)W_{p+2}$; \textup{(iii)}~for $0<b<1$, $\mu=1+b$, $L_T=1$, and with $K_i(x):=K(x+X_i)$, $\chi_i(x):=\chi(x+X_i)$, $D_\chi(d):=\pv\int(\chi(u)K(d+u)-K(d))|u|^{-n-\mu}\,du$,
+\begin{align*}
+ \Bcal(X,z) &= -2M g_1 h_0\sum_{1\le i<j\le m}c_{ij}D_\chi(X_i-X_j)\\
+ &\quad -c_Q^{2+\alpha}\int\biggl[F\Bigl(\sum_{i=1}^m z_i K_i\Bigr)-\sum_{i=1}^m F(K_i)-\sum_{i\ne j}c_{ij}\chi_i K_i^{1+\alpha}K_j\biggr]dx,
+\end{align*}
+independent of $\chi$. The projections $G_i$ acquire the matching term $T^{-p-\mu-1}L_T\nabla_{X_i}\Bcal+o(T^{-p-\mu-1}L_T)$, with radial pairing $-(p+\mu)\Bcal\,T^{-p-\mu-1}L_T+o(T^{-p-\mu-1}L_T)$ at any balanced shape.
+\end{proposition}
+
+\begin{proof}
+In~\eqref{eq:core-tail-cancel}, the tail--tail sum is $O_{C^1}(T^{-p-1-2b})=o_{C^1}(T^{-p-\mu}L_T)$. For $b>1$ (resp.\ $b=1$), retaining the two equal second-moment terms $\frac{m_2}{2n}\Delta G$ (resp.\ truncated moment $(h_0\omega_{n-1}+o(1))\log T$) together with $g_3$ yields~(i)--(ii), as~\eqref{eq:Rcal-bound} is lower order for $n\ge 2$. For $0<b<1$, put $d\nu_T(u):=\chi(u/T)H(u)\,du-M\delta_0(u)$ so $\int\varphi(u/T)\,d\nu_T(u)=\int H(u)[\chi(u/T)\varphi(u/T)-\varphi(0)]\,du$ retains the lost tail mass. Radial symmetry of $H$ and $\chi$ symmetrizes the integrand to $\frac12 H(u)[\chi(u/T)(\varphi(u/T)+\varphi(-u/T))-2\varphi(0)]$; after scaling $u=Tx$ and multiplying by $T^\mu$, smoothness near $0$ gives $O(|x|^2)$ inside $\{\chi\equiv 1\}$, dominated by $C|x|^{-n-\mu}\min(|x|^2,1)\in L^1(\R^n)$ (since $\mu=1+b<2$), yielding $C^1$-convergence to $h_0\pv\int(\chi(x)\varphi(x)-\varphi(0))|x|^{-n-\mu}\,dx$. Expanding $\mu_T\otimes\mu_T=(M\delta_0+\nu_T)^{\otimes 2}$ in the core--core integral produces the first sum of $\Bcal$, while applying $\nu_T$ twice bounds the product term by $O_{C^1}(T^{-p-2\mu})$. For $T^{p+\mu}\Rcal$, scaling $x=Ty$ gives the second integral; to justify $C^1(X,\theta)$ convergence across the moving cores, isolate each core with a smooth partition of unity as in Theorem~\ref{thm:expansion} and shift $y=w-X_l$ to freeze $Q(Tw)$, so $X$-derivatives hit only the smooth distant field $V_l$ and are dominated on $B_\eta(0)$ by $C(|w|^{-b}+1)\in L^1(B_\eta)$ since $b<1<n$. Finally, $A(T)^2=o(T^{-p-\mu}L_T)$ transfers the expansion to $J$.
+
+For $G_i-G_i^0=o(T^{-p-\mu-1}L_T)$ in~\eqref{eq:proj-id}: when $b\le 1$, split both $\{r_i<\eta T\}$ and $\{r_i\ge\eta T\}$ at a fixed large radius $D>1$ around all sites. Fixed cores $\{r_l\le D\}$ contribute $O_D(T^{-2p})=o(T^{-p-\mu-1}L_T)$ (since $2p=2n+2>n+3+b$ for $b<1$, and $T^{-6}=o(T^{-6}\log T)$ at $(n,b)=(2,1)$). On $\{r(x)>D\}$, exterior vanishing~\eqref{eq:w-Linf} supplies an arbitrarily small factor $\varepsilon(D,T)$ multiplying the core bound $O(T^{-2p}(1+\int_D^{\eta T}t^{n-2-b}\,dt))=O(T^{-p-\mu-1}L_T)$ and the exterior linear and $N_\sigma(w)$ bounds $O(T^{-p-2-b})$ (logarithm-free since $b\le 1<n$); sending $T\to\infty$ and then $D\to\infty$ gives $o(T^{-p-\mu-1}L_T)$. When $b>1$ and $n\ge 3$, power counting beats $T^{-p-3}$; at $n=2$ ($2p=p+3$), the outer annulus $\{D<r_i<\eta T\}$ costs $O(T^{-6}D^{1-b})$, while on $\{r_i\le D\}$ local limits of $T^p w$ solve $(L-DN(z_i Q))v_i=DN(z_i Q)c_i-\sum\gamma_{i,\mu}LZ_{0,\mu}$ with constant radial forcing, hence are spatially radial by rotation invariance and trivial kernel complement, so pairing with $\nabla Q$ in $T^{2p}$ times~\eqref{eq:proj-id} integrates to zero.
+\end{proof}
+
+\section{Stability away from balance and complex-phase upgrades}\label{sec:away}
+
+\begin{proof}[Proof of Theorem~\ref{thm:away}\textup{(i)}]
+Let $u=\sigma+\rho$ be modulated via Lemma~\ref{lem:mod} and $U=\sigma+w$ via Proposition~\ref{prop:LS-Hs}. If $\max_i|\nabla_i W_p(y,\varepsilon)|\ge c R^{-p-1}$, then~\eqref{eq:proj-two-term}, \eqref{eq:LS-bounds}, and~\eqref{eq:compare-U} give $R^{-p-1}\lesssim\Gamma(U)\lesssim\Gamma(u)$ and $\|\rho\|_{H^s}\lesssim\Gamma(u)+A(R)$. Since $A(R)\asymp\Phi_{p+1}(R^{-p-1})$, $t\lesssim\Phi_{p+1}(t)$, and $\Phi_{p+1}$ increases near $0$, this proves~\eqref{eq:stab-real}. Uniformity when $\varepsilon$ has no equilibrated sub-list follows from Lemma~\ref{lem:gap-dichotomy} and Propositions~\ref{prop:1d}, \ref{prop:stress}, and~\ref{prop:five}.
+
+For sharpness for any such $\varepsilon$ and any $p>1$, place $y_1=0$, $y_2=Re_1$, and $y_j=j L R e_1$ ($3\le j\le m$, $L$ fixed large). Both $\max_i|R^{p+1}\nabla_i W_p|$ and $|D_1|$ are uniformly bounded below, so Propositions~\ref{prop:f-bounds}--\ref{prop:norm-equiv} give $\|f\|_{H^{-s}}\asymp A(R)$, while the tangential part of $L^{-1}f$ is $O(R^{-p-1})=o(A(R))$. Hence Lemma~\ref{lem:mod} and~\eqref{eq:LS-bounds} give $\Gamma(U)\asymp R^{-p-1}$ and $d_\C(U)\asymp d_\pm(U)\asymp d_\varepsilon(U)\asymp A(R)\asymp\Phi_{p+1}(\Gamma(U))$.
+\end{proof}
+
+By~\eqref{eq:proj-two-term} (with $a_1=M^2 g_1=c_Q M$),
+\begin{equation}\label{eq:torque-lead}
+ \Re\brak{E(\sigma),i z_i Q_i}
+ = -c_Q M\sum_{j\ne i}\sin(\theta_j-\theta_i)|y_j-y_i|^{-p}+o(R^{-p}).
+\end{equation}
+
+\begin{lemma}[Semialgebraic characterization of leading torque zeros]\label{lem:torque-zeros}
+Fix distinct $y_1,\dots,y_m\in\R^n$ and let $A_{ij}:=|y_i-y_j|^{-p}(1-\delta_{ij})$.
+\textup{(i)}~$\tau(y,z)=0$ holds if and only if $(A-\Lambda)X=0$ for some real diagonal $\Lambda$, where $X\in\R^{m\times 2}$ has rows $X_i=(\cos\theta_i,\sin\theta_i)$; equivalently, the Gram matrix $B=X X^T$ satisfies
+\begin{equation}\label{eq:gram-torque}
+ B\succeq 0,\qquad \diag(B)=\mathbf{1},\qquad \rank(B)\le 2,\qquad AB=\diag(AB)B,
+\end{equation}
+with $\rank(B)=1$ precisely for signed phases modulo a common rotation.
+\textup{(ii)}~If all $z_i$ lie in a closed semicircle, $\tau=0$ forces $\rank(B)=1$ (always so for $m=2$). For $m=3$, a rank-$2$ torque zero exists if and only if $A_{12}^{-1},A_{23}^{-1},A_{31}^{-1}$ obey the strict triangle inequalities, fixing the phases uniquely up to $O(2)$.
+\end{lemma}
+
+\begin{proof}
+(i) $\tau_i=0$ means $(AX)_i$ is parallel to $X_i$, i.e., $(AX)_i=(AX X^T)_{ii}X_i$; right-multiplying by $X^T$ gives~\eqref{eq:gram-torque}, and conversely factoring $B=X X^T$ in its actual rank ($\le 2$) preserves all row relations since $X^T$ has a right inverse. (ii) An endpoint phase of a closed semicircle sees $\sin(\theta_j-\theta_{i_0})$ of constant sign, forcing all sines to vanish. For $m=3$, put $v_1:=\sqrt{A_{12}A_{13}/A_{23}}$ and cyclically, so $A_{ij}=v_i v_j$; then $\sum_{j\ne i}A_{ij}z_j$ is parallel to every $z_i$ in rank~$2$ if and only if $\sum_{j=1}^3 v_j z_j=0$, which is the triangle condition on $v_i\propto A_{jk}^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:away}\textup{(ii)}]
+Under $\max_i|\tau_i|\ge c R^{-p}$,~\eqref{eq:torque-lead}, \eqref{eq:proj-two-term}, \eqref{eq:LS-bounds}, and~\eqref{eq:compare-U} give $R^{-p}\lesssim\Gamma(U)\lesssim\Gamma(u)$ and $\|\rho\|_{H^s}\lesssim\Gamma(u)+A(R)\lesssim\Phi_p(\Gamma(u))$, proving~\eqref{eq:stab-complex}. For sharpness on $U$ in all three regimes, place an isolated pair at $0,Re_1$ with phases $(1,i)$ and remaining sites at $jLRe_1$ with phase $1$ ($L$ large); then $|\tau_1|\asymp R^{-p}$ gives $\Gamma(U)\asymp R^{-p}$, and $|D_1|\gtrsim 1$. When $b\le n/2$, the tangential loss $O(R^{-p})$ is $o(A(R))$, yielding $d_\C(U)\asymp A(R)\asymp\Phi_p(\Gamma(U))$. When $b>n/2$ ($A(R)=R^{-p}$), if $R^p PL^{-1}f\to 0$ along a subsequence at any configuration with $|D_i|\ge c>0$, then writing $R^p f=\sum_{j,\mu}\beta_{j,\mu}LZ_{j,\mu}+o_{H^{-s}}(1)$ (with bounded coefficients), translating to site~$i$, and passing to a limit yields $Q^\alpha v_0=\beta_0 i z_i Q^{1+\alpha}+(1+\alpha)Q^\alpha z_i\sum_{a=1}^n\beta_a\partial_a Q$ with $v_0:=c_Q DN(z_i)d_0\ne 0$ constant. Dividing by $Q^\alpha$ and taking the even part leaves $v_0=\beta_0 i z_i Q$, impossible since $Q$ is nonconstant. Hence Lemma~\ref{lem:mod} and~\eqref{eq:LS-bounds} give $d_\C(U)\asymp R^{-p}\asymp\Gamma(U)$ directly on $U$.
+\end{proof}
+
+Note that at an exact rank-$2$ leading torque zero with $s<1/2$---for instance, a scalene triangle near equilateral whose side lengths $r_{ij}^p$ obey the strict triangle inequalities of Lemma~\ref{lem:torque-zeros}(ii) (an equilateral triangle cancels torque at every power)---reweighting the equal circulating currents $r_{ij}^{-p}\sin(\theta_j-\theta_i)=J\ne 0$ by unequal factors $r_{ij}^{-2s}$ produces a nonzero second-order torque $R^{-q}\gg R^{-p-1}$ governing $\Gamma(U)\asymp R^{-q}$, whereas uniformly signed phases annihilate all torque orders by conjugation symmetry.
+
+\begin{proof}[Proof of Theorem~\ref{thm:away}\textup{(iii)}]
+If $\max_i(R^p|\tau_i|+R^{p+1}|\nabla_i W_p|)\to 0$ for $m\in\{2,3\}$, extracting a closest-pair cluster $C$ ($|C|\in\{2,3\}$) gives $\tau_i=0$ and $\nabla_i W_p=0$ on $C$. For $|C|=2$, $\sin$ and $\cos$ cannot both vanish. For noncollinear $|C|=3$, independent edge vectors at each site force all $c_{ij}=0$, impossible for three unit vectors in $\R^2$. For collinear $|C|=3$ with gaps $d_1,d_2>0$, $(d_1+d_2)^p>d_1^p+d_2^p$ ($p>1$) violates the triangle inequality in Lemma~\ref{lem:torque-zeros}(ii), forcing signed phases, which Proposition~\ref{prop:1d} excludes. Thus the uniform joint gap holds, yielding~\eqref{eq:stab-real} for all phases.
+
+Now take $m=2$ with $\eta:=|\sin(\theta_2-\theta_1)|$. For $\eta>1/2$,~\eqref{eq:proj-two-term} gives $\Gamma(U)\asymp R^{-p}\asymp R^{-p}(\eta+R^{-1})$. For $\eta\le 1/2$, rotate to $z_1=1$, $z_2=e^{i\theta}$ ($|\cos\theta|\ge\sqrt 3/2$). Setting $v:=\Im w$ and $V_0:=|U|^\alpha$, the imaginary part of $LU-V_0 U=\sum_{j=1}^2(d_j i z_j LQ_j+b_j\cdot z_j L\nabla Q_j)$ reads
+\[
+ (L-V_0)v = \sin\theta\,(V_0-Q_2^\alpha)Q_2 + d_1 LQ_1 + d_2\cos\theta\,LQ_2 + \sin\theta\,b_2\cdot L\nabla Q_2.
+\]
+Here $|b_2|\lesssim R^{-p}$ gives $|\sin\theta\,b_2|\lesssim R^{-p}\eta$, while the mean value theorem near site~$2$ together with~\eqref{eq:w-Linf} and $Q_2\lesssim R^{-p}$ outside gives $\|(V_0-Q_2^\alpha)Q_2\|_{L^\infty}\lesssim R^{-p}$. The phase orthogonalities give $\brak{v,Q_1}_{H^s}=0$ and $|\brak{v,Q_2}_{H^s}|=|\tan\theta\,\brak{\Re w,Q_2}_{H^s}|\lesssim R^{-p}\eta$. Subtracting this $O(R^{-p}\eta)$ tangential piece and applying the scalar constant-weight $L^\infty$ inverse for $L-V_0$ off $\vspan\{Q_1,Q_2\}$ (whose proof mirrors Proposition~\ref{prop:Linf} via Lemma~\ref{lem:Lminus}) yields $\|v\|_{L^\infty}\lesssim R^{-p}\eta$. Testing $\Im E(U)$ against $Q_1$ now gives
+\[
+ T_1 = \sin\theta\int(Q_2^\alpha-V_0)Q_2 Q_1\,dx + \int(Q_1^\alpha-V_0)v Q_1\,dx
+ = (-c_Q M+o(1))R^{-p}\sin\theta + o(R^{-p}\eta),
+\]
+and symmetrically for $T_2$; together with $|G_1|,|G_2|\asymp R^{-p-1}$, this proves $\Gamma(U)\asymp R^{-p}(\eta+R^{-1})$.
+
+For $d_\C(U)\asymp A(R)$, since $|D_1|=1$, the exact argument from the proof of Theorem~\ref{thm:away}(ii) applies in all three regimes (both $b\le n/2$ and $b>n/2$), concluding~\eqref{eq:two-bubble-trans}.
+\end{proof}
+
+\section{Breakdown of \texorpdfstring{$\Phi_{p+1}$}{Phi(p+1)} and the local degraded modulus \texorpdfstring{$\Phi_{q+1}$}{Phi(q+1)}}\label{sec:breakdown}
+
+\begin{proof}[Proof of Theorem~\ref{thm:breakdown}\textup{(ii)}]
+At a signed $p$-equilibrium $(X_*,\varepsilon)$ ($n\ge 2$), put $y=T X_*$ and form the real corrected state $U=U_{TX_*}$. Since $\nabla_{X_i}W_p=0$,~\eqref{eq:proj-two-term} and~\eqref{eq:LS-bounds} give $\Gamma(U)=o(T^{-p-1})$. Under $b<n/2$ or some $B_i\ne 0$, Propositions~\ref{prop:f-bounds}--\ref{prop:norm-equiv} give $\|f\|_{H^{-s}}\asymp A(T)$, while the tangential loss is $o(T^{-p-1})=o(A(T))$, whence Lemma~\ref{lem:mod} gives
+\begin{equation}\label{eq:breakdown-dist}
+ d_\C(U)\asymp d_\pm(U)\asymp d_\varepsilon(U)\asymp\|w\|_{H^s}\asymp\|f\|_{H^{-s}}\asymp A(T).
+\end{equation}
+Since~\eqref{eq:PhiD} satisfies $\Phi_D(vt)/\Phi_D(t)\lesssim v^{a/(2D)}$ uniformly for $0<v\le 1$ and small $t>0$ (including $2b=n$), setting $D=p+1$, $t=T^{-p-1}$, and $v=\Gamma(U)T^{p+1}\to 0$ yields $\Phi_{p+1}(\Gamma(U))=o(A(T))=o(d_\C(U))$. Placing $m'-m$ extra sites at mutual distances and cluster distances $T^K$ ($K$ fixed large) preserves $\Gamma(U)=o(T^{-p-1})$ and~\eqref{eq:breakdown-dist} for every $m'>m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:breakdown}\textup{(iii)}]
+Let $(X_*,\varepsilon)$ be any signed $p$-equilibrium in $\R^n$ ($n\ge 2$, $s\ne 1/2$) with $W_q(X_*,\varepsilon)\ne 0$; translating if needed, assume $\bar X_*=0$. Fix $\rho_1>0$ small enough that every $(X,z)\in B_{\rho_1}(X_*,\varepsilon)$ is collision-free with $|W_q(X,z)|\ge\frac12|W_q(X_*,\varepsilon)|$, and put $M_1:=\sup_{B_{\rho_1}}(|\nabla_X W_q|+|\partial_\theta W_q|)$ and $C_1:=\frac{|a_2|}{|a_1|}M_1+1$ (dropping $\partial_\theta W_q$ in the real case). By Lemma~\ref{lem:grad-dom}, choose $\rho_0\in(0,\rho_1]$ so that $|W_p(X,z)|\le\eta_0(|\nabla_X W_p|+|\partial_\theta W_p|)$ on $B_{\rho_0}(X_*,\varepsilon)$, where $\eta_0:=q|a_2||W_q(X_*,\varepsilon)|/(4p|a_1|C_1)>0$. By translation, rotation, and common-phase invariance, these bounds hold on the entire $\rho_0$-neighborhood of the similarity-and-phase orbit of $(X_*,\varepsilon)$.
+
+Suppose along a sequence of modulated states with $T_k:=\|y^{(k)}-\bar y^{(k)}\|/\|X_*\|\to\infty$ and normalized $(X^{(k)},z^{(k)})$ in this $\rho_0$-neighborhood that $\Gamma(U_k)=o(T_k^{-q-1})$. Then~\eqref{eq:LS-bounds} and~\eqref{eq:proj-two-term} give $|\nabla_X W_p(X^{(k)},z^{(k)})|+|\partial_\theta W_p(X^{(k)},z^{(k)})|\le C_1 T_k^{-\lambda}$ for all large $k$, whence $p|a_1|T_k^\lambda|W_p(X^{(k)},z^{(k)})|\le p|a_1|\eta_0 C_1=\frac14 q|a_2||W_q(X_*,\varepsilon)|$. Yet contracting~\eqref{eq:proj-two-term} with $X_i^{(k)}$ and multiplying by $T_k^{q+1}$ yields
+\[
+ o(1) = T_k^{q+1}\sum_{i=1}^m X_i^{(k)}\cdot G_{k,i}
+ = -p a_1 T_k^\lambda W_p(X^{(k)},z^{(k)}) - q a_2 W_q(X^{(k)},z^{(k)}) + o(1),
+\]
+whose right-hand side has magnitude at least $\frac14 q|a_2||W_q(X_*,\varepsilon)|-o(1)>0$, a contradiction. Thus $\Gamma(U)\gtrsim T^{-q-1}$ uniformly on the neighborhood, and~\eqref{eq:compare-U} proves~\eqref{eq:stab-degraded} and rules out exact solutions tending to the orbit at fixed $s=s_*$. At $y=TX_*$, reality kills all phase pairings while~\eqref{eq:radial-drift} gives $\Gamma(U_{TX_*})\asymp T^{-q-1}$, matching~\eqref{eq:breakdown-dist}.
+
+For Cases~A--G, Proposition~\ref{prop:cert} certifies $s_*\ne 1/2$ and $W_{q_*}(X_*)\ne 0$, and every case except~C has nonzero rows $B_i$. In Case~C ($n=4$, $\lambda_*<0.321$),~\eqref{eq:subcrit} forces $b=\alpha p_*<\frac{2\lambda_*(4+\lambda_*)}{4-\lambda_*}<0.76<2=n/2$ for every admissible $\alpha>0$, so Proposition~\ref{prop:f-bounds}(ii) applies for every $\alpha$. Likewise B, D, E stay in $b<n/2$, whereas A, F, G admit all three regimes.
+\end{proof}
+
+\section{Genuine sign-changing multi-bump bound states as \texorpdfstring{$s\to s_*^\pm$}{s -> s*}}\label{sec:existence}
+
+Fix $n\ge 2$, $s_*\in(0,1)\setminus\{1/2\}$, a collision-free configuration $X_*$ in $\R^n$, and an $\alpha>0$ strictly satisfying~\eqref{eq:subcrit} at $(n,s_*)$. Pick a compact interval $[s_-,s_+]\subset(0,1)$ around $s_*$ so that $\alpha$ stays strictly subcritical at $s_-$, $2s_->s_+$, and $1/2\notin[s_-,s_+]$. Write $Q_s,G_s,H_s,L_s,M_s,p_s,q_s$ to display the $s$-dependence.
+
+\begin{proposition}[Uniformity on compact $s$-intervals]\label{prop:unif-s}
+On $[s_-,s_+]$:
+\textup{(i)}~$s\mapsto Q_s,\partial_a Q_s$ are continuous into $H^{s_+}(\R^n)$, $s\mapsto Q_s$ is continuous into $L^\infty$, $s\mapsto M_s>0$ is continuous, and $|Q_s|+|\nabla Q_s|\brak{x}\asymp\brak{x}^{-p_s}$ uniformly;
+\textup{(ii)}~the modulation bounds of Lemma~\ref{lem:mod} and the $H^s$ and $L^\infty$ inverse bounds of Propositions~\ref{prop:LS-Hs}--\ref{prop:Linf} hold uniformly for $s\in[s_-,s_+]$ and $R\ge R_0$;
+\textup{(iii)}~for normalized $X$ near $X_*$ and $y=TX$, the two-term projection expansions~\eqref{eq:proj-two-term} hold with error $o(T^{-q_s-1})$ (and $o(T^{-q_s})$ for phases) uniform in $s\in[s_-,s_+]$ and $X$.
+\end{proposition}
+
+\begin{proof}
+(i) The unit-$L^{2+\alpha}$ normalization $\widetilde Q_s:=Q_s/\|Q_s\|_{L^{2+\alpha}}$ minimizes $\|v\|_{H^s}^2$ over radial unit-$L^{2+\alpha}$ functions with infimum $\mu_s$ ($Q_s=\mu_s^{1/\alpha}\widetilde Q_s$), uniformly bounded above and below on $[s_-,s_+]$. Along $s_j\to s_0$, uniform radial $L^2$ bounds give $|\widetilde Q_{s_j}(x)|\lesssim|x|^{-n/2}$ (providing uniform $L^{2+\alpha}$ tails) and $H^{s_-}$ compactness gives strong $L^{2+\alpha}$ convergence; weak lower semicontinuity on bounded frequency balls, smooth upper test functions, and uniqueness~\cite{FLS16} identify $\widetilde Q_{s_0}$ and prove $L^{2+\alpha}$-continuity of $Q_s$.
+
+Choose $\frac{n\alpha}{2+\alpha}<\beta<2s_-$. Lemma~\ref{lem:resolvent} gives uniform $L^1\cap L^{n/(n-\beta)}$ bounds and $L^1$-continuity of $G_s$. Young iteration on $Q_s=G_s*Q_s^{1+\alpha}$ from $t_0=2+\alpha$ via $t_{k+1}^{-1}=(1+\alpha)t_k^{-1}-\beta/n$ reaches $L^\infty$ uniformly, and $L^1$ equicontinuity yields uniform $L^\infty$ continuity. Taking $D$ large so $Q_s^\alpha\le\epsilon$ outside $B_D$ gives $Q_s\le C G_s*\1_{B_D}+\epsilon G_s*Q_s$; since $G_s*\brak{\cdot}^{-p_s}\le C_0\brak{x}^{-p_s}$ uniformly ($\inf p_s>n$), iterating for $\epsilon<(2C_0)^{-1}$ yields $Q_s\lesssim\brak{x}^{-p_s}$, with matching lower bound from the inner mass and $g_1(s)>0$. Uniform boundedness of $\|\nabla Q_s\|_{L^\infty}$ follows by contradiction: normalizing a diverging sequence $v_j=\partial_a Q_{s_j}/\|\partial_a Q_{s_j}\|_{L^\infty}$ yields equicontinuous solutions $v_j=G_{s_j}*((1+\alpha)Q_{s_j}^\alpha v_j)$ whose local distributional limits vanish, contradicting $\|v_j\|_{L^\infty}=1$. Running Lemma~\ref{lem:Q-deriv} at $j=1$ gives uniform gradient decay, hence $L^2$-continuity of $H_s,\nabla H_s$ and continuity of $M_s$. Since $2s_->s_+$, $(1+|\xi|^{2s})^{-1}\colon L^2\to H^{s_+}$ varies continuously in operator norm, yielding $H^{s_+}$-continuity of $Q_s,\partial_a Q_s$.
+
+(ii)--(iii) Uniform $H^{s_+}$-continuity of $Q_s,\partial_a Q_s$ makes the tangent Gram matrix converge uniformly to a positive diagonal matrix on $[s_-,s_+]$, giving Lemma~\ref{lem:mod} uniformly. In the contradiction proofs of Propositions~\ref{prop:LS-Hs}--\ref{prop:Linf} along $s_k\to s_0$, uniform $H^{s_-}$ bounds, $L_{s_k}\varphi\to L_{s_0}\varphi$ in $L^2$, $L^1$-continuity of $G_s$, and $\inf b_s>0$ preserve the arguments verbatim. Since $n-1\ge 2$, $\inf\lambda_s>0$, $\inf(2-\lambda_s)>0$, and $\inf b_s>0$, every power margin in Proposition~\ref{prop:corr-err} and Theorem~\ref{thm:expansion} is uniformly positive on $[s_-,s_+]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}\textup{(i)}]
+Let $X(h)$ denote the two orthogonal polygon orbits of a certified case~\textup{A--G} (second scaled by $h$, plus origin if $o\ne 0$) and $G_{\mathrm{sym}}$ its symmetry group ($D_k\times D_l$, with axis reflection for $l=2$ and $x_4\mapsto -x_4$ in Case~G). For $y=T X(h)$, build the real Lyapunov--Schmidt correction $w=w_{s,T,h}\in\F^\perp$ in \emph{full} $H^s(\R^n;\R)$ via Proposition~\ref{prop:LS-Hs}, setting $U=\sigma+w$. Equivariance and uniqueness of the small fixed point make $U$ $G_{\mathrm{sym}}$-invariant. Since $\Fix(G_{\mathrm{sym}})=\{0\}$, the optional origin has $G_{\mathrm{origin}}\equiv 0$, while each noncentral vertex stabilizer fixes only the single radial line of its orbit. Hence all $mn$ projections $G_i$ vanish if and only if the two scalar pairings
+\[
+ P_0(s,T,h):=\sum_{i=1}^m X_i(h)\cdot G_i,
+ \qquad
+ P_1(s,T,h):=\sum_{i=1}^m X_i'(h)\cdot G_i
+\]
+vanish, which by~\eqref{eq:LS-bounds} is strictly equivalent to $E(U)=0$ in $H^{-s}(\R^n)$.
+
+Set $\delta:=2(s-s_*)$, $\lambda_s:=2s$, $r(p_s):=g_2(s)/g_1(s)$, $W(p,h):=W_p(X(h))$, and $V(p,h):=W_{2p-n}(X(h))$. By Proposition~\ref{prop:unif-s}(iii) and Theorem~\ref{thm:expansion},
+\[
+ \Phi_\delta(T,h):=\frac{T^{p_s+1}}{a_1(s)}
+ \begin{pmatrix} P_0\\ P_1\end{pmatrix}
+ =\begin{pmatrix}
+   -p_s W(p_s,h) - q_s r(p_s) T^{-\lambda_s} V(p_s,h)\\
+   W_h(p_s,h) + r(p_s) T^{-\lambda_s} V_h(p_s,h)
+  \end{pmatrix}
+ + o(T^{-\lambda_s}),
+\]
+continuous in $(T,h)$ at fixed $s$ (requiring no $C^2$ regularity of $N$ when $\alpha<1$) and with $o(T^{-\lambda_s})$ uniform on $[s_-,s_+]$. Restrict to $\delta\ne 0$ with $\delta\xi_*>0$ (with $\xi_*$ in~\eqref{eq:xi-star}) and set $x_*:=1/\xi_*\ne 0$,
+\begin{equation}\label{eq:vstar}
+ v_*:=-\,\frac{W_{hp,*} + r_* V_{h,*}/\xi_*}{W_{hh,*}},
+ \qquad
+ D:=\begin{pmatrix} -q_* r_* V_* & 0 \\ r_* V_{h,*} & W_{hh,*} \end{pmatrix}.
+\end{equation}
+Substituting $z=(x,v)$ with $T=(\delta x)^{-1/\lambda_s}$ ($T^{-\lambda_s}=\delta x$) and $h=h_*+\delta v$, on any small closed ball $\overline{B_\rho(z_*)}$ around $z_*=(x_*,v_*)$ avoiding $\{x=0\}$ we have $T\to\infty$ uniformly as $\delta\to 0$ ($\delta\xi_*>0$). Expanding $W,W_h$ around $(p_*,h_*)$ (where $W_*=W_{h,*}=0$) yields
+\[
+ \Psi_\delta(z):=\frac{1}{\delta}\Phi_\delta\bigl((\delta x)^{-1/\lambda_s},h_*+\delta v\bigr)
+ = D(z-z_*) + r_\delta(z),
+\]
+where $r_\delta\to 0$ uniformly on $\overline{B_\rho(z_*)}$. By Propositions~\ref{prop:poly-red} and~\ref{prop:cert}, the lower-triangular matrix $D$ is invertible. For all sufficiently small $\delta$ with $\delta\xi_*>0$, the continuous map $z\mapsto z_*-D^{-1}r_\delta(z)$ maps $\overline{B_\rho(z_*)}$ into itself, hence has a fixed point $z_s=(x_s,v_s)\in\overline{B_\rho(z_*)}$ by the Brouwer fixed-point theorem. This gives an exact finite-energy solution $u_s\in H^s(\R^n;\R)$ satisfying~\eqref{eq:asymp-law} (with $\delta T_s^{2s}=1/x_s\to\xi_*$), and $u_s(-T_s X_i(h_s))=\varepsilon_i Q_s(0)+O(T_s^{-p_s})$ by~\eqref{eq:w-Linf}, confirming opposite signs on the positive and negative cores.
+\end{proof}
+
+To rewrite~\eqref{eq:asymp-law} in terms of minimum separation $R_s$, multiply $\xi_*$ (Table~\ref{tab:cases-spec}) by $(\min_{i<j}|X_{*,i}-X_{*,j}|)^{2s_*}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}\textup{(ii)}]
+Let $(X_*,\varepsilon)$ be any signed $p_*$-equilibrium ($n\ge 2$, $s_*\ne 1/2$) with $\partial_p W_{p_*}(X_*,\varepsilon)\ne 0$ and $W_{q_*}(X_*,\varepsilon)\ne 0$; translating if needed, assume $\bar X_*=0$. Suppose $s_j\to s_*$ and exact (real or complex) solutions $u_j\in H^{s_j}(\R^n)$ converge in $H^{s_j}$ to separated sums with scale $T_j:=\|y^{(j)}-\bar y^{(j)}\|/\|X_*\|\to\infty$ whose normalized shapes $X^{(j)}:=(y^{(j)}-\bar y^{(j)})/T_j$ and phases $z^{(j)}$ approach the similarity-and-phase orbit of $(X_*,\varepsilon)$. Rotating, translating, and shifting the common phase, assume $(X^{(j)},z^{(j)})\to(X_*,\varepsilon)$. By Proposition~\ref{prop:unif-s} and~\eqref{eq:compare-U}, $\Gamma(u_j)=0$ identifies $u_j=U_j$ with $G_{j,i}=0$ (and $T_{j,i}=0$ in the complex case). Write $\delta_j:=2(s_j-s_*)=p_{s_j}-p_*\to 0$ and $t_j:=T_j^{-2s_j}\to 0$. By Proposition~\ref{prop:unif-s}(iii) and smoothness of $\nabla_X W_p,\partial_\theta W_p$ in $p$, we obtain $|\nabla_X W_{p_*}(X^{(j)},z^{(j)})|+|\partial_\theta W_{p_*}(X^{(j)},z^{(j)})|=O(|\delta_j|+t_j)$ (dropping $\partial_\theta W_{p_*}$ in the real case). Lemma~\ref{lem:grad-dom} yields $|W_{p_*}(X^{(j)},z^{(j)})|=o(|\delta_j|+t_j)$, so expanding in $p$ around $p_*$ gives $W_{p_{s_j}}(X^{(j)},z^{(j)})=\delta_j\partial_p W_{p_*}(X_*,\varepsilon)+o(|\delta_j|+t_j)$. Contracting $G_{j,i}=0$ with $X_i^{(j)}$ and dividing by $a_1(s_j)T_j^{-p_{s_j}-1}$ yields
+\[
+ 0 = -p_*\partial_p W_{p_*}(X_*,\varepsilon)\,\delta_j - q_* r_* W_{q_*}(X_*,\varepsilon)\,t_j + o(|\delta_j|+t_j).
+\]
+Since both coefficients are nonzero, dividing by $|\delta_j|+t_j$ forces $|\delta_j|\asymp t_j$ and $2(s_j-s_*)T_j^{2s_j}=\delta_j/t_j\to\xi_*$, ruling out the opposite side $\delta\xi_*<0$ and $s=s_*$.
+\end{proof}
+
+\section{Reproducibility, open problems, and concluding remarks}\label{sec:remarks}
+
+\paragraph{Reproducible verification scripts.}
+The computer-assisted bounds in Propositions~\ref{prop:cert} and~\ref{prop:five} are certified by five deterministic Python~3.12 scripts executed with assertions enabled (\texttt{python <script>.py}, no \texttt{-O}): \texttt{five\_allp.py} and \texttt{five\_allp\_independent.py} (standard library only, pure integer arithmetic for all $p\ge 2$, visiting $974{,}303$ and $697{,}899$ nodes respectively, both at max depth~$21$ with zero survivors), \texttt{cover.py} (192-bit Arb via \texttt{python-flint 0.9.0}, $130$ intervals), \texttt{certify.py} (384-bit Arb, $195$ bisections and principal minors), and \texttt{verify.py} (320-bit Arb, independent algebraic chords, minor-free Gram-dyad determinants, fixed-$1/64$ mesh cross-check, and $10^{-9}$ verification of the $189$ numerical witnesses from \texttt{phase\_diagram.py} and \texttt{planar.py}). The earlier sign-aware covers \texttt{five.py} and \texttt{five\_independent.py} on $p\in[2,6]$ ($1{,}448{,}399$ and $1{,}001{,}416$ nodes) are also retained as an independent cross-check.
+
+\begin{remark}[Open problems on $m_*(n,s)$]\label{rem:open}
+The exact values of $m_*(n,s)$ for $n\ge 2$ remain open: in particular, whether six or seven signed sites can balance at an admissible exponent $p=n+2s$ in any dimension $n\ge 2$, whether any finite planar equilibrium exists on $2<p<4$ (at $p=2$, a positive regular pentagon with a negative center satisfies $A_5(2)=1$, obstructing a naive six-site cover touching $p=2$), and whether moving configurations with $\partial_p W_p\equiv 0$ can yield open intervals of resonant exponents in higher dimensions. Global stability beyond the certified local orbits of Theorem~\ref{thm:breakdown}(iii) and for general complex sums with $m\ge 4$ also remain open.
+\end{remark}
+
+\begin{remark}[Broader implications for nonlocal elliptic and dispersive PDEs]\label{rem:broader}
+While dihedral sign-changing multi-bump states exist in the local massive NLS via exponential-tail gluing~\cite{MPW12,AMW19}, variational nodal solutions of~\eqref{eq:fnls} do not localize into separated ground-state translates~\cite{WZ16,Ikoma20}, and one-dimensional autonomous gluing for $s=1/2$ requires breaking equal-amplitude pure-power symmetry~\cite{He26}. The mechanism of Theorems~\ref{thm:breakdown}--\ref{thm:existence} is specifically nonlocal: exact core--tail cancellation~\eqref{eq:core-tail-cancel} removes nonlinear tail corrections through order $T^{-q}$ for every admissible $\alpha>0$, leaving a direct competition between the algebraic resolvent powers $g_1 r^{-n-2s}$ and $g_2 r^{-n-4s}$ whose relative sign flips across $s=1/2$. Likewise, unlike the local cosine-sign criterion~\cite[Theorem~4.1]{CFL25}, the fractional complex upgrade in Theorem~\ref{thm:away}(ii) is driven by net $U(1)$ phase torque with the sharp integrability threshold $\alpha_*=n/(2p)$. Because this two-scale structure arises from the nonlocal linear kernel rather than from the power nonlinearity, analogous stability degradation at signed Riesz equilibria, phase-torque enhancement above threshold, and one-sided multi-bump bifurcations are natural features to expect for sign-changing or excited multi-bubble states in related nonlocal models, including fractional standing waves~\cite{DPW14}, Hartree--Choquard equations, fractional Lane--Emden systems, and nonlocal Yamabe-type equations.
+\end{remark}
+
+\begin{thebibliography}{21}\raggedright
+
+\bibitem{AMW19} W.~Ao, M.~Musso, and J.~Wei.
+\emph{Nondegeneracy of nonradial sign-changing solutions to the nonlinear Schr\"odinger equations}.
+Bull. Soc. Math. France 147(1):1--49, 2019. (\arxiv{1505.07488})
+
+\bibitem{Aryan23} S.~Aryan.
+\emph{Stability of Hardy Littlewood Sobolev inequality under bubbling}.
+Calc. Var. Partial Differential Equations 62(8), Paper No.~223, 2023.
+
+\bibitem{BE1991} G.~Bianchi and H.~Egnell.
+\emph{A note on the Sobolev inequality}.
+J. Funct. Anal. 100(1):18--24, 1991.
+
+\bibitem{CFL25} H.~Chen, Y.-L.~Fan, and X.~Liao.
+\emph{Sharp stability of $\Delta u-u+|u|^{p-1}u$ near a finite sum of ground states}.
+J. Lond. Math. Soc. (2) 112(6):e70400, 2025.
+
+\bibitem{CFL26} H.~Chen, Y.-L.~Fan, and X.~Liao.
+\emph{Sharp stability near sums of ground states for fractional Schr\"odinger equations}.
+\arxiv{2610.11204}, 2026.
+
+\bibitem{CKW25} H.~Chen, S.~Kim, and J.~Wei.
+\emph{Sharp quantitative stability estimates for critical points of fractional Sobolev inequalities}.
+Int. Math. Res. Not. IMRN (2025), no.~12, rnaf156. (\arxiv{2408.07775})
+
+\bibitem{CFM18} G.~Ciraolo, A.~Figalli, and F.~Maggi.
+\emph{A quantitative analysis of metrics on $\R^n$ with almost constant positive scalar curvature, with applications to fast diffusion flows}.
+Int. Math. Res. Not. IMRN (2018), no.~21, 6780--6797.
+
+\bibitem{DPW14} J.~D\'avila, M.~del Pino, and J.~Wei.
+\emph{Concentrating standing waves for the fractional nonlinear Schr\"odinger equation}.
+J. Differential Equations 256(2):858--892, 2014.
+
+\bibitem{NK23} N.~De Nitti and T.~K\"onig.
+\emph{Stability with explicit constants of the critical points of the fractional Sobolev inequality and applications to fast diffusion}.
+J. Funct. Anal. 285(9), Paper No.~110093, 2023.
+
+\bibitem{Wei} B.~Deng, L.~Sun, and J.~Wei.
+\emph{Sharp quantitative estimates of Struwe's decomposition}.
+Duke Math. J. 174(1):159--228, 2025.
+
+\bibitem{FQT12} P.~Felmer, A.~Quaas, and J.~Tan.
+\emph{Positive solutions of the nonlinear Schr\"odinger equation with the fractional Laplacian}.
+Proc. Roy. Soc. Edinburgh Sect. A 142(6):1237--1262, 2012.
+
+\bibitem{FG20} A.~Figalli and F.~Glaudo.
+\emph{On the sharp stability of critical points of the Sobolev inequality}.
+Arch. Ration. Mech. Anal. 237(1):201--258, 2020.
+
+\bibitem{FL13} R.~L.~Frank and E.~Lenzmann.
+\emph{Uniqueness of non-linear ground states for fractional Laplacians in $\R$}.
+Acta Math. 210(2):261--318, 2013.
+
+\bibitem{FLS16} R.~L.~Frank, E.~Lenzmann, and L.~Silvestre.
+\emph{Uniqueness of radial solutions for the fractional Laplacian}.
+Comm. Pure Appl. Math. 69(9):1671--1726, 2016.
+
+\bibitem{He26} Z.~He.
+\emph{Three-pulse counterexamples for the one-dimensional half-Laplacian}.
+Zenodo preprint, December 3, 2026. (\href{https://doi.org/10.5281/zenodo.24797487}{doi:10.5281/zenodo.24797487})
+
+\bibitem{Ikoma20} N.~Ikoma.
+\emph{Multiplicity of radial and nonradial solutions to equations with fractional operators}.
+Commun. Pure Appl. Anal. 19(7):3501--3530, 2020. (\arxiv{1902.02029})
+
+\bibitem{MPW12} M.~Musso, F.~Pacard, and J.~Wei.
+\emph{Finite-energy sign-changing solutions with dihedral symmetry for the stationary nonlinear Schr\"odinger equation}.
+J. Eur. Math. Soc. (JEMS) 14(6):1923--1953, 2012.
+
+\bibitem{Struwe84} M.~Struwe.
+\emph{A global compactness result for elliptic boundary value problems involving limiting nonlinearities}.
+Math. Z. 187(4):511--517, 1984.
+
+\bibitem{vdD98} L.~van den Dries.
+\emph{Tame Topology and O-minimal Structures}.
+London Mathematical Society Lecture Note Series, vol.~248, Cambridge University Press, Cambridge, 1998.
+
+\bibitem{WZ16} Z.~Wang and H.-S.~Zhou.
+\emph{Radial sign-changing solution for fractional Schr\"odinger equation}.
+Discrete Contin. Dyn. Syst. 36(1):499--508, 2016.
+
+\bibitem{Wilkie96} A.~J.~Wilkie.
+\emph{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function}.
+J. Amer. Math. Soc. 9(4):1051--1094, 1996.
+
+\end{thebibliography}
+\end{document}

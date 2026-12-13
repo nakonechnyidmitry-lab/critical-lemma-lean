@@ -1,0 +1,1314 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{23,68,82}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={Sharp orthonormal Fourier restriction for curves, oscillatory integrals, and higher-codimension surfaces},
+  pdfauthor={Dmitry Nakonechnyi},
+  pdfsubject={Sharp orthonormal Fourier restriction for real and complex curves, variable phases, plates, and quadratic/cubic manifolds}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small D. Nakonechnyi}
+\fancyhead[R]{\small\itshape Orthonormal Fourier restriction for curves and surfaces}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sch}{\mathfrak{S}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sharp orthonormal Fourier restriction for curves,\\[2pt]
+oscillatory integrals, and higher-codimension surfaces\par}
+\vspace{12pt}
+{\large Dmitry Nakonechnyi\par}
+\vspace{6pt}
+{\small 12 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We establish sharp critical-endpoint orthonormal Fourier restriction and Schatten-amplified extension inequalities across space curves, oscillatory integral operators, incidence plates, and higher-codimension polynomial and smooth surfaces. The core engine combines a Schatten-valued multilinear analytic interpolation with a $b$-dimensional dyadic selection lemma that extracts separated tuples from arbitrary measurable partitions with holes and closes the critical endpoint on a fixed ball without rescaling or $\varepsilon$-loss. For $n\ge2$ and $b\in\{1,2\}$ ($\F=\R,\C$), this yields the sharp critical bound at $(q_n,r_n)=(n(n+1),(n+1)/2)$ for Ko's non-degenerate variable-coefficient oscillatory integrals with full density gain $\lambda^{-2bn/q}$, resolving both Ko's strict-range problem and the closed-endpoint conjecture of Cuenin, Denson, and Hickman across the entire gap $[n(n+1),n(n+2)]$. The same engine delivers global degree-uniform affine-arclength endpoints for all real and complex polynomial curves (including complex moment surfaces in $\R^{2n}$), local real finite-type curves, all convex $C^2$ planar graphs, and the sharp endpoint of the essentially distinct plate multiplicity estimate of Cuenin--Denson--Hickman. In higher codimension we prove the sharp global amplified theorem for all $k$-dimensional quadratic Veronese manifolds $\mathcal{V}_{k,2}$ together with a complete sharp mixed-norm Strichartz characterization (including failure at $r=2$ when $s=\infty$), classify all three rank-two quadratic $2$-surfaces in $\R^4$ alongside an infinite family $(u,v,u^2\pm v^m,uv)$ with thresholds $q_m=8-8/(m+2)$ and a stable smooth transverse $m=3$ transition, and establish an unrestricted global critical $(20,2)$ bound for the cubic Veronese surface $\mathcal{V}_{2,3}\subset\R^9$. In closing we determine the exact restricted weak and strong type pentagon for cubic arclength convolution in $\R^3$ (with a six-line real-variable cone proof) and derive sharp higher-codimension Lieb--Thirring asymptotics.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Throughout this paper we write $e(u)=\exp(2\pi i u)$, reserve $b\in\{1,2\}$ for the real dimension of the parameter field $\F\in\{\R,\C\}$, and for an integer $n\ge2$ set
+\[
+ D=\frac{n(n+1)}{2},\qquad q_n=2D=n(n+1),\qquad r_n=\frac{D}{n}=\frac{n+1}{2},
+ \qquad s=\frac{q}{2}.
+\]
+We write $\Sch^p(K,H)$ (or simply $\Sch^p$ when $K=H$) for the Schatten--von Neumann ideal~\cite{Simon2005} of bounded operators $A\colon K\to H$ between separable Hilbert spaces with norm $\norm{A}_{\Sch^p}=(\Tr|A|^p)^{1/p}$ ($1\le p<\infty$) and $\norm{A}_{\Sch^\infty}=\norm{A}_{\op}$. Given an integral extension operator $Ef(x)=\int_U e(x\cdot\gamma(t))\alpha(t)f(t)\,dt$ and a Hilbert space $H$, the amplified operator $E\otimes 1_H$ maps $A\colon K\to L^2(U;H)$ to the operator-valued field $x\mapsto(E(x)\otimes 1_H)A\in\Sch^{2r}(K,H)$. When $H=\C$ and $Ae_j=\sqrt{\nu_j}\,g_j$ for an orthonormal system $(g_j)_{j\in J}\subset L^2(U)$ and $\nu_j\ge0$, the row $(E(x)\otimes 1_\C)A$ has rank at most one, so $\norm{(E(x)\otimes 1_\C)A}_{\Sch^{2r}}^2=\sum_{j\in J}\nu_j|Eg_j(x)|^2$ and $\norm{A}_{\Sch^{2r}}^2=\norm{\nu}_{\ell^r}$. An amplified row bound $\norm{(E\otimes 1_H)A}_{L^q(\Sch^{2r})}\le C\norm{A}_{\Sch^{2r}}$ therefore implies the orthonormal density estimate
+\begin{equation}\label{eq:R-law}
+ \Bignorm{\sum_{j\in J}\nu_j|Eg_j|^2}_{L^{q/2}}
+ \le C^2\Bigl(\sum_{j\in J}|\nu_j|^r\Bigr)^{1/r}
+\end{equation}
+for every finite or countable orthonormal system $(g_j)_{j\in J}$ and complex sequence $(\nu_j)\in\ell^r(J)$ (with absolute convergence almost everywhere), and simultaneously iterates across tensor products on arbitrary entangled inputs.
+
+\paragraph{Prior work and the critical gap.}
+For a single function on a smooth non-degenerate curve $\gamma\colon I\to\R^n$ ($\det[\gamma',\ldots,\gamma^{(n)}]\neq0$), the scalar $L^2\to L^q$ bound holds if and only if $q\ge q_n$, following the progression of Prestini~\cite{Prestini1978}, Christ~\cite{Christ1985} (who reached the scaling line in a restricted range), and Drury~\cite{Drury1985} (who obtained the full non-degenerate range); see Stovall~\cite{Stovall2016} for the historical lineage and Sj\"olin~\cite{Sjolin1974} for convex plane curves. Affine-arclength extensions to polynomial and holomorphic curves were established by Dendrinos--Wright~\cite{DW2010}, Stovall~\cite{Stovall2016}, and de~Dios~Pont~\cite{dDP2020}, while scalar restriction for quadratic and holomorphic higher-codimension manifolds was investigated by Bak--Lee~\cite{BL2004}, Oberlin~\cite{Oberlin2005}, Lee--Vargas~\cite{LV2010}, Bak--Ham~\cite{BH2014}, and Guo--Oh~\cite{GO2022}.
+
+Extending the Lieb--Thirring and Frank--Lewin--Lieb--Seiringer--Sabin programme~\cite{LT1975,LT1976,FLLS2014,FS2017} to space curves ($n\ge3$), two complementary results stood prior to this work. First, in her 2019 thesis~\cite[Theorems~2.4.1--2.4.3 and Proposition~2.4.4]{Ko2019} (see also Tierney~\cite[Theorem~4.1]{Tierney2026}), Hyerim Ko proved~\eqref{eq:R-law} along the sharp line $r=q/(2n)$ for all $q>n(n+2)$, both for fixed space curves and for non-degenerate variable-coefficient oscillatory integrals $T_\lambda$ with density gain $\lambda^{-2n/q}$ (already achieving dual Schatten indices $r'=q/(q-2n)<2$ for $q>n(n+2)$), and posed the extension to the strict range $q>q_n$ for fixed curves. Second, Cuenin, Denson, and Hickman~\cite[Theorem~1.1, Conjecture~1.2]{CDH1} established~\eqref{eq:R-law} for $q>q_n$ and $1\le r<2q/q_n$ via direction-sensitive kernel decompositions, and formulated the closed conjecture~\eqref{eq:R-law} on $q\ge q_n$, $1\le r\le q/(2n)$ including the critical endpoint $(q_n,r_n)$. In the companion paper~\cite{CDH2}, they proved the sharp line $r=q/(2n)$ on $q>q_n$ for direction-separated wave packets (\cite[Theorem~1.4]{CDH2}) and a multiplicity estimate for essentially distinct plates on $s>D$ (\cite[Proposition~3.5]{CDH2}). Interpolating the linear coefficient maps of Ko and~\cite{CDH1} on arbitrary orthonormal systems yields
+\begin{equation}\label{eq:prior-gap}
+ \frac{1}{r}>\frac{3-n}{2}+\frac{(n-2)q_n}{2q}
+ \qquad\text{for }q_n<q\le n(n+2),
+\end{equation}
+leaving open both the entire triangular gap between~\eqref{eq:prior-gap} and the sharp boundary $r=q/(2n)$ on $q_n<q\le n(n+2)$ and the critical vertex $(q_n,r_n)$ itself. At $n=2$, Frank and Sabin~\cite[Theorems~4--5, 7]{FS2017} settled smooth compact curved arcs and the parabola; see also Bez--Lee--Nakamura~\cite{BLN2019} for one-dimensional pure-power orthonormal Strichartz endpoints.
+
+\subsection{Main theorems}\label{subsec:theorems}
+
+Our first theorem resolves the critical endpoint and full gap for arbitrary orthonormal systems with Schatten amplification, simultaneously extending Ko's variable-coefficient theorem~\cite[Theorem~2.4.3]{Ko2019} to the critical exponent $q=q_n$ over both $\R$ and $\C$.
+
+\begin{theorem}[Variable-coefficient oscillatory integrals]\label{thm:varphase}
+Let $n\ge2$, $b\in\{1,2\}$, let $X\subset\R^{bn}$ and $U\subset\F$ be open, and let $a\in C_c^\infty(X\times U)$. Consider the local oscillatory integral operator
+\[
+ T_\lambda g(x)=\int_U e\bigl(\lambda\phi(x,t)\bigr)a(x,t)g(t)\,dt,
+ \qquad \lambda\ge1,
+\]
+where either:
+\begin{enumerate}
+\item[(i)] ($b=1$) $\phi\in C^\infty(X\times U;\R)$ and the $n$ vectors $\nabla_x\partial_t^j\phi(x,t)$ ($1\le j\le n$) are linearly independent on $\supp a$; or
+\item[(ii)] ($b=2$) locally $\phi(x,t)=\Real f(x,t)$ with $f$ smooth in $x$ and holomorphic in $t\in U\subset\C$, and the $2n$ real vectors $\Real\nabla_x\partial_t^j f(x,t)$, $-\Imag\nabla_x\partial_t^j f(x,t)$ ($1\le j\le n$) are linearly independent over $\R$ on $\supp a$.
+\end{enumerate}
+Then for all $q\in[q_n,\infty]$, all separable Hilbert spaces $H,K$, and every $A\in\Sch^{q/n}(K,L^2(U;H))$,
+\begin{equation}\label{eq:varphase}
+ \norm{(T_\lambda\otimes 1_H)A}_{L^q(\R^{bn};\Sch^{q/n}(K,H))}
+ \lesssim_{\phi,a}\lambda^{-bn/q}\norm{A}_{\Sch^{q/n}(K,L^2(U;H))},
+\end{equation}
+uniformly in $\lambda\ge1$, $H$, and $K$. In particular,~\eqref{eq:R-law} holds for $T_\lambda$ with constant $C^2\lesssim_{\phi,a}\lambda^{-2bn/q}$ across $q\in[q_n,\infty]$ and $1\le r\le q/(2n)$, and this range is sharp whenever $a\not\equiv0$.
+\end{theorem}
+
+Specializing $\phi(x,t)=x\cdot\gamma(t)$ (or $\Real\sum_{k=1}^n z_k\gamma_k(t)$ for $b=2$) and letting $\lambda=1$ resolves~\cite[Conjecture~1.2]{CDH1},~\cite[Conjecture~1.3]{CDH2}, and Ko's strict-range problem in full.
+
+\begin{corollary}[Fixed curves, Schatten duality, and weighted inputs]\label{cor:fixed-curves}
+Let $n\ge2$, $b\in\{1,2\}$, and let $\gamma\colon I\to\R^{bn}$ be a smooth real non-degenerate curve ($b=1$) or holomorphic non-degenerate curve ($b=2$) on a compact chart $I$ with bounded measurable weight $\alpha\in L^\infty(I)$. Put $U=EE^*$.
+\begin{enumerate}
+\item[(i)] For all $q\in[q_n,\infty]$ and $1\le r\le q/(2n)$, both the amplified estimate $\norm{(E\otimes 1_H)A}_{L^q(\Sch^{q/n})}\lesssim\norm{A}_{\Sch^{q/n}}$ and the orthonormal density bound~\eqref{eq:R-law} hold.
+\item[(ii)] Equivalently, with $1/(2p)+1/q=1/2$, for all $W_1,W_2\in L^{2p}(\R^{bn})$,
+\begin{equation}\label{eq:schatten-dual}
+ \norm{W_1 U W_2}_{\Sch^{r'}(L^2(\R^{bn}))}
+ \lesssim_{\gamma,\alpha}\norm{W_1}_{L^{2p}(\R^{bn})}\norm{W_2}_{L^{2p}(\R^{bn})}.
+\end{equation}
+At the critical weight $2p_n=2D/(D-1)$ this yields Schatten index $r_n'=(n+1)/(n-1)$, which is strictly below $2$ for every $n\ge4$ (and improves the limiting~\cite{CDH1} exponent $2q/q_n$ by a factor $(n+1)/4$ at every finite $q>q_n$).
+\item[(iii)] For any $1\le p_{\mathrm{in}}\le2$, setting $\theta=2/p_{\mathrm{in}}'$, $1/a=1/p_{\mathrm{in}}-1/2$, $q=q_n/\theta=Dp_{\mathrm{in}}'$, and $r=r_n/\theta=q/(2n)$, one has the sharp weighted input bound $\norm{(EM_w\otimes 1_H)A}_{L^q(\Sch^{2r})}\lesssim\norm{w}_{L^a}\norm{A}_{\Sch^{2r}}$ for every multiplier $w\in L^a(I)$.
+\end{enumerate}
+\end{corollary}
+
+Our next theorem treats global affine-arclength curves with arbitrary torsion degeneracies, real finite-type curves, and arbitrary convex planar graphs. For a curve $\gamma\colon U\to\F^n$ we denote its Wronskian determinant by $L(t)=\det_\F[\gamma'(t),\ldots,\gamma^{(n)}(t)]$ and its affine arclength measure by $d\lambda(t)=|L(t)|^{b/D}\,dt$, where $dt$ is Lebesgue measure on $\R$ ($b=1$) or area measure $dA$ on $\C$ ($b=2$). For $f\in L^2(d\lambda)$ we write $E_\lambda f(x)=\int e(\Real_\F(x\cdot\gamma(t)))f(t)\,d\lambda(t)$ (interpreted by exhaustion on unbounded domains), where $\Real_\R(u)=u$ and $\Real_\C(z)=\Real z$.
+
+\begin{theorem}[Affine polynomial curves, finite type, and convex graphs]\label{thm:affine}
+Let $n\ge2$ and $b\in\{1,2\}$.
+\begin{enumerate}
+\item[(i)] \emph{(Global degree-uniform polynomials.)} For every degree $d_0\ge n$ and every polynomial map $\gamma\colon\F\to\F^n$ of degree at most $d_0$ (allowing arbitrary torsion zeros), the global amplified estimate
+\begin{equation}\label{eq:poly-global}
+ \norm{(E_\lambda\otimes 1_H)A}_{L^{q_n}(\R^{bn};\Sch^{2r_n}(K,H))}
+ \le C(n,d_0,b)\norm{A}_{\Sch^{2r_n}(K,L^2(d\lambda;H))}
+\end{equation}
+holds with a constant depending only on $n$, $d_0$, and $b$. In particular, for the complex moment curve $\Gamma(z)=(z,z^2,\ldots,z^n)$ in $\R^{2n}$,~\eqref{eq:poly-global} holds globally with plain area measure $dA$. On any finite-$\lambda$-measure subset,~\eqref{eq:R-law} extends to all $q\ge q_n$, $1\le r\le q/(2n)$, sharp whenever the subset contains a regular open patch.
+\item[(ii)] \emph{(Local finite type.)} If $b=1$ and $\gamma\in C^N(I;\R^n)$ on a compact interval $I$ has derivatives of orders $1,\ldots,N$ spanning $\R^n$ at every point (one-sided at endpoints), then~\eqref{eq:poly-global} holds on $I$ with curve-dependent constant.
+\item[(iii)] \emph{(Global convex $C^2$ planar graphs and holomorphic slope variant.)} For any interval $I\subseteq\R$ and any convex or concave $\phi\in C^2(I;\R)$ (even infinitely flat on subsets of positive measure), the graph $\gamma(u)=(u,\phi(u))$ with $d\lambda=|\phi''(u)|^{1/3}\,du$ satisfies~\eqref{eq:poly-global} at $(q_2,r_2)=(6,3/2)$ with an absolute constant. For a holomorphic graph $(z,\phi(z))$ on $U\subset\C$ whose slope map $\phi'$ has generic multiplicity at most $M_1$ and whose sum or difference map $(z_1,z_2)\mapsto\gamma(z_1)\pm\gamma(z_2)$ has generic multiplicity at most $M_2$ off null critical sets,~\eqref{eq:poly-global} holds with $d\lambda=|\phi''|^{2/3}\,dA$ and constant depending only on $M_1,M_2$.
+\end{enumerate}
+\end{theorem}
+
+The $b$-dimensional Selection Lemma applies verbatim to geometric incidence problems without orthogonality. For a compact non-degenerate curve $\gamma$ ($b\in\{1,2\}$), scale $0<\delta<1$, and $h=\delta^{1/(n-1)}$, define a $(\gamma,\delta)$-plate centered at $x_T\in\R^{bn}$ with direction $t_T$ by
+\begin{equation}\label{eq:plate-def}
+ T=\bigl\{x\in\R^{bn}:\bigl|\langle x-x_T,\gamma^{(j)}(t_T)\rangle_\F\bigr|<h^{n-j}\text{ for }1\le j\le n\bigr\},
+\end{equation}
+where $\langle\cdot,\cdot\rangle_\R$ is the Euclidean dot product and $\langle x,w\rangle_\C$ is the $\C$-bilinear pairing on $\C^n\cong\R^{2n}$. A finite family $\mathcal{T}$ of plates is \emph{essentially distinct} (in the sense of~\cite[Definition~3.4]{CDH2} for $b=1$) if for every distinct $T,T'\in\mathcal{T}$, either $|t_T-t_{T'}|>h$ or $\max_{1\le j\le n}h^{j-n}|\langle x_T-x_{T'},\gamma^{(j)}(u)\rangle_\F|>1$ for both $u=t_T$ and $u=t_{T'}$.
+
+\begin{theorem}[Sharp endpoint for essentially distinct plates]\label{thm:plates}
+Let $n\ge2$, $b\in\{1,2\}$, and let $\gamma$ be a non-degenerate smooth real ($b=1$) or holomorphic ($b=2$) curve on a compact patch. For every $0<\delta<1$, every finite essentially distinct family $\mathcal{T}$ of $(\gamma,\delta)$-plates, all $s\in[D,\infty]$, and all complex weights $(\nu_T)_{T\in\mathcal{T}}$,
+\begin{equation}\label{eq:plates}
+ \Bignorm{\sum_{T\in\mathcal{T}}\nu_T\ind_T}_{L^s(\R^{bn})}
+ \lesssim_\gamma \delta^{\,b(n^2/s-1)/(n-1)}\norm{\nu}_{\ell^{s/n}}.
+\end{equation}
+At the critical endpoint $s=D$ this gives the sharp scale factor $\delta^{b/(n+1)}$ and $\ell^{r_n}$ norm, closing the missing endpoint of~\cite[Proposition~3.5]{CDH2}. Both the scale power and the exponent range $s\ge D$, $r\le s/n$ are sharp.
+\end{theorem}
+
+We next turn to higher-codimension surfaces and moment manifolds, where new geometric phenomena emerge: multilinear Jacobians can vanish identically for odd parameter dimensions, smooth perturbations of a fixed second jet can create infinitely many sharp thresholds, and higher-degree Veronese manifolds defeat pairwise separation along collinear configurations.
+
+For $k,m\ge1$, let $\mathcal{V}_{k,m}$ be the degree-$m$ Veronese map $V_{k,m}(u)=(u^\alpha)_{1\le|\alpha|\le m}\in\R^{d_{k,m}}$, $d_{k,m}=\binom{k+m}{k}-1$. For the quadratic Veronese manifold $\mathcal{V}_{k,2}$ ($d=k+K$, $K=k(k+1)/2$), we write the ambient coordinates as $(X,T)\in\R^k\times\Sym_k(\R)$ (with Lebesgue measure on the $K$ independent entries of $T$) and consider the global extension
+\begin{equation}\label{eq:veronese-op}
+ E_{k,2}f(X,T)=\int_{\R^k}e\bigl(X\cdot u+u^t T u\bigr)f(u)\,du,
+\end{equation}
+which solves the commuting multi-time Schr\"odinger system $i\partial_{T_{ij}}u+2\pi(2-\delta_{ij})D_{X_i}D_{X_j}u=0$. The scalar $L^2$ restriction theory for $\mathcal{V}_{k,2}$ was established by Oberlin~\cite[Theorem~2]{Oberlin2005} (extending Bak--Lee~\cite{BL2004}); our theorem upgrades it to sharp matrix-amplified orthonormal bounds and determines the complete mixed-norm Strichartz range across all $(s,p,r)$, including the exact terminal dichotomy at $s=\infty$.
+
+\begin{theorem}[All quadratic Veronese manifolds and mixed Strichartz]\label{thm:veronese}
+Let $k\ge1$ and let $E_{k,2}$ be given by~\eqref{eq:veronese-op}.
+\begin{enumerate}
+\item[(i)] \emph{(Global critical diagonal endpoint.)} With $q=2(k+2)$ and $r=2(k+2)/(k+3)$, the global amplified estimate
+\begin{equation}\label{eq:veronese-diag}
+ \norm{(E_{k,2}\otimes 1_H)A}_{L^{2(k+2)}(\R^k\times\Sym_k;\Sch^{2r}(K,H))}
+ \lesssim_k \norm{A}_{\Sch^{2r}(K,L^2(\R^k;H))}
+\end{equation}
+holds; on compact frequency patches~\eqref{eq:R-law} holds for all $q\ge2(k+2)$ and $1\le r\le q/(k+3)$, and both inequalities are sharp. More generally, for $m$-column matrix inputs $\Xi\in\R^{k\times m}$ ($l=km$) and $Ef(X,T)=\int e(X:\Xi+\Tr(T\Xi\Xi^t))f(\Xi)\,d\Xi$, the sharp global amplified bound holds at $D_*=(l+2K)/l$ ($q=2D_*$) and $r_*=(l+2K)/(l+K)$.
+\item[(ii)] \emph{(Complete mixed-norm Strichartz characterization.)} For $1\le s\le\infty$, put $1/p=(1-1/s)/(k+1)$. Then the global orthonormal density estimate
+\begin{equation}\label{eq:veronese-mixed}
+ \Bignorm{\sum_{j\in J}\nu_j|E_{k,2}g_j|^2}_{L_T^p(\Sym_k;L_X^s(\R^k))}
+ \lesssim_{k,s,r}\norm{\nu}_{\ell^r(J)}
+\end{equation}
+holds if and only if $1\le r\le 2s/(s+1)$ when $1\le s<\infty$, and if and only if $1\le r<2$ when $s=\infty$. In particular,~\eqref{eq:veronese-mixed} fails at $(s,p,r)=(\infty,k+1,2)$ for every $k\ge1$.
+\end{enumerate}
+\end{theorem}
+
+In ambient dimension four, every rank-two quadratic $2$-surface $(u,v,F(u,v))$ reduces via linear changes of coordinates to one of three normal forms: \emph{elliptic} $(u^2-v^2,2uv)$, \emph{split} $(u^2,v^2)$, or \emph{parabolic} $(u^2,uv)$ (the binary discriminant of the normal Hessian pencil $\det D^2(aF_1+bF_2)$ being negative definite, indefinite, or a double root, respectively). Remarkably, for smooth graphs in $\R^4$, the second jet does \emph{not} determine the critical exponent: an infinite family of perturbations sharing the parabolic jet $(u^2,uv)$ yields a strictly increasing sequence of exact thresholds $q_m\uparrow 8$, and the first transition $m=3$ is stable under smooth perturbations.
+
+\begin{theorem}[Two-surfaces in $\R^4$ and the infinite smooth transition family]\label{thm:r4}
+Consider graphs $\Gamma(u,v)=(u,v,F(u,v))\in\R^4$ with parameter $(u,v)\in\R^2$.
+\begin{enumerate}
+\item[(i)] \emph{(Quadratic normal forms and non-degenerate perturbations.)} On compact patches,~\eqref{eq:R-law} with Schatten amplification holds across the sharp ranges
+\[
+ q\ge6,\; 1\le r\le\frac{q}{4}\quad\text{for }(u^2-v^2,2uv)\text{ and }(u^2,v^2);
+ \qquad
+ q\ge8,\; 1\le r\le\frac{q}{4}\quad\text{for }(u^2,uv).
+\]
+Moreover, the sharp $(6,3/2)$ amplified range persists locally (a) for every smooth variable-coefficient phase $\phi(x,u,v)$ in $\R^4$ whose normal second differential is an elliptic pencil (with gain $\lambda^{-8/q}$), and (b) for every smooth hyperbolic graph $F$ (two distinct real roots of $\det D^2(\theta\cdot F)=0$) satisfying the cubic non-degeneracy condition $D^3(\theta\cdot F)[v,v,v]\neq0$ on a nonzero null vector $v$ at each singular normal $\theta$.
+\item[(ii)] \emph{(Infinite transition family and stable smooth $m=3$ threshold.)} For every integer $m\ge3$ and either sign, the global graph $F_m^\pm(u,v)=(u^2\pm v^m,uv)$ satisfies the sharp global amplified estimate at
+\begin{equation}\label{eq:r4-trans}
+ q_m=8-\frac{8}{m+2},\qquad r_m=\frac{q_m}{4}=2-\frac{2}{m+2},
+\end{equation}
+and on compact patches containing the origin the sharp range is $q\ge q_m$, $1\le r\le q/4$. Furthermore, if $F\in C^\infty(U;\R^2)$ has independent second forms at $0$ with a double pencil root whose rank-one normal $\theta_0$ and null vector $v_0$ satisfy $D^3(\theta_0\cdot F)[v_0,v_0,v_0]\neq0$, then the local amplified estimate holds across the sharp range $q\ge 32/5$, $1\le r\le q/4$ ($m=3$).
+\item[(iii)] \emph{(Flat affine convex family.)} For any convex $C^2$ function $f$ on an interval (allowing flat subintervals), the graph $(u,v,u^2-f(v),uv)$ with affine discriminant measure $d\lambda=(f''(v))^{1/6}\,du\,dv$ satisfies the global amplified $(6,3/2)$ estimate.
+\end{enumerate}
+\end{theorem}
+
+For higher-degree moment manifolds $\mathcal{V}_{2,m}$ ($m\ge3$), we demonstrate in Remark~\ref{rem:collinear} that pairwise separation fails quantitatively on collinear point configurations. Nevertheless, for the cubic Veronese surface $\mathcal{V}_{2,3}\subset\R^9$ (scaling exponent $q=20$, maximal necessary coefficient $r=20/9$), passing to the difference map on the kernel of $AA^*$ and establishing a sharp localized five-fold convolution decay yields an unrestricted global critical-exponent theorem.
+
+\begin{theorem}[Unrestricted critical $(20,2)$ bound for the cubic Veronese surface]\label{thm:cubic}
+Let $E_{2,3}f(x)=\int_{\R^2}e(x\cdot V_{2,3}(u))f(u)\,du$ be the global Fourier extension operator for the cubic Veronese surface $\mathcal{V}_{2,3}\subset\R^9$. For all separable Hilbert spaces $H,K$ and every $A\in\Sch^4(K,L^2(\R^2;H))$,
+\begin{equation}\label{eq:cubic-20-2}
+ \norm{(E_{2,3}\otimes 1_H)A}_{L^{20}(\R^9;\Sch^4(K,H))}
+ \lesssim\norm{A}_{\Sch^4(K,L^2(\R^2;H))}.
+\end{equation}
+In particular,~\eqref{eq:R-law} holds globally at $(q,r)=(20,2)$ (and on compact patches for $q\ge20$, $1\le r\le q/10$) for arbitrary orthonormal systems. The output exponent $q=20$ is sharp; the interval $2<r\le20/9$ at $q=20$ remains open.
+\end{theorem}
+
+Finally, Section~\ref{sec:apps} records two self-contained applications with independent proofs. In dimension three, the critical $(12,2)$ estimate of Corollary~\ref{cor:fixed-curves} is equivalent via Hilbert--Schmidt duality to the $L^{6/5}\to L^6$ bound for convolution with $|\check\sigma|^2$, where $\sigma=\gamma_*(|\alpha|^2\,dt)$ ($\alpha\in C_c^\infty$ nonnegative, not identically zero). By~\cite[Theorem~2.4]{CDH2}, $|\check\sigma|^2\lesssim A=\max(1,H)^{-2}$, where $H(x)=\inf_{t}\max_{1\le j\le3}|x\cdot\gamma^{(j)}(t)|^{1/j}$ is the Arkhipov--Chubarikov--Karatsuba (ACK) height~\cite{ACK2004,HS2025}. Using a six-line real-variable replacement for complex cone interpolation, we determine both the exact restricted weak-type and strong-type polygons for $Tf=|\check\sigma|^2*f$ and $A*$ (see Oberlin~\cite{Oberlin1989} for the one-sided light-cone precedent), together with sharp upper and lower dyadic shell norms.
+
+\begin{theorem}[Exact restricted weak and strong type pentagon in $\R^3$]\label{thm:polygon}
+Let $n=3$, let $\gamma\colon[-2,2]\to\R^3$ be a smooth non-degenerate curve, and let $\alpha\in C_c^\infty((-1,1))$ be nonnegative and not identically zero. For $(a,\beta)=(1/p,1/t)\in[0,1]^2$, both $T=|\check\sigma|^2*$ and $A*$ are of restricted weak type $(p,t)$ if and only if $(a,\beta)$ lies in the closed pentagon
+\begin{equation}\label{eq:pentagon}
+ a-\beta\ge\frac{2}{3},\qquad 3a-7\beta\ge1,\qquad 7a-3\beta\ge5,
+ \qquad 0\le a,\beta\le1,
+\end{equation}
+and are of strong type $(p,t)$ if and only if $(a,\beta)$ lies in~\eqref{eq:pentagon} with the four corners $(1,2/7)$, $(11/12,1/4)$, $(3/4,1/12)$, and $(5/7,0)$ excluded (while $(1,0)$ is included).
+\end{theorem}
+
+Second, Corollary~\ref{cor:fixed-curves} supplies sharp Schatten-$\Sch^a$ Birman--Schwinger input ($a=(n+1)/(n-1)<2$ for $n\ge4$) for degenerate higher-codimension kinetic energies vanishing along the moment curve, yielding an exact weak-coupling Lieb--Thirring law analogous to the hypersurface programme of Cuenin--Merz~\cite{CM2020,CM2022} and Frank--Laptev--Lieb--Seiringer~\cite{FLLS2006}.
+
+\begin{theorem}[Higher-codimension Lieb--Thirring asymptotics]\label{thm:lt}
+Let $n\ge2$, $k=n-1$, $\alpha>k$, $\tau=1-k/\alpha$, $a=(n+1)/(n-1)$, $p=D/(D-1)$, and $\sigma=a\tau$. On $L^2(\R^n)$ let $H_0=T(D_x)$ with symbol $T(t,\eta)=|\eta-(t^2,\ldots,t^n)|^\alpha$, and let $E$ be the unweighted global moment-curve extension with density constant $C_E$ from Theorem~\ref{thm:affine}(i). Set $c_{k,\alpha}=\int_{\R^k}(1+|u|^\alpha)^{-1}\,du=|S^{k-1}|\pi/(\alpha\sin(\pi k/\alpha))$.
+\begin{enumerate}
+\item[(i)] For every nonnegative $V\in L^p(\R^n)$ and $g>0$, letting $(-e_j(g))$ be the negative eigenvalues of the form sum $H_0-gV$ and $A_V=\sqrt{V}EE^*\sqrt{V}$,
+\begin{equation}\label{eq:lt-bound}
+ \sum_j e_j(g)^\sigma
+ \le\Bigl(\frac{c_{k,\alpha}a}{a-1}\Bigr)^a g^a\Tr(A_V^a)
+ \le\Bigl(\frac{c_{k,\alpha}a C_E}{a-1}\Bigr)^a g^a\norm{V}_{L^p(\R^n)}^a,
+\end{equation}
+with exact weak-coupling limit $\lim_{g\downarrow0}g^{-a}\sum_j e_j(g)^\sigma=c_{k,\alpha}^a\Tr(A_V^a)$. At fixed $p,\tau$, the exponent $a=(n+1)/(n-1)$ cannot be lowered.
+\item[(ii)] If $\sigma\ge1$ (i.e.\ $\alpha\ge(n^2-1)/2$) and $V\in L^p(\R^n)$ is complex-valued, the discrete eigenvalues $z$ of $H_0+gV$ (counted with algebraic multiplicity) satisfy, for all $u\in\R$,
+\begin{equation}\label{eq:lt-complex}
+ \sum_z(-\Real z+u\Imag z)_+^\sigma
+ \le\Bigl(\frac{c_{k,\alpha}a C_E}{a-1}\Bigr)^a g^a(1+u^2)^{a/2}\norm{V}_{L^p(\R^n)}^a.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Architecture of the proofs.}
+The classical obstacle noted in~\cite[\S1.3]{CDH2} is that restricting an orthonormal system to parameter subpieces destroys orthogonality, while dualizing to Hilbert--Schmidt norms cannot descend below $\Sch^2$ at the critical weight when $n\ge4$, and Kakeya/Bourgain--Guth rescaling loses an $\varepsilon$ at $q=q_n$. Section~\ref{sec:engine} removes all three barriers at once:
+(1) we lift directly to the Schatten row density $F_I(x)=\norm{(E_I(x)\otimes 1_H)A}_{\Sch^{2r}}$ and nonatomic mass $m(I)=\Tr[(P_I\otimes 1_H)(AA^*)^r]$, proving an analytic multilinear estimate (Proposition~\ref{prop:analytic}) whose $\Real z=0$ boundary uses global operator norms (avoiding subpiece orthogonality) and whose $\Real z=1$ boundary uses Hilbert--Schmidt Plancherel;
+(2) our $b$-dimensional Selection Lemma (Lemma~\ref{lem:selection}) peels off dyadic cubes with holes of mass in $[\tau,2^b\tau)$ in nondecreasing side length, bounding the \emph{forward} adjacency degree by $3^b-1$ regardless of scale disparity or parameter ordering;
+(3) trace compression $\Tr(PBP)^r\le\Tr(PB^r)$ (Lemma~\ref{lem:compression}) closes the endpoint on a \emph{fixed} physical ball over all measurable subsets with zero $\varepsilon$-loss.
+
+Section~\ref{sec:varphase} combines this engine with a uniform power-sum difference lemma (Lemma~\ref{lem:powersum}) to handle Ko's variable phases by integrating by parts solely in $x$ on the power-sum image (never inverting colliding roots). Section~\ref{sec:affine} deduces Theorem~\ref{thm:affine}, and Section~\ref{sec:plates} adapts the selection bootstrap to spread direction densities to prove Theorem~\ref{thm:plates}. Section~\ref{sec:veronese} establishes Theorem~\ref{thm:veronese} via symmetric-cone Laplace transforms, repaired $\Sch^{4\Lambda}$ matrix-weight amplification, and determinant fractional integration on $\Sym_k$. Section~\ref{sec:r4} proves Theorem~\ref{thm:r4} using damped Morse reduction with even-part cancellation and a bottom-rectangle selection tree with sublinear $X$-absorption. Section~\ref{sec:cubic} proves Theorem~\ref{thm:cubic} via a $GL_2$-invariant localized five-fold convolution bound, and Section~\ref{sec:apps} proves Theorems~\ref{thm:polygon} and~\ref{thm:lt}.
+
+\section{Analytic multilinear engine, selection lemma, and Schatten closure}\label{sec:engine}
+
+Throughout this section we fix integers $n\ge2$, $b\ge1$ (primarily $b\in\{1,2\}$), and a real parameter $r>1$, setting $D=nr$ and $p=2D=2nr$ (in the curve applications $r=(n+1)/2$, $D=n(n+1)/2$, $p=q_n$).
+
+\subsection{The Schatten-valued multilinear analytic estimate}\label{subsec:analytic}
+
+Let $U\subset\R^b$ be a bounded measurable chart, $\gamma\in C^1(U;\R^d)$ ($d=bn$), and $\alpha\in L^2(U;\C)$. For a measurable subset $I\subseteq U$, define $E_I f(x)=\int_I e(x\cdot\gamma(t))\alpha(t)f(t)\,dt$. Let $K,H$ be separable Hilbert spaces and let $A\colon K\to L^2(U;H)$ be a finite-rank operator (with $H$ initially finite-dimensional), with polar decomposition $A=U_0|A|$. Writing $P_I$ for multiplication by $\ind_I\otimes 1_H$ on $L^2(U;H)$, define the localized Schatten row density and Borel mass measure
+\begin{equation}\label{eq:Fm-def}
+ F_I(x)=\norm{(E_I(x)\otimes 1_H)A}_{\Sch^{2r}(K,H)},
+ \qquad
+ m(I)=\Tr\bigl[P_I(AA^*)^r\bigr].
+\end{equation}
+In the scalar-output case $H=\C$ with $Ae_j=\sqrt{\nu_j}\,g_j$ ($\nu_j\ge0$, $(g_j)$ orthonormal in $L^2(U)$), one has $F_I(x)^2=\sum_j\nu_j|E_I g_j(x)|^2$ and $m(I)=\sum_j\nu_j^r\int_I|g_j(t)|^2\,dt$. In general, writing $(AA^*)^r=\sum_k\lambda_k^r\,\varphi_k\otimes\varphi_k^*$ in its singular-value decomposition shows that $m(I)=\int_I\sum_k\lambda_k^r\norm{\varphi_k(t)}_H^2\,dt$ is a finite nonatomic measure absolutely continuous with respect to Lebesgue measure, with total mass $m(U)=\norm{A}_{\Sch^{2r}}^{2r}$. Moreover, $m(I)=0$ forces $P_I A=0$ and hence $F_I\equiv0$, while for any countable measurable partition $I=\bigsqcup_k I_k$ the triangle inequality in $\Sch^{2r}(K,H)$ and absolute integrability of $\alpha(t)A$ give pointwise subadditivity $F_I(x)\le\sum_k F_{I_k}(x)$.
+
+Given measurable subsets $I_1,\ldots,I_n\subseteq U$, define the sum map $\Phi(t_1,\ldots,t_n)=\sum_{i=1}^n\gamma(t_i)$ and its real Jacobian $J(t)=|\det_\R D\Phi(t)|$. Denote by $\Omega_{\mathrm{act}}=\{t\in\prod_{i=1}^n I_i:\prod_{i=1}^n|\alpha(t_i)|>0\}$ the active product set, and define the geometric functional
+\begin{equation}\label{eq:H-func}
+ \mathcal{H}(I_1,\ldots,I_n)
+ =\int_{\Omega_{\mathrm{act}}}
+  \biggl(\frac{\prod_{i=1}^n|\alpha(t_i)|^{2r}}{J(t)}\biggr)^{\frac{1}{r-1}}dt.
+\end{equation}
+
+\begin{proposition}[Analytic multilinear Schatten bound]\label{prop:analytic}
+Assume that $J>0$ almost everywhere on $\Omega_{\mathrm{act}}$, that $\Phi|_{\Omega_{\mathrm{act}}}$ has multiplicity at most $M<\infty$ outside a null set, and that $\mathcal{H}(I_1,\ldots,I_n)<\infty$. Then for every finite-rank $A\colon K\to L^2(U;H)$,
+\begin{equation}\label{eq:analytic-mult}
+ \int_{\R^d}\prod_{i=1}^n F_{I_i}(x)^{2r}\,dx
+ \le M\,\mathcal{H}(I_1,\ldots,I_n)^{r-1}\prod_{i=1}^n m(I_i).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may assume $\dim H<\infty$, $M\ge1$, and $\mathcal{H}>0$. Put $a(t)=\prod_{i=1}^n\alpha(t_i)$. For a truncation parameter $L_0\ge2$, let $\Sigma_{L_0}\subset\Omega_{\mathrm{act}}$ be the measurable subset where $L_0^{-1}\le J(t)\le L_0$, $L_0^{-1}\le|\alpha(t_i)|\le L_0$, $|t_i|\le L_0$, and $|t_i-t_j|\ge L_0^{-1}$ ($i\neq j$). Define the analytic operator family on the strip $0\le\Real z\le1$:
+\[
+ k_z(t)=\ind_{\Sigma_{L_0}}(t)\,a(t)\biggl(\frac{J(t)}{|a(t)|^2}\biggr)^{\frac{rz-1}{2(r-1)}},
+ \qquad
+ A_z=U_0|A|^{rz}
+\]
+(setting $A_z=0$ on $\ker|A|$), and let $B_z(x)\colon K^{\otimes n}\to H^{\otimes n}$ be the operator obtained by applying the scalar integral functional $f\mapsto\int_{\prod I_i}e(x\cdot\Phi(t))k_z(t)f(t)\,dt$ in the parameter variables of $A_z^{\otimes n}$ while acting as the identity on $H^{\otimes n}$. Note that the mask $\Sigma_{L_0}$ is independent of $z$ and stays fixed throughout interpolation; we do \emph{not} factor $B_z(x)$ before removing $\Sigma_{L_0}$.
+
+Because $A$ has finite rank and $k_z$ is bounded and compactly supported on $\Sigma_{L_0}$, every matrix entry of $B_z(x)$ is measurable in $x$, entire in $z$, and uniformly bounded on $0\le\Real z\le1$ (with bounds depending on $L_0$). On $\Real z=0$, we have $\norm{A_z}_{\op}\le1$, hence $\norm{A_z^{\otimes n}}_{\op}\le1$, while $|k_z(t)|^2=\ind_{\Sigma_{L_0}}(t)(|a(t)|^{2r}/J(t))^{1/(r-1)}$. By Cauchy--Schwarz in $t$, the integral functional tensored with $1_{H^{\otimes n}}$ has operator norm at most $\mathcal{H}^{1/2}$, so
+\[
+ \sup_{x\in\R^d}\norm{B_{iy}(x)}_{\op}\le\mathcal{H}^{1/2}
+ \qquad\text{for all }y\in\R.
+\]
+On $\Real z=1$, we have $|k_z(t)|^2=\ind_{\Sigma_{L_0}}(t)J(t)$. For any $f\in L^2(\Sigma_{L_0})$, the area formula on the at most $M$ inverse branches of $\Phi$ and Cauchy--Schwarz over those branches yield
+\[
+ \int_{\R^d}\biggl|\int_{\Sigma_{L_0}}e(x\cdot\Phi(t))k_{1+iy}(t)f(t)\,dt\biggr|^2dx
+ =\int_{\R^d}\biggl|\sum_{\substack{t\in\Sigma_{L_0}\\\Phi(t)=\xi}}\frac{k_{1+iy}(t)f(t)}{J(t)}\biggr|^2d\xi
+ \le M\int_{\Sigma_{L_0}}|f(t)|^2\,dt.
+\]
+Applying this inequality entrywise in orthonormal bases of $K^{\otimes n}$ and $H^{\otimes n}$, summing, dropping $\Sigma_{L_0}$ on the right, and using $A_{1+iy}A_{1+iy}^*=(AA^*)^r$ gives
+\[
+ \norm{B_{1+iy}}_{L^2(\R^d;\Sch^2(K^{\otimes n},H^{\otimes n}))}^2
+ \le M\prod_{i=1}^n\Tr\bigl[P_{I_i}A_{1+iy}A_{1+iy}^*\bigr]
+ =M\prod_{i=1}^n m(I_i).
+\]
+
+To interpolate via scalar three-lines, let $C(x)$ be any simple compactly supported field of operators $H^{\otimes n}\to K^{\otimes n}$ with $\norm{C}_{L^{(2r)'}(\Sch^{(2r)'})}=1$, and write its pointwise polar decomposition $C(x)=V(x)|C(x)|$. Set $C_z(x)=|C(x)|^{(2r)'(1-z/2)}V(x)^*$ (zero on $\ker|C(x)|$) and consider the entire bounded function $h(z)=\int_{\R^d}\Tr(C_z(x)B_z(x))\,dx$. On $\Real z=0$, $\norm{C_{iy}}_{L^1(\Sch^1)}=1$, so $|h(iy)|\le\mathcal{H}^{1/2}$; on $\Real z=1$, $\norm{C_{1+iy}}_{L^2(\Sch^2)}=1$, so $|h(1+iy)|\le M^{1/2}\prod_i m(I_i)^{1/2}$. At $z=\theta=1/r$, we have $(2r)'(1-\theta/2)=1$ and $k_\theta(t)=\ind_{\Sigma_{L_0}}(t)a(t)$, while $A_\theta=A$. The three-lines lemma and duality over $C$ yield
+\[
+ \int_{\R^d}\norm{B_{1/r}(x)}_{\Sch^{2r}}^{2r}\,dx
+ \le M\,\mathcal{H}^{r-1}\prod_{i=1}^n m(I_i)
+\]
+uniformly in $L_0$. Now send $L_0\to\infty$: since $\alpha\in L^2(U)$ and $A$ has finite rank, Cauchy--Schwarz supplies an $L^1$ majorant for each matrix entry of $B_{1/r}(x)$, so dominated convergence proves entrywise convergence of $B_{1/r}(x)$ to $\bigotimes_{i=1}^n(E_{I_i}(x)\otimes 1_H)A$ for every $x\in\R^d$. Because singular values of a tensor product are the products of the factor singular values, $\norm{\bigotimes_{i=1}^n(E_{I_i}(x)\otimes 1_H)A}_{\Sch^{2r}}=\prod_{i=1}^n F_{I_i}(x)$, and Fatou's lemma concludes~\eqref{eq:analytic-mult}.
+\end{proof}
+
+\begin{remark}[Affine cancellation and complex phases]\label{rem:affine-cancel}
+For curve restriction with $r=(n+1)/2$, $D=n(n+1)/2$, $\Delta(t)=\prod_{1\le i<j\le n}|t_j-t_i|$, and affine weight $\alpha(t)=|L(t)|^{b/(2D)}$ (so that $f\mapsto|L|^{b/(2D)}f$ is an isometry from $L^2(|L|^{b/D}\,dt)$ onto the subspace of $L^2(dt)$ vanishing on $\{L=0\}$), suppose the geometric lower bound
+\begin{equation}\label{eq:geom-G}
+ J(t)\ge c\,\Delta(t)^b\prod_{i=1}^n|L(t_i)|^{b/n}
+\end{equation}
+holds on $\Omega_{\mathrm{act}}$. Since $2r\cdot\frac{b}{2D}=\frac{b}{n}$, all torsion factors cancel identically in~\eqref{eq:H-func}, leaving
+\[
+ \mathcal{H}(I_1,\ldots,I_n)
+ \le c^{-1/(r-1)}\int_{\prod_{i=1}^n I_i}\Delta(t)^{-2b/(n-1)}\,dt.
+\]
+For an alternative analytic family under~\eqref{eq:geom-G} (used for variable phases in \S\ref{sec:varphase}), one may also take $k_z(t)=\ind_{\Sigma_{L_0}}(t)\Delta(t)^{b(rz-1)/(n-1)}\prod_i\sgn(\alpha(t_i))|\alpha(t_i)|^{rz}$ with $\sgn(\alpha)=\alpha/|\alpha|$ held fixed.
+\end{remark}
+
+\subsection{The \texorpdfstring{$b$}{b}-dimensional Selection Lemma}\label{subsec:selection}
+
+The naive approach of applying Proposition~\ref{prop:analytic} directly to touching pieces fails when $n=2$ (even on $\R$) and in parameter dimension $b=2$ at a common vertex (Remark~\ref{rem:touching-fail}). The following lemma eliminates all touching configurations, parameter orderings, and scale-summation restrictions in every dimension $b\ge1$ and every $n\ge2$.
+
+\begin{lemma}[$b$-dimensional Selection Lemma]\label{lem:selection}
+Let $b\ge1$, $n\ge2$, $B=2^b$, $H_b=3^b-1$, and $K=3^b(n-1)$. Let $Q_0\subset\R^b$ be a half-open dyadic cube, let $u\colon U\to Q_0$ be a measurable coordinate map, and let $m$ be a finite Borel measure on $U$ whose pushforward $u_*m$ is absolutely continuous with respect to Lebesgue measure on $Q_0$. Given any measurable subset $I\subseteq U$ with $m(I)>0$ and any integer $N\ge1$, there exists a measurable partition $I=\bigsqcup_{i=1}^M I_i$ with $M\le N$, together with Borel subsets (\emph{carriers}) $E_i\subseteq Q_0$ containing $u(I_i)$ and half-open dyadic cubes $Q_i\subseteq Q_0$ of side lengths $\ell_i$ containing $E_i$, such that:
+\begin{enumerate}
+\item[(i)] $0<m(I_i)<B\,m(I)/N$ for all $1\le i\le M$, and $\ell_1\le\ell_2\le\cdots\le\ell_M$;
+\item[(ii)] defining a directed edge $i\to j$ ($i<j$) whenever $\dist_\infty(E_i,E_j)<\ell_i$, every index $i$ has at most $H_b$ outgoing edges;
+\item[(iii)] consequently, every subset $S\subseteq\{1,\ldots,M\}$ of cardinality $K+1$ contains an independent $n$-subset $J\subseteq S$ such that $\dist_\infty(E_i,E_j)\ge\min(\ell_i,\ell_j)$ for all distinct $i,j\in J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $\tau=m(I)/N$ and restrict $m$ to $I$ (discarding the null inverse image of all dyadic grid faces). Initialize the residual coordinate carrier $R_1=Q_0$ and residual parameter set $I^{(1)}=I$. At step $i\ge1$, while $m(I^{(i)})\ge\tau$, absolute continuity of $u_*m$ ensures that every dyadic subcube of sufficiently fine generation has residual mass strictly below $\tau$, so there exists a half-open dyadic subcube $Q_i\subseteq Q_0$ of \emph{minimal} side length $\ell_i$ satisfying $m(I^{(i)}\cap u^{-1}(Q_i))\ge\tau$. Set $E_i=R_i\cap Q_i$, $I_i=I^{(i)}\cap u^{-1}(E_i)$, and update $R_{i+1}=R_i\setminus Q_i$, $I^{(i+1)}=I^{(i)}\setminus I_i$. Because each of the $B=2^b$ dyadic children of $Q_i$ had residual mass strictly below $\tau$, we have $\tau\le m(I_i)<B\tau$. When the remaining mass drops strictly below $\tau$, if positive we append the final piece $E_M=R_M$, $Q_M=Q_0$, $I_M=I^{(M)}$ (otherwise stop). Since each non-final piece removes mass at least $\tau$, we have $M\le N$ (if all $N$ removals are exact $\tau$, the remainder is zero). Because removing pieces can only decrease the residual mass of any cube, no side length strictly smaller than $\ell_i$ can ever become eligible at a later step, so $\ell_1\le\ell_2\le\cdots\le\ell_M$. Note that $E_i$ is Borel (a cube minus earlier cubes, hence potentially with holes), avoiding any measurability issue on $u(I_i)$.
+
+To prove~(ii), fix $i<j$ with $\dist_\infty(E_i,E_j)<\ell_i$. Then $E_j$ intersects the open $\ell_i$-neighborhood of $Q_i$ in $\ell^\infty$, which is covered by $Q_i$ together with its at most $H_b=3^b-1$ adjacent dyadic cubes $Q'_1,\ldots,Q'_{H_b}$ of the same side length $\ell_i$. Since $Q_i$ was emptied at step $i$, $E_j\cap Q_i=\emptyset$, so $E_j$ meets some neighbor $Q'_a$. Because $Q_j\supseteq E_j$ is a dyadic cube of side length $\ell_j\ge\ell_i$ intersecting $Q'_a$, dyadic nesting forces $Q_j\supseteq Q'_a$. Thus step $j$ empties $Q'_a$ completely of residual mass, so no subsequent step $j'>j$ can meet $Q'_a$. Hence at most $H_b$ later indices $j>i$ satisfy $\dist_\infty(E_i,E_j)<\ell_i$.
+
+For~(iii), equip $S$ with the \emph{removal order} (regardless of how $S$ was chosen). Pick the smallest index $i_1\in S$ in removal order and delete $i_1$ together with its at most $H_b$ outgoing neighbors in $S$, removing at most $1+H_b=3^b$ elements. Repeating $n-1$ times leaves at least $(K+1)-3^b(n-1)=1$ remaining index $i_n$, yielding an independent $n$-subset $J=\{i_1<\cdots<i_n\}\subseteq S$. For every $i<j$ in $J$, non-adjacency gives $\dist_\infty(E_i,E_j)\ge\ell_i=\min(\ell_i,\ell_j)$.
+\end{proof}
+
+\begin{lemma}[Pairwise H\"older bound on independent tuples]\label{lem:pair-holder}
+Let $E_1,\ldots,E_n\subset\R^b$ be Borel sets contained in cubes of side lengths $\ell_1,\ldots,\ell_n$ such that $\dist_\infty(E_i,E_j)\ge\min(\ell_i,\ell_j)$ for all $1\le i<j\le n$. Then
+\begin{equation}\label{eq:pair-holder}
+ \int_{E_1\times\cdots\times E_n}\prod_{1\le i<j\le n}|u_i-u_j|^{-\frac{2b}{n-1}}\,du_1\cdots du_n
+ \le \omega_b^{n/2},
+ \qquad \omega_b=\frac{\pi^{b/2}}{\Gamma(1+b/2)}
+\end{equation}
+(in particular $\omega_1=2$, $\omega_2=\pi$).
+\end{lemma}
+
+\begin{proof}
+For each pair $i<j$, put $h_{ij}(u_i,u_j)=|u_i-u_j|^{-2b}$. Assuming without loss of generality that $\ell_i=\min(\ell_i,\ell_j)$, every $(u_i,u_j)\in E_i\times E_j$ satisfies $|u_i-u_j|\ge\norm{u_i-u_j}_\infty\ge\ell_i$. Integrating $u_j$ first over $\{|u_j-u_i|\ge\ell_i\}$ and then $u_i$ over $E_i$ (of volume at most $\ell_i^b$) yields
+\[
+ \iint_{E_i\times E_j}h_{ij}(u_i,u_j)\,du_i\,du_j
+ \le \ell_i^b\,|S^{b-1}|\int_{\ell_i}^\infty \rho^{-b-1}\,d\rho
+ =\frac{|S^{b-1}|}{b}=\omega_b.
+\]
+Now integrate the left-hand side of~\eqref{eq:pair-holder} one variable at a time: each coordinate $u_k$ appears in exactly $n-1$ factors $h_{ik}^{1/(n-1)}$, so H\"older's inequality with $n-1$ equal exponents $n-1$ carries $\int_{E_k}\cdot\,du_k$ inside each incident factor. After all $n$ integrations, every pair has been integrated in both of its variables, giving $\prod_{1\le i<j\le n}(\iint_{E_i\times E_j}h_{ij})^{1/(n-1)}\le\omega_b^{\binom{n}{2}/(n-1)}=\omega_b^{n/2}$.
+\end{proof}
+
+\begin{remark}[Touching obstructions and atomic stopping]\label{rem:touching-fail}
+Lemma~\ref{lem:selection} bypasses two genuine obstructions. First, when $n=2$ on $\R$ or when three squares meet at a common vertex in $\R^2$ ($b=2$), the critical integral $\int\Delta^{-2b/(n-1)}$ diverges: on disjoint dyadic boxes with coordinate magnitudes in $(h/2,h)$ around the shared vertex, each scale contributes a fixed positive constant (e.g.\ $\ge2^{-15}$ for three quadrants in $\R^2$), so no touching-piece bound exists without selection. (By contrast, for $b=1$ and $n\ge3$, ordered intervals $I_1<\cdots<I_n$ have a finite triple integral $\pi^2/3$ because the middle interval separates the outer two.) Second, absolute continuity in Lemma~\ref{lem:selection} cannot be dropped literally for arbitrary atoms (a single atom of mass $1$ with $N>2^b$ never drops below $\tau$); on discrete grids or when a minimal scale $L$ is imposed, one stops dyadic subdivision at terminal cells of side $L$ and estimates heavy terminal cells separately, as we do in \S\ref{subsec:r4-trans}.
+\end{remark}
+
+\subsection{Trace compression, measurable-set closure, duality, and tensorization}\label{subsec:closure}
+
+To close the bootstrap over arbitrary measurable subsets (with holes), we need the trace form of compression Jensen. Note that the operator inequality $PB^rP\ge(PBP)^r$ is \emph{false} for $r>2$ (for instance, compressing $B=\bigl(\begin{smallmatrix}2&0&1\\0&3&1\\1&1&2\end{smallmatrix}\bigr)$ to the first two coordinates gives $\det(PB^3P-(PBP)^3)=-1$), whereas its trace holds for every $r\ge1$.
+
+\begin{lemma}[Trace compression]\label{lem:compression}
+Let $B\ge0$ be a finite-rank operator on a Hilbert space $\mathcal{H}$, let $P$ be an orthogonal projection on $\mathcal{H}$, and let $r\ge1$. Then $\Tr\bigl[(PBP)^r\bigr]\le\Tr(PB^r)$.
+\end{lemma}
+
+\begin{proof}
+Let $(e_k)$ be an orthonormal eigenbasis of $B$ (including $\ker B$) with eigenvalues $\lambda_k\ge0$, and let $(v_j)$ be an orthonormal eigenbasis of $PBP$ on $P\mathcal{H}$. For each $j$, the weights $p_{jk}=|\langle v_j,e_k\rangle|^2$ sum to $\norm{v_j}^2=1$, so scalar Jensen's inequality for $t\mapsto t^r$ ($r\ge1$) yields $\langle Bv_j,v_j\rangle^r=(\sum_k\lambda_k p_{jk})^r\le\sum_k\lambda_k^r p_{jk}$. Summing over $j$ gives $\Tr[(PBP)^r]\le\sum_k\lambda_k^r\norm{Pe_k}^2=\Tr(PB^r)$.
+\end{proof}
+
+\begin{proposition}[Abstract measurable-set closure]\label{prop:closure}
+Let $n\ge2$, $b\ge1$, $r>1$, $D=nr$, $p=2D$, and let $u\colon U\to Q_0\subset\R^b$ be as in Lemma~\ref{lem:selection}. Suppose that for every independent $n$-tuple $I_1,\ldots,I_n\subseteq U$ produced by Lemma~\ref{lem:selection}, the localized density~\eqref{eq:Fm-def} satisfies
+\begin{equation}\label{eq:indep-hyp}
+ \int_{\R^d}\prod_{i=1}^n F_{I_i}(x)^{2r}\,dx
+ \le C_*\prod_{i=1}^n m(I_i)
+\end{equation}
+uniformly over all finite-rank $A\colon K\to L^2(U;H)$. Then for all separable Hilbert spaces $H,K$ and every $A\in\Sch^{2r}(K,L^2(U;H))$,
+\begin{equation}\label{eq:row-closure}
+ \norm{(E\otimes 1_H)A}_{L^p(\R^d;\Sch^{2r}(K,H))}
+ \le C_{\mathrm{row}}\norm{A}_{\Sch^{2r}(K,L^2(U;H))},
+ \qquad
+ C_{\mathrm{row}}=\frac{N(C_*/n!)^{1/p}}{1-\kappa},
+\end{equation}
+where $K=3^b(n-1)$, $B=2^b$, $\kappa=K^{1-1/p}(B/N)^{(n-1)/p}$, and we choose $N=\max\bigl(K+1,\lceil B(2K^{p-1})^{1/(n-1)}\rceil\bigr)$ so that $\kappa^p\le1/2$. Moreover:
+\begin{enumerate}
+\item[(a)] \emph{(Supercritical range.)} If $W=\int_U|\alpha|^2\,dt<\infty$, then for every $q\in[p,\infty]$, setting $\beta=q/p\ge1$, one has $\norm{(E\otimes 1_H)A}_{L^q(\Sch^{2r\beta})}\le W^{(1-1/\beta)/2}C_{\mathrm{row}}^{1/\beta}\norm{A}_{\Sch^{2r\beta}}$.
+\item[(b)] \emph{(Weighted $L^{p_{\mathrm{in}}}$ input scale.)} For $1\le p_{\mathrm{in}}\le2$, $\theta=2/p_{\mathrm{in}}'$, $1/a=1/p_{\mathrm{in}}-1/2$, $q=p/\theta$, and $r_{\mathrm{in}}=r/\theta$, every multiplier $w\in L^a(U)$ satisfies $\norm{(EM_w\otimes 1_H)A}_{L^q(\Sch^{2r_{\mathrm{in}}})}\le C_{\mathrm{row}}^\theta\norm{w}_{L^a}\norm{A}_{\Sch^{2r_{\mathrm{in}}}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Work first with finite-rank $A$ and $\dim H<\infty$, and fix a ball $B_x\subset\R^d$ of finite radius. Define the supremum over \emph{all} measurable subsets of $U$ with positive mass:
+\[
+ X=\sup\biggl\{\frac{\norm{F_I}_{L^p(B_x)}}{m(I)^{1/(2r)}}:I\subseteq U\text{ measurable},\;m(I)>0\biggr\}.
+\]
+For any measurable $I\subseteq U$, Lemma~\ref{lem:compression} gives $\norm{P_I A}_{\Sch^{2r}}^{2r}=\Tr[(P_I AA^*P_I)^r]\le\Tr[P_I(AA^*)^r]=m(I)$. Since $E_I(x)\otimes 1_H$ has operator norm at most $\norm{\alpha\ind_I}_{L^2}\le\norm{\alpha}_{L^2(U)}$, the ideal property yields $F_I(x)\le\norm{\alpha}_{L^2(U)}m(I)^{1/(2r)}$ pointwise, so $X\le|B_x|^{1/p}\norm{\alpha}_{L^2(U)}<\infty$ a priori.
+
+Fix $I\subseteq U$ with $m(I)>0$, and partition $I=\bigsqcup_{i=1}^M I_i$ ($M\le N$) by Lemma~\ref{lem:selection}. For each $x\in B_x$, set $a_i=F_{I_i}(x)$, sort $a_{(1)}\ge\cdots\ge a_{(M)}$ in decreasing order (padding with zeros if $M\le K$), and note $F_I(x)\le\sum_{i=1}^M a_i$. The $K$ largest terms satisfy $\sum_{j=1}^K a_{(j)}\le K^{1-1/p}(\sum_{i=1}^M a_i^p)^{1/p}$. If $M\ge K+1$, apply Lemma~\ref{lem:selection}(iii) to the $K+1$ indices attaining $a_{(1)},\ldots,a_{(K+1)}$ to extract an independent $n$-subset $J$ on which $a_{(K+1)}^p=(a_{(K+1)}^{2r})^n\le\prod_{i\in J}a_i^{2r}$. Thus the tail satisfies $\sum_{j=K+1}^M a_{(j)}\le N(\sum_{J\text{ indep.}}\prod_{i\in J}a_i^{2r})^{1/p}$. Combining both bounds, taking the $L^p(B_x)$ norm via Minkowski's inequality, applying the definition of $X$ to the first term, and enlarging $B_x$ to $\R^d$ with~\eqref{eq:indep-hyp} in the second yields
+\[
+ \norm{F_I}_{L^p(B_x)}
+ \le K^{1-1/p}X\biggl(\sum_{i=1}^M m(I_i)^n\biggr)^{1/p}
+   + N\biggl(C_*\sum_{|J|=n}\prod_{i\in J}m(I_i)\biggr)^{1/p}.
+\]
+Because $m(I_i)<B m(I)/N$ and $\sum_{i=1}^M m(I_i)=m(I)$, we have $\sum m(I_i)^n\le(B/N)^{n-1}m(I)^n$ and $\sum_{|J|=n}\prod_{i\in J}m(I_i)\le m(I)^n/n!$. Dividing by $m(I)^{1/(2r)}=m(I)^{n/p}$ and taking the supremum over $I$ yields $X\le\kappa X+N(C_*/n!)^{1/p}$. Since $\kappa\le2^{-1/p}<1$ and $X<\infty$, absorbing $\kappa X$ gives $X\le C_{\mathrm{row}}$ uniformly in $B_x$, $A$, $K$, and $H$. Letting $B_x$ exhaust $\R^d$ by monotone convergence establishes~\eqref{eq:row-closure} for finite-rank $A$ and finite-dimensional $H$. Approximating an arbitrary $A\in\Sch^{2r}(K,L^2(U;H))$ by finite-rank operators with range in finite-dimensional subspaces of $H$ extends~\eqref{eq:row-closure} to all separable $K,H$ (and on unbounded domains $U=\bigcup_k U_k$, uniform constants and $\norm{P_{U\setminus U_k}A}_{\Sch^{2r}}\to0$ define $(E\otimes 1_H)A$ as the Cauchy limit in $L^p(\R^d;\Sch^{2r})$).
+
+For~(a), the Bessel bound $\norm{(E\otimes 1_H)A}_{L^\infty(\Sch^\infty)}\le W^{1/2}\norm{A}_{\Sch^\infty}$ interpolates with~\eqref{eq:row-closure} by scalar three-lines: normalize $\norm{A}_{\Sch^{2r\beta}}=1$, insert $A_z=U_0|A|^{\beta z}$, and pair against a normalized simple dual field $C(x)=a(x)V(x)B(x)$ ($B(x)\ge0$, $\norm{B(x)}_{\Sch^{(2r\beta)'}}=1$, $\norm{a}_{L^{(p\beta)'}}=1$) via $C_z(x)=a(x)^{(p\beta)'(1-z/p)}B(x)^{(2r\beta)'(1-z/(2r))}V(x)^*$; evaluating at $z=1/\beta$ gives~(a). For~(b), bilinear three-lines interpolation between $(w,A)\in L^2\times\Sch^\infty\to L^\infty(\Sch^\infty)$ (norm $1$) and $L^\infty\times\Sch^{2r}\to L^p(\Sch^{2r})$ (norm $C_{\mathrm{row}}$) using $w_z=\sgn(w)|w|^{a(1-z)/2}$ and $A_z=U_0|A|^{z/\theta}$ yields the stated bound at $z=\theta$.
+\end{proof}
+
+Combining disjoint charts $U=\bigsqcup_{j=1}^{L_0}U_j$ multiplies the maximal row constant by at most $L_0^{1-1/(2r)}$ (by Minkowski and H\"older on $\sum_{j=1}^{L_0}m(U_j)^{1/(2r)}$), and precomposing with a bounded cutoff $\beta\in L^\infty$ multiplies it by $\norm{\beta}_\infty$. We record the two standard structural consequences of Proposition~\ref{prop:closure}.
+
+\begin{corollary}[Schatten duality]\label{cor:duality}
+For $q\in[2,\infty]$, $1\le r\le\infty$, and $1/(2p)+1/q=1/2$, the orthonormal density inequality~\eqref{eq:R-law} with constant $C^2$ is equivalent to the weighted Schatten bound $\norm{W_1 EE^* W_2}_{\Sch^{r'}(L^2(\R^d))}\le C^2\norm{W_1}_{L^{2p}}\norm{W_2}_{L^{2p}}$ (taking $q=\infty$ as $\norm{W_1 EE^* W_2}_{\Sch^{r'}}\le\norm{W_1 EE^* W_2}_{\Sch^1}\le W\norm{W_1}_2\norm{W_2}_2$ on finite-measure domains).
+\end{corollary}
+
+\begin{proof}
+For $q<\infty$, let $W\in L^\infty_c(\R^d)$ and consider any finite-rank projection $\Pi$ on $L^2(U)$. Writing the spectral decomposition of the finite-rank nonnegative operator $\Pi E^*|W|^2E\Pi=\sum_j\lambda_j g_j\otimes g_j^*$ and testing against $\nu_j\ge0$ gives $\sum_j\nu_j\lambda_j=\int|W|^2\sum_j\nu_j|Eg_j|^2\,dx\le C^2\norm{W}_{2p}^2\norm{\nu}_{\ell^r}$. Dualizing in $\nu$ and taking the supremum over $\Pi$ yields $\norm{WE}_{\Sch^{2r'}}^2\le C^2\norm{W}_{2p}^2$; Schatten H\"older on $(W_1E)(\overline{W_2}E)^*$ and density of $L^\infty_c$ in $L^{2p}$ give the two-weight bound. Conversely, putting $W_1=W_2=\sqrt{w}$ ($0\le w\in L^p$) and pairing $E^*wE$ against $\sum_j|\nu_j|\,g_j\otimes g_j^*$ via trace H\"older (using that $B_WB_W^*$ and $B_W^*B_W$ share nonzero singular values) recovers~\eqref{eq:R-law}.
+\end{proof}
+
+\begin{corollary}[Tensorization on entangled systems]\label{cor:tensor}
+Suppose $E_j$ ($j=1,\ldots,k$) satisfy $\norm{(E_j\otimes 1_H)A}_{L^q(\R^{d_j};\Sch^{\rho_j})}\le C_j\norm{A}_{\Sch^{\rho_j}}$ with $q\ge2$ and $\rho_j\ge2$, and put $\rho_*=\min_j\rho_j$. Then the product extension $E_1\otimes\cdots\otimes E_k$ maps $\Sch^{\rho_*}(K,L^2(\prod U_j;H))\to L^q(\R^{\sum d_j};\Sch^{\rho_*}(K,H))$ with norm at most $\prod_{j=1}^k C_j$ (after interpolating each factor at fixed $q$ with $\Sch^2\to L^q(\Sch^2)$ when $\rho_j>\rho_*$).
+\end{corollary}
+
+\begin{proof}
+If $\rho_j>\rho_*$, note first that $\norm{(E_j\otimes 1_H)A}_{L^q(\Sch^2)}\le C_j\norm{A}_{\Sch^2}$ holds directly from the scalar $L^2\to L^q$ bound and Minkowski's inequality in $L^{q/2}$ ($q\ge2$). Interpolating between $\Sch^2\to L^q(\Sch^2)$ and $\Sch^{\rho_j}\to L^q(\Sch^{\rho_j})$ at constant $q$ (via the trace-power argument of Proposition~\ref{prop:closure}(a)) lowers the Schatten index to $\rho_*$ with norm at most $C_j$. For $k=2$, setting $A_x=(E_1(x)\otimes 1_{L^2(U_2)\otimes H})A$ and applying the $E_2$-bound at each $x$ followed by the amplified $E_1$-bound gives
+\[
+ \norm{(E_1\otimes E_2\otimes 1_H)A}_{L^q_{x,y}(\Sch^{\rho_*})}
+ \le C_2\norm{A_x}_{L^q_x(\Sch^{\rho_*})}
+ \le C_1 C_2\norm{A}_{\Sch^{\rho_*}}
+\]
+on finite sums of elementary tensors, and density finishes the proof by induction on $k$. Notice that the same argument covers triangular phases $\phi_1(x,u)+\psi(x,v)+\phi_2(y,v)$ because $v\mapsto e(\psi(x,v))$ is unitary on $L^2_v$ for each $x$.
+\end{proof}
+
+\section{Power sums and Ko's variable-coefficient endpoint}\label{sec:varphase}
+
+To prove Theorem~\ref{thm:varphase} without ever differentiating colliding roots of a symmetric polynomial, we work directly on the power-sum image $u=P(t)=(P_1(t),\ldots,P_n(t))$, where $P_k(t)=\sum_{i=1}^n t_i^k$, and integrate by parts solely in the physical variable $x$.
+
+\subsection{A uniform power-sum difference estimate}\label{subsec:powersum}
+
+\begin{lemma}[Power-sum difference lemma]\label{lem:powersum}
+Let $n\ge2$, $b\in\{1,2\}$, and $0<h\le1$. Let $f$ be a real $C^{2n-1}$ function on $[-h,h]$ ($b=1$) or a holomorphic function on $\{|z|\le h\}\subset\C$ ($b=2$). For all $t,s\in\F^n$ with $|t_i|,|s_i|\le h$,
+\begin{equation}\label{eq:powersum}
+ \sum_{i=1}^n\bigl(f(t_i)-f(s_i)\bigr)
+ =\sum_{k=1}^n\frac{f^{(k)}(0)}{k!}\bigl(P_k(t)-P_k(s)\bigr)
+  +O_n\bigl(h\norm{f}_{C^{2n-1}}\,|P(t)-P(s)|\bigr),
+\end{equation}
+where $\norm{f}_{C^{2n-1}}=\max_{0\le l\le 2n-1}\sup_{|z|\le h}|f^{(l)}(z)|$.
+\end{lemma}
+
+\begin{proof}
+Subtracting the degree-$n$ Taylor polynomial $T_n f(z)=\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}z^k$ leaves a remainder $g=f-T_n f$ satisfying $|g^{(l)}(z)|\lesssim_n h^{n+1-l}\norm{f}_{C^{2n-1}}$ for $0\le l\le n$ and $|g^{(l)}(z)|\le\norm{f}_{C^{2n-1}}$ for $n+1\le l\le 2n-1$ on $\{|z|\le h\}$. Let $Q$ be the Newton interpolating polynomial of $g$ of degree at most $2n-1$ at the $2n$ nodes $(t_1,\ldots,t_n,s_1,\ldots,s_n)$ (interpreted via Hermite interpolation on repeated nodes). By the simplex integral formula for divided differences (valid on convex domains in $\R$ or $\C$), each order-$l$ divided difference $g[z_0,\ldots,z_l]$ has modulus at most $\frac{1}{l!}\sup_{|z|\le h}|g^{(l)}(z)|$. Writing $Q(z)=\sum_{k=0}^{2n-1}c_k z^k$ and expanding the Newton basis products $\prod_{j<l}(z-z_j)$ (each node having modulus $\le h$) gives
+\[
+ |c_k|\lesssim_n h^{n+1-k}\norm{f}_{C^{2n-1}}\quad(1\le k\le n),
+ \qquad
+ |c_k|\lesssim_n\norm{f}_{C^{2n-1}}\quad(n<k\le 2n-1).
+\]
+Since $g(z)=Q(z)$ at all $2n$ nodes, the constant term $c_0$ cancels and
+\[
+ \sum_{i=1}^n\bigl(g(t_i)-g(s_i)\bigr)
+ =\sum_{k=1}^{2n-1}c_k\bigl(P_k(t)-P_k(s)\bigr).
+\]
+For $1\le k\le n$, $|c_k|\lesssim_n h\norm{f}_{C^{2n-1}}$ directly. For $n<k\le 2n-1$, Newton's identities express $P_k$ as a weighted homogeneous polynomial of weighted degree $k$ in $(P_1,\ldots,P_n)$ where $P_j$ has weight $j$. On the \emph{convex} box $\mathcal{B}_h=\{u\in\F^n:|u_j|\le n h^j\}$ (which contains both $P(t)$ and $P(s)$ even when the real root image is non-convex), every partial derivative satisfies $|\partial_{u_j}P_k(u)|\lesssim_n h^{k-j}\le h$ ($1\le j\le n<k$). Integrating along the straight segment from $P(s)$ to $P(t)$ inside $\mathcal{B}_h$ yields $|P_k(t)-P_k(s)|\lesssim_n h|P(t)-P(s)|$, completing~\eqref{eq:powersum}.
+\end{proof}
+
+\begin{remark}\label{rem:nonholomorphic-fail}
+Lemma~\ref{lem:powersum} does not extend to general real-smooth functions on $\C$ when $n\ge3$: for $f(z)=|z|^2$, comparing $t=(h,h\omega,h\omega^2,0,\ldots,0)$ ($\omega=e^{2\pi i/3}$) with $s=0$ gives $P_1(t)=P_2(t)=0$ and $|P(t)-P(0)|=O(h^3)$, whereas $\sum(|t_i|^2-|s_i|^2)=3h^2$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:varphase} and Corollary~\ref{cor:fixed-curves}}\label{subsec:proof-varphase}
+
+\begin{proof}[Proof of Theorem~\ref{thm:varphase}]
+By a finite smooth partition of unity on $\supp a$ and the triangle inequality for rows, we may assume that $a\in C_c^\infty(B_X\times B_h)$, where $B_X\subset X$ is a small ball and $B_h=\{|t-t_0|<h\}\subset U$ has small radius $0<h\le1$ (translated so $t_0=0$), with all derivative bounds holding on a slightly larger product neighborhood. Identify $\F^n\cong\R^{bn}$ via real coordinates and write $\mathcal{U}=P(B_h^n)\subset\R^{bn}$.
+
+Because the phase sum $S(x,u)=\sum_{i=1}^n\phi(x,t_i)$ and amplitude product $b_a(x,u)=\prod_{i=1}^n a(x,t_i)$ are symmetric in $(t_1,\ldots,t_n)$, they descend to well-defined functions on $B_X\times\mathcal{U}$, measurable off the null discriminant locus by local smooth inverses. Applying Lemma~\ref{lem:powersum} to $\partial_x^\alpha\phi(x,\cdot)$ (taking real parts when $b=2$) for all $1\le|\alpha|\le bn+2$, the linear-independence hypothesis on the jet matrix $[\nabla_x\partial_t^j\phi]_{j=1}^n$ (respectively $[\Real\nabla_x\partial_t^j f,-\Imag\nabla_x\partial_t^j f]_{j=1}^n$) and compactness allow us to choose $h$ sufficiently small so that the $O(h)$ remainder is absorbed into the lowest singular value, yielding
+\begin{equation}\label{eq:S-bounds}
+ |\nabla_x(S(x,u)-S(x,v))|\ge c|u-v|,
+ \qquad
+ |\partial_x^\alpha(S(x,u)-S(x,v))|\le C_\alpha|u-v|
+\end{equation}
+for all $u,v\in\mathcal{U}$, $x\in B_X$, and $1\le|\alpha|\le bn+2$. Every $x$-derivative of $b_a(x,u)$ is uniformly bounded and supported in $B_X$. Crucially,~\eqref{eq:S-bounds} requires no differentiation in $u$.
+
+Consider the integral operator $\mathcal{T}F(x)=\int_{\mathcal{U}}e(\lambda S(x,u))b_a(x,u)F(u)\,du$. The integral kernel of $\mathcal{T}^*\mathcal{T}$ is $K(u,v)=\int_{B_X}e(\lambda(S(x,u)-S(x,v)))\overline{b_a(x,u)}b_a(x,v)\,dx$. For $\lambda|u-v|\le1$ we have $|K(u,v)|\lesssim1$; for $\lambda|u-v|>1$, integrating by parts $L=bn+1$ times in $x$ using the operator $L_x=\frac{\nabla_x(S_u-S_v)\cdot\nabla_x}{2\pi i\lambda|\nabla_x(S_u-S_v)|^2}$ and~\eqref{eq:S-bounds} (noting that each factor $|u-v|$ cancels between numerator and denominator) yields $|K(u,v)|\lesssim(1+\lambda|u-v|)^{-bn-1}$. Schur's test therefore gives
+\begin{equation}\label{eq:schur}
+ \norm{\mathcal{T}}_{L^2(\mathcal{U})\to L^2(B_X)}^2\lesssim\lambda^{-bn}.
+\end{equation}
+
+We now run Proposition~\ref{prop:analytic} at $r=r_n=(n+1)/2$ on any independent $n$-tuple $I_1,\ldots,I_n\subseteq B_h$ from Lemma~\ref{lem:selection}, replacing the constant-phase kernel by the analytic family
+\[
+ k_z(x,t)=\ind_{\Sigma_{L_0}}(t)\,\Delta(t)^{\frac{b(rz-1)}{n-1}}\prod_{i=1}^n a(x,t_i),
+\]
+where $\Sigma_{L_0}=\{|t_i-t_j|\ge L_0^{-1}\}\subset\prod_{i=1}^n I_i$ is independent of $x$ and $z$ (never truncating at $x$-dependent zeros of $a$). On $\Real z=0$, $|k_z(x,t)|^2\le\norm{a}_\infty^{2n}\Delta(t)^{-2b/(n-1)}$, so by Lemma~\ref{lem:pair-holder} the $\Real z=0$ operator norm is bounded uniformly in $x$ by $\norm{a}_\infty^n\omega_b^{n/4}$. On $\Real z=1$, $|k_z(x,t)|^2=\ind_{\Sigma_{L_0}}(t)\Delta(t)^b\prod_i|a(x,t_i)|^2$. The power-sum map $u=P(t)$ has real Jacobian $|\det_\R DP(t)|=(n!)^b\Delta(t)^b$ and multiplicity at most $n!$ off the discriminant. Pushing forward $f\in L^2(\Sigma_{L_0})$ to $F(u)=\sum_{P(t)=u}\frac{\ind_{\Sigma_{L_0}}(t)\Delta(t)^{b/2+i\gamma}f(t)}{(n!)^b\Delta(t)^b}$ gives $\norm{F}_{L^2(\mathcal{U})}^2\le\frac{n!}{(n!)^b}\norm{f}_{L^2}^2$ by Cauchy--Schwarz over the $n!$ branches, and~\eqref{eq:schur} supplies an extra factor $\lambda^{-bn}$ in the squared $L^2(\Sch^2)$ norm. Three-lines interpolation at $z=1/r_n$ and sending $L_0\to\infty$ yield~\eqref{eq:indep-hyp} with $C_*\lesssim\lambda^{-bn}$. Proposition~\ref{prop:closure} closes the critical row bound at $q=q_n$ with factor $\lambda^{-bn/(2D)}=\lambda^{-bn/q_n}$. Since Bessel's inequality gives $\norm{(T_\lambda\otimes 1_H)A}_{L^\infty(\Sch^\infty)}\le(\sup_x\int|a(x,t)|^2dt)^{1/2}\norm{A}_{\Sch^\infty}$, Proposition~\ref{prop:closure}(a) yields~\eqref{eq:varphase} across all $q\in[q_n,\infty]$.
+
+For sharpness, fix $(x_0,t_0)$ with $a(x_0,t_0)\neq0$. First, to test $q\ge q_n$, set $h=\lambda^{-1/(2n)}$ and take a single normalized cap $g(t)=h^{-b/2}e(-\lambda\phi(x_0,t))\ind_{\{|t-t_0|<h\}}$ (with constant phase canceling $\arg a(x_0,t_0)$). In the $bn$ linear dual jet coordinates of $x-x_0$ at $(x_0,t_0)$, restrict the $b$ coordinates of order $j$ ($1\le j\le n$) to $|y_j|\le c\lambda^{-1}h^{-j}$. This box has volume $\asymp\lambda^{-bn}h^{-bD}$ and forces $|x-x_0|\lesssim c\lambda^{-1}h^{-n}$. Subtracting the $t$-independent value $\lambda(\phi(x,t_0)-\phi(x_0,t_0))$, Taylor expansion gives phase variation $O(c+\lambda|x-x_0|h^{n+1}+\lambda|x-x_0|^2 h)=O(c+ch+c^2h)\le1/10$ for small $c$. Thus $|T_\lambda g(x)|^2\gtrsim h^b$ on the box, forcing $h^b(\lambda^{-bn}h^{-bD})^{2/q}\lesssim\lambda^{-2bn/q}$, i.e.\ $h^{b(1-2D/q)}\lesssim1$ as $\lambda\to\infty$, hence $q\ge2D=q_n$. Second, partitioning a fixed small patch around $t_0$ into $\asymp\lambda^b$ cells of side $c/\lambda$ and modulating each normalized cell indicator by $e(-\lambda\phi(x_0,t))$ gives $\sum|T_\lambda g_j(x)|^2\gtrsim1$ on a fixed small ball around $x_0$, forcing $1\lesssim\lambda^{-2bn/q}\lambda^{b/r}$ and hence $r\le q/(2n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fixed-curves}]
+For $\phi(x,t)=\Real_\F(x\cdot\gamma(t))$ with $\lambda=1$ and $\alpha\in L^\infty(I)$, precomposition with $\alpha$ costs $\norm{\alpha}_\infty$ on rows (nothing differentiates $\alpha$ when the phase is linear in $x$: we apply Proposition~\ref{prop:analytic} directly on short charts where~\eqref{eq:geom-G} holds by divided differences and multiplicity is bounded locally by Lemma~\ref{lem:powersum}). Parts~(i), (ii), and~(iii) then follow immediately from Proposition~\ref{prop:closure} and Corollary~\ref{cor:duality}.
+\end{proof}
+
+\subsection{Commuting dispersive hierarchies and uniform one-dimensional dispersion}\label{subsec:dispersion}
+
+Specializing Corollary~\ref{cor:fixed-curves} and Theorem~\ref{thm:affine}(i) to the real and complex moment curves yields global scale-invariant orthonormal Strichartz inequalities for commuting higher-order hierarchies, while Proposition~\ref{prop:closure} at $n=2$ yields a uniform unweighted one-dimensional estimate requiring no homogeneity or lower-derivative bounds. Note that for pure powers $P(\xi)=|\xi|^m$ ($m>2$), both natural one-dimensional orthonormal Strichartz endpoints (weighted $|P''|^{1/6}$ at $L^3$ and unweighted at $L^{m+1}$) are already covered by Bez--Lee--Nakamura~\cite[Theorems~4.2(i) and~5.7(i)]{BLN2019}; the novelty below lies in the commuting multi-time hierarchy and the uniformity over arbitrary perturbations with $|P^{(m)}|\ge c$.
+
+\begin{corollary}\label{cor:strichartz}
+Let $D_{x_1}=(2\pi i)^{-1}\partial_{x_1}$.
+\begin{enumerate}
+\item[(i)] For every $n\ge2$, the commuting propagator $S(x')=e^{2\pi i(x_2 D_{x_1}^2+\cdots+x_n D_{x_1}^n)}$ on $L^2(\R)$ satisfies
+\[
+ \Bignorm{\sum_{j\in J}\nu_j|S(x')f_j(x_1)|^2}_{L^D(\R^n)}
+ \lesssim_n \norm{\nu}_{\ell^{(n+1)/2}(J)}
+\]
+for every orthonormal system $(f_j)$ in $L^2(\R)$, and the analogous global $L^D(\R^{2n})$ estimate with $\ell^{(n+1)/2}$ holds on $L^2(\R^2)$ for the commuting complex hierarchy generated by $\Real(D_1+iD_2)^k$ and $\Imag(D_1+iD_2)^k$ ($2\le k\le n$).
+\item[(ii)] For every integer $m\ge3$ and every $P\in C^m(\R;\R)$ with $|P^{(m)}(\xi)|\ge c>0$ on $\R$,
+\begin{equation}\label{eq:unif-disp}
+ \Bignorm{\sum_{j\in J}\nu_j\bigl|e^{2\pi i t P(D_x)}f_j(x)\bigr|^2}_{L^{m+1}(\R^2)}
+ \le C_m c^{-1/(m+1)}\norm{\nu}_{\ell^{(m+1)/2}(J)},
+\end{equation}
+uniformly over all lower-order terms (in particular, independent of all lower coefficients for monic degree-$m$ polynomials), with the same Schatten amplification as in~\eqref{eq:row-closure}. The exponents and the power $c^{-1/(m+1)}$ are sharp.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(i) follows directly from Theorem~\ref{thm:affine}(i) (proved in \S\ref{subsec:poly} below) via Plancherel on the initial data, identifying the exhaustion limit with the unitary evolution by $L^2$-convergence in the spatial variable on bounded time slabs. For~(ii), Rolle's theorem gives at most $m-2$ zeros of $P''$, splitting $\R$ into at most $m-1$ monotonicity intervals of $P'$. For $u<v$ in one such interval, put $h=(v-u)/(m-1)$. The $(m-1)$-st forward difference of $P'$ is $\int_{[0,h]^{m-1}}P^{(m)}(u+s_1+\cdots+s_{m-1})\,ds$, whose modulus is at least $c h^{m-1}$ by constant sign and at most $2^{m-2}|P'(v)-P'(u)|$ (each sign class of binomial coefficients sums to $2^{m-2}$). Hence the sum-map Jacobian of $(u,P(u))$ satisfies $J=|P'(v)-P'(u)|\ge c_m c|v-u|^{m-1}$ with $c_m=2^{2-m}(m-1)^{1-m}$, while sum multiplicity is at most $2$ by monotonicity of $P'$. Applying Propositions~\ref{prop:analytic} and~\ref{prop:closure} with $n=2$, $b=1$, $r=(m+1)/2$, $D=m+1$, and $\alpha=1$ gives left-line exponent $(m-1)/(r-1)=2$, yielding~\eqref{eq:unif-disp} with constant $C_m c^{-1/(m+1)}$ after exhausting $\R$. Scaling $P(\xi)=c\xi^m/m!$ and time dilation force the spatial exponent and the power $c^{-1/(m+1)}$, while disjoint cells force $r\le(m+1)/2$.
+\end{proof}
+
+\section{Affine polynomial curves, finite type, and convex graphs}\label{sec:affine}
+
+\subsection{Degree-uniform real and complex polynomial curves}\label{subsec:poly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}(i)]
+If $L\equiv0$, then $d\lambda=0$ and~\eqref{eq:poly-global} is vacuous. Assume $L\not\equiv0$. Under the isometric change $g\mapsto|L|^{b/(2D)}g$ from $L^2(d\lambda;H)$ onto the subspace of $L^2(\F;H)$ vanishing on $\{L=0\}$, the extension operator $E_\lambda$ takes the form of \S\ref{subsec:analytic} with weight $\alpha=|L|^{b/(2D)}$ and $r=r_n=(n+1)/2$.
+
+In the real case ($b=1$), Dendrinos--Wright~\cite[Theorem~1.1, properties~P1--P2]{DW2010} (see also Stovall~\cite[Lemma~3.1]{Stovall2016}) partition $\R$ (off finitely many points) into $L_0\le C(n,d_0)$ open intervals $U_\ell$ on each of which the geometric inequality~\eqref{eq:geom-G} holds with a constant $c=c(n,d_0)>0$ and the ordered sum map $\Phi$ is injective (hence multiplicity $M\le n!$). In the complex case ($b=2$), de~Dios~Pont~\cite[Theorems~2--3]{dDP2020} partitions $\C$ (off a null set) into $L_0\le C(n,d_0)$ measurable regions on each of which $|\det_\C D_\C\Phi|\ge c_1(n,d_0)\Delta\prod_{i=1}^n|L(t_i)|^{1/n}$; squaring yields the real Jacobian bound~\eqref{eq:geom-G} with $b=2$ and $c=c_1^2$. On either field, the multiplicity of $\Phi$ on regular fibers is bounded uniformly by $M\le d_0^n$ via B\'ezout's theorem: any finite list of nonsingular preimages persists under a generic perturbation of the target by the inverse function theorem, where the fiber is finite of cardinality at most $d_0^n$.
+
+On each region $U_\ell$, exhausting by bounded dyadic cubes $Q_0\subset\R^b$, applying Proposition~\ref{prop:analytic} (via Remark~\ref{rem:affine-cancel}) together with Lemmas~\ref{lem:selection} and~\ref{lem:pair-holder} yields~\eqref{eq:indep-hyp} with $C_*=M(c^{-1/(r-1)}\omega_b^{n/2})^{r-1}=M c^{-1}\omega_b^{n(r-1)/2}$, independent of $Q_0$ and the coefficients of $\gamma$. Proposition~\ref{prop:closure} gives the uniform row bound on $U_\ell$, and summing the $L_0$ regions gives~\eqref{eq:poly-global} with constant depending only on $n$, $d_0$, and $b$.
+
+For the complex moment curve $\Gamma(z)=(z,\ldots,z^n)$ in $\R^{2n}$, no decomposition is needed: $\det_\C D_\C\Phi(z)=n!\prod_{i<j}(z_j-z_i)$, so $J=(n!)^2\Delta^2$, $L=\prod_{k=1}^n k!$ is constant, and Newton's identities show that $\Phi$ has generic multiplicity $M=n!$ (and $M=1$ on disjoint sets). Thus $C_*=(n!)^{-2}\pi^{n(r-1)/2}$ for plain area measure $dA$, giving the global unweighted bound immediately. On any finite-$\lambda$-measure subset, Proposition~\ref{prop:closure}(a) extends the bound to all $q\ge q_n$, $1\le r\le q/(2n)$, and sharpness on a regular open patch follows from the cap and cell tests of Theorem~\ref{thm:varphase} (with $\lambda=1$); on the full moment curve, two-sided dilations force $q=q_n$ globally.
+\end{proof}
+
+\subsection{Arbitrary real finite-type arcs and local holomorphic curves}\label{subsec:finitetype}
+
+When $\gamma\in C^N(I;\R^n)$ has isolated torsion zeros, the model $(t,\ldots,t^{n-1},t^{n+k})$ shows that an unweighted cap at $0$ has dual volume $\asymp\delta^{-D-k}$ (breaking $q=q_n$), whereas the affine density $d\lambda\asymp t^{k/D}\,dt$ restores exact scaling. We prove Theorem~\ref{thm:affine}(ii) directly with two one-sided neighborhoods per point.
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}(ii)]
+Fix $t_0\in I$, translate $t_0=0$, and work first on $[0,\varepsilon]$ (the left side follows from $\gamma(-t)$). Since $\gamma'(0),\ldots,\gamma^{(N)}(0)$ span $\R^n$, an invertible linear change in $\R^n$ selects pivot orders $0\le a_1<\cdots<a_n\le N-1$ so that $f_i(t)=\gamma_i'(t)=t^{a_i}+o(t^{a_i})$ as $t\downarrow0$. Let $W_j=\det(f_i^{(k-1)})_{1\le i,k\le j}$ ($W_0=1$), $w_j=\sum_{i=1}^j a_i-\binom{j}{2}$, and $B_j=\prod_{1\le i<l\le j}(a_l-a_i)>0$. Multiplying entry $(i,k)$ of $W_j(t)$ by $t^{k-1-a_i}$ sends it to the falling factorial $a_i(a_i-1)\cdots(a_i-k+2)$ as $t\downarrow0$ (including $0$ when $k-1>a_i$, since $f_i^{(k-1)}$ is bounded), whose determinant is the Vandermonde $B_j$. Hence $W_j(t)=(B_j+o(1))t^{w_j}$, and we choose $\varepsilon>0$ small enough that $\frac{1}{2}B_j t^{w_j}\le W_j(t)\le 2 B_j t^{w_j}$ on $(0,\varepsilon]$ for all $1\le j\le n$.
+
+For $0<t_1<\cdots<t_n\le\varepsilon$, write $V_f(t)=\det[f(t_1),\ldots,f(t_n)]$. Factoring $f_1(t_i)$ from column $i$ and subtracting consecutive columns backwards gives
+\[
+ V_f(t)=\biggl(\prod_{i=1}^n f_1(t_i)\biggr)
+ \int_{t_1}^{t_2}\cdots\int_{t_{n-1}}^{t_n}V_g(s)\,ds,
+ \qquad g_i=\Bigl(\frac{f_{i+1}}{f_1}\Bigr)'\quad(1\le i\le n-1).
+\]
+By the Leibniz rule on Wronskians, the leading $j\times j$ Wronskian of $g$ is $W_j(g)=W_{j+1}(f)/f_1^{j+1}$. Inductively, the $D$ first-row factors appearing across the recursion are $W_1$ and $W_j W_{j-2}/W_{j-1}^2$ ($2\le j\le n$), each positive and at least $\frac{1}{16}$ times its monomial counterpart (with $f_i^{\mathrm{mon}}(t)=t^{a_i}$). Thus $V_f(t)\ge 16^{-D}V_{\mathrm{mon}}(t)>0$, and the same holds for every leading subsystem $(f_1,\ldots,f_j)$.
+
+Now $V_{\mathrm{mon}}(t)/\Delta(t)=s_\mu(t)$ is the Schur polynomial of partition $\mu=(a_n-n+1,\ldots,a_1)$. Subtracting $t_n^{l_i-l_{i+1}}$ times row $i+1$ from row $i$ ($l_i=a_{n+1-i}$) and dividing by $\Delta(t)$ gives the branching recursion $s_\mu(t)=\sum_{\mu_i\ge\nu_i\ge\mu_{i+1}}t_n^{|\mu|-|\nu|}s_\nu(t_1,\ldots,t_{n-1})$, proving that $s_\mu$ has nonnegative integer coefficients and contains every permutation of the monomial $\prod_{i=1}^n t_i^{a_i-i+1}$. By AM--GM over the $n!$ permutations and $|L(t_i)|=W_n(t_i)\le 2B_n t_i^{w_n}$,
+\[
+ V_f(t)\ge 16^{-D}\Delta(t)\prod_{i=1}^n t_i^{w_n/n}
+ \ge\frac{16^{-D}}{2B_n}\,\Delta(t)\prod_{i=1}^n|L(t_i)|^{1/n},
+\]
+which is invariant under linear changes in $\R^n$ and therefore establishes~\eqref{eq:geom-G} on $(0,\varepsilon]$.
+
+To verify injectivity on $0<t_1<\cdots<t_n\le\varepsilon$, suppose $\sum_{i=1}^n\gamma(t_i)=\sum_{i=1}^n\gamma(s_i)$ for two distinct increasing tuples. Let $h(u)=\#\{i:t_i>u\}-\#\{i:s_i>u\}$ after canceling common nodes; then $h$ vanishes outside a compact subinterval of $(0,\varepsilon]$ and has at most $n-1$ sign changes (each excursion between zero intervals consumes at least one node from each tuple). Placing one separator $u_1<\cdots<u_j$ ($j\le n-1$) in a zero interval at each sign change, the function $\psi(u)=\det[f^{(j+1)}(u_1),\ldots,f^{(j+1)}(u_j),f^{(j+1)}(u)]$ (using the leading $j+1$ coordinates) changes sign strictly at $u_1,\ldots,u_j$ by leading positivity of $V_f$, hence has constant sign against $h$. Yet integration by parts expresses $\int_0^\varepsilon\psi(u)h(u)\,du$ as a linear combination of $\sum_i(\gamma_k(t_i)-\gamma_k(s_i))=0$, a contradiction. Thus $M\le n!$ on $(0,\varepsilon]$. Compactness of $I$ provides a finite refinement into disjoint one-sided intervals, and Proposition~\ref{prop:closure} completes Theorem~\ref{thm:affine}(ii).
+\end{proof}
+
+\begin{remark}[Local vs.\ global holomorphic curves]\label{rem:holo-local}
+For any non-degenerate holomorphic curve $\gamma\colon U\to\C^n$, continuity of holomorphic divided differences gives~\eqref{eq:geom-G} locally, and Lemma~\ref{lem:powersum} gives local multiplicity $M\le n!$, yielding~\eqref{eq:poly-global} on every compact subdomain. Global uniformity fails without polynomiality: $z\mapsto(e^z,e^{2z},\ldots,e^{nz})$ on $\C$ has nonvanishing Wronskian everywhere, yet periodic translates add coherently.
+\end{remark}
+
+\subsection{Convex \texorpdfstring{$C^2$}{C2} planar graphs and holomorphic slope multiplicities}\label{subsec:convex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}(iii)]
+By reflection we may assume $\phi\in C^2(I;\R)$ is convex ($\phi''\ge0$). Let $U_+=\{u\in I:\phi''(u)>0\}$; the complement $I\setminus U_+$ carries zero affine measure $d\lambda=(\phi'')^{1/3}\,du$ and is discarded immediately (even if it contains flat intervals of positive length). On the open set $U_+$, the slope map $v=\phi'(u)$ is strictly increasing (hence injective) and locally a $C^1$-diffeomorphism by the inverse function theorem, pushing forward any Borel measure absolutely continuous with respect to $du$ to one absolutely continuous with respect to $dv$. At $n=2$, $r=3/2$, and $\alpha=(\phi'')^{1/6}$, the sum Jacobian $J=|\phi'(u_1)-\phi'(u_2)|=|v_1-v_2|$ yields the exact identity
+\[
+ \biggl(\frac{|\alpha(u_1)\alpha(u_2)|^{2r}}{J}\biggr)^{\frac{1}{r-1}}du_1\,du_2
+ =\frac{\phi''(u_1)\phi''(u_2)}{|\phi'(u_1)-\phi'(u_2)|^2}\,du_1\,du_2
+ =\frac{dv_1\,dv_2}{|v_1-v_2|^2}.
+\]
+For fixed $u_1+u_2=a$, the function $u\mapsto\phi(u)+\phi(a-u)$ has derivative $\phi'(u)-\phi'(a-u)$, which is nondecreasing and strictly monotone at regular points with $v_1\neq v_2$; hence each regular fiber has at most $M=2$ preimages. Exhausting $U_+$ by compact subsets mapped into bounded dyadic slope intervals $Q_0\subset\R$, Proposition~\ref{prop:analytic}, Lemmas~\ref{lem:selection}--\ref{lem:pair-holder} ($C_*=2\cdot2^{1/2}=2\sqrt{2}$), and Proposition~\ref{prop:closure} yield the global $(6,3/2)$ amplified estimate with an absolute constant.
+
+For the holomorphic graph $\gamma(z)=(z,\phi(z))$ on $U\subset\C$ with $d\lambda=|\phi''|^{2/3}\,dA$ ($\alpha=|\phi''|^{1/3}$), the real sum Jacobian is $J=|\phi'(z_1)-\phi'(z_2)|^2$, so on each sheet of $v=\phi'(z)$ the left-line integrand is $|\phi''(z_1)\phi''(z_2)|^2|\phi'(z_1)-\phi'(z_2)|^{-4}\,dA(z_1)\,dA(z_2)=|v_1-v_2|^{-4}\,dA(v_1)\,dA(v_2)$. Including the $M_1^2$ sheet count gives $\mathcal{H}\le M_1^2\pi$ on independent slope pairs (Lemma~\ref{lem:pair-holder}), hence $C_*=M_2 M_1\sqrt{\pi}$ in~\eqref{eq:indep-hyp}. If instead the \emph{difference} map $(z_1,z_2)\mapsto\gamma(z_1)-\gamma(z_2)$ has multiplicity at most $M_2$ (the hypothesis of Oberlin~\cite[Theorem~4]{Oberlin2005} and Bak--Ham~\cite[Theorem~1.4]{BH2014}), we replace the second factor in Proposition~\ref{prop:analytic} by the conjugate extension $\overline{E_{I_2}}$ acting on the conjugate operator $\overline{A}$ between conjugate Hilbert spaces $\overline{K},\overline{H}$ (using polar powers $\overline{U_0}|\overline{A}|^{rz}$ with real positive scalar weights $|\alpha|^{rz}$); the absolute Jacobian and boundary norms are unchanged, giving the same constant $C_*=M_2 M_1\sqrt{\pi}$.
+\end{proof}
+
+\section{Sharp endpoint for essentially distinct plates}\label{sec:plates}
+
+In this section we prove Theorem~\ref{thm:plates}, closing the critical endpoint $s=D$ of~\cite[Proposition~3.5]{CDH2} for both real ($b=1$) and complex ($b=2$) curves. Because essentially distinct families allow many translated plates to share the same direction, orthogonality fails for coincident-direction wave packets; instead we spread each plate's direction onto a ball of radius $ah$ and combine a local center-packing bound with the Selection Lemma.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plates}]
+Replacing $\nu_T$ by $|\nu_T|$, we assume $\nu_T\ge0$. Partition the compact direction domain into finitely many short charts, each contained in a slightly larger chart $U^*$ on which the tangent matrix satisfies $|\det_\R[\gamma'(u_1),\ldots,\gamma'(u_n)]|\ge c\Delta(u)^b$ (as in \S\ref{subsec:proof-varphase} by divided differences). It suffices to prove~\eqref{eq:plates} for plates whose directions lie in one chart $U\Subset U^*$. If $h=\delta^{1/(n-1)}\ge h_0$ for a small fixed threshold $h_0>0$, covering $U$ by $O(1)$ balls of radius $h_0/4$ and applying center packing gives uniformly bounded overlap and uniformly bounded plate volumes, whence~\eqref{eq:plates} follows trivially from $\ell^{s/n}\hookrightarrow\ell^s$ (as $s\ge D\ge n$). Assume therefore that $h<h_0$ is small enough that every ball $B_T=\{u\in\F:|u-t_T|<ah\}$ ($0<a<1/4$ fixed) lies in $U^*$.
+
+Define the normalized direction density $w_T=\ind_{B_T}/(\omega_b a^b h^b)$ and, for $u\in U^*$ and $v\in\R^{bn}$, the scaled frame norm
+\[
+ |v|_{u,h}=\max_{1\le j\le n}h^{j-n}\bigl|\langle v,\gamma^{(j)}(u)\rangle_\F\bigr|.
+\]
+For every $u\in B_T$, since $h<1$ and the frame $(\gamma^{(j)}(t_T))_{j=1}^n$ is uniformly invertible, we have $|v|\lesssim|v|_{t_T,h}$. Expanding $\gamma^{(j)}(u)$ by Taylor's formula around $t_T$ to order $n-j$ shows that the $k$-th term ($0\le k\le n-j$) contributes $O(h^k h^{n-j-k}|v|_{t_T,h})=O(h^{n-j}|v|_{t_T,h})$, while the remainder contributes $O(h^{n-j+1}|v|)=O(h^{n-j}|v|_{t_T,h})$. Dividing by $h^{n-j}$ and reversing the roles of $u$ and $t_T$ yields uniform equivalence $|v|_{u,h}\asymp|v|_{t_T,h}$ for all $u\in B_T$.
+
+Now fix $x\in\R^{bn}$ and $u\in U^*$. Any two distinct plates $T,T'\in\mathcal{T}$ with $u\in B_T\cap B_{T'}$ and $x\in T\cap T'$ satisfy $|t_T-t_{T'}|<2ah<h/2$, so essential distinctness forces $|x_T-x_{T'}|_{t_T,h}>1$ and hence $|x_T-x_{T'}|_{u,h}\gtrsim1$. On the other hand, $x\in T$ gives $|x-x_T|_{u,h}\lesssim|x-x_T|_{t_T,h}<1$. Thus all such centers $x_T$ lie in a ball of radius $O(1)$ in $|\cdot|_{u,h}$ and are $c$-separated in that norm; volume packing in $\R^{bn}$ limits their number to at most $C_\gamma$, yielding the pointwise packing bound
+\begin{equation}\label{eq:plate-pack}
+ \sup_{x\in\R^{bn},\,u\in U^*}\sum_{T\in\mathcal{T}}w_T(u)\ind_T(x)\le C_1 h^{-b}.
+\end{equation}
+Furthermore, for any $n$-tuple of plates $(T_1,\ldots,T_n)$ (not necessarily distinct) and distinct $u_i\in B_{T_i}$, every $x\in T_i$ satisfies $|\langle x-x_{T_i},\gamma'(u_i)\rangle_\F|\le C h^{n-1}=C\delta$ by the norm equivalence. Intersecting these $n$ first-jet slabs and changing variables via the tangent frame yields
+\begin{equation}\label{eq:slab-cap}
+ \Bigl|\bigcap_{i=1}^n T_i\Bigr|\le C_2\delta^{bn}\Delta(u)^{-b}.
+\end{equation}
+
+Put $r=r_n=(n+1)/2$, and for any measurable subset $I\subseteq U^*$ define
+\[
+ P_I(x)=\sum_{T\in\mathcal{T}}\nu_T\ind_T(x)\int_I w_T(u)\,du,
+ \qquad
+ m(I)=\sum_{T\in\mathcal{T}}\nu_T^r\int_I w_T(u)\,du.
+\]
+Note that $m$ is finite and \emph{nonatomic} (absolutely continuous with respect to Lebesgue measure on $U^*$) with total mass $m(U^*)=\norm{\nu}_{\ell^r}^r$. Let $I_1,\ldots,I_n\subseteq U^*$ be an independent $n$-tuple from Lemma~\ref{lem:selection}. Writing $\prod_{i=1}^n P_{I_i}(x)$ as a single sum-integral over $(T_1,\ldots,T_n)$ and $(u_1,\ldots,u_n)\in\prod_{i=1}^n I_i$, inserting $\Delta(u)^{b/r}\Delta(u)^{-b/r}$, and applying H\"older's inequality with exponents $(r,r')$ (noting $(b/r)r'=b/(r-1)=2b/(n-1)$) yields
+\begin{align*}
+ \prod_{i=1}^n P_{I_i}(x)^r
+ &\le\biggl(\sum_{T_1,\ldots,T_n}\int_{\prod I_i}\Delta(u)^b\prod_{i=1}^n\nu_{T_i}^r w_{T_i}(u_i)\ind_{T_i}(x)\,du\biggr)\\
+ &\quad\times\biggl(\sum_{T_1,\ldots,T_n}\int_{\prod I_i}\Delta(u)^{-\frac{2b}{n-1}}\prod_{i=1}^n w_{T_i}(u_i)\ind_{T_i}(x)\,du\biggr)^{r-1}.
+\end{align*}
+In the second factor, bounding $\sum_T w_T(u_i)\ind_T(x)\le C_1 h^{-b}$ by~\eqref{eq:plate-pack} and applying Lemma~\ref{lem:pair-holder} gives at most $(C_1^n h^{-bn}\omega_b^{n/2})^{r-1}$, uniformly in $x$. Integrating the first factor in $x$ and invoking~\eqref{eq:slab-cap} cancels $\Delta(u)^b$ completely, producing
+\[
+ \int_{\R^{bn}}\prod_{i=1}^n P_{I_i}(x)^r\,dx
+ \le C_2\bigl(C_1^n\omega_b^{n/2}\bigr)^{r-1}\delta^{bn}h^{-bn(r-1)}\prod_{i=1}^n m(I_i)
+ =C_3\delta^{bn/2}\prod_{i=1}^n m(I_i),
+\]
+since $h^{n-1}=\delta$ and $r-1=(n-1)/2$.
+
+Running the fixed-ball bootstrap of Proposition~\ref{prop:closure} with $F_I=P_I$, spatial exponent $D=nr$, multilinear power $r$ in place of $2r$, and supremum $X=\sup_{m(I)>0}\norm{P_I}_{L^D(B_x)}/m(I)^{1/r}$ (finite a priori because H\"older and~\eqref{eq:plate-pack} give $P_I(x)\lesssim (h^{-b}|I|)^{1/r'}m(I)^{1/r}$) yields $\norm{P_{U^*}}_{L^D(\R^{bn})}\lesssim\delta^{bn/(2D)}\norm{\nu}_{\ell^r}=\delta^{b/(n+1)}\norm{\nu}_{\ell^r}$, proving~\eqref{eq:plates} at $s=D$. Covering $U^*$ by $O(h^{-b})$ balls of radius $ah$ and applying~\eqref{eq:plate-pack} gives the uniform overlap bound $\norm{\sum_T\ind_T}_{L^\infty}\lesssim h^{-b}=\delta^{-b/(n-1)}$, which establishes~\eqref{eq:plates} at $s=\infty$. For $D<s<\infty$, putting $\beta=s/D>1$ and applying H\"older in $T$ gives $(\sum\nu_T\ind_T)^\beta\lesssim h^{-b(\beta-1)}\sum\nu_T^\beta\ind_T$; taking the $L^D$ norm and raising to $1/\beta$ yields exponent $\frac{1}{\beta}\frac{b}{n+1}-(1-\frac{1}{\beta})\frac{b}{n-1}=\frac{b(n^2/s-1)}{n-1}$ and $\ell^{\beta r}=\ell^{s/n}$, proving~\eqref{eq:plates}.
+
+For sharpness, a single plate has volume $\asymp\delta^{bn/2}$, ruling out the stated scale power whenever $s<D$ (since $b(n^2/s-1)/(n-1)>bn/(2s)$ for $s<D$). Conversely, a maximal $2h$-separated bush of $\asymp h^{-b}$ directions all centered at $0$ contains a common ball of radius $c\delta$, so testing unit weights gives $h^{-b}\delta^{bn/s}\lesssim\delta^{b(n^2/s-1)/(n-1)}h^{-b/r}$, forcing both the exact $\delta$-power (at $r=s/n$) and $r\le s/n$ (at that $\delta$-power).
+\end{proof}
+
+\section{Quadratic Veronese manifolds and mixed Strichartz estimates}\label{sec:veronese}
+
+In this section we prove Theorem~\ref{thm:veronese}. Recall $K=k(k+1)/2$, $d=k+K=k(k+3)/2$, $\kappa=(k+1)/2$, and the global quadratic Veronese operator $E_{k,2}$ from~\eqref{eq:veronese-op}.
+
+\begin{remark}[Odd-$k$ Jacobian obstruction]\label{rem:odd-rank}
+Unlike space curves, equidimensional multilinear Plancherel cannot directly prove Theorem~\ref{thm:veronese} for odd $k\ge3$. For $j$ nodes stacked as columns of $U\in\R^{k\times j}$, the sum map records $U\mathbf{1}$ and $UU^t$. Subtracting the mean reduces this to $BB^t$ for a $k\times(j-1)$ matrix $B$, which is invariant under the right action of $O(j-1)$; its differential therefore has a kernel of dimension at least $\binom{j-1}{2}$ (at full column rank, $B\Omega$ with $\Omega^t=-\Omega$). When $j=(k+3)/2$ (so $kj=d$), the generic rank defect is $\binom{(k+1)/2}{2}>0$ for all odd $k\ge3$ (ranks $8,17,29$ versus dimensions $9,20,35$ for $k=3,5,7$), so the Jacobian vanishes identically. Instead we cancel the exact determinant singularity via the symmetric-cone Laplace transform.
+\end{remark}
+
+\subsection{Matrix-cone analytic interpolation and \texorpdfstring{$\Sch^{4\Lambda}$}{Schatten} amplification}\label{subsec:veronese-all}
+
+\begin{proposition}[Global $m$-column quadratic matrix theorem]\label{prop:matrix-cone}
+Let $k,m\ge1$, $l=km$, $K=k(k+1)/2$, $d=l+K$, $D_*=(l+2K)/l$, $r_*=(l+2K)/(l+K)$, and $\Lambda=D_*'=1+m/(k+1)$. For $Ef(X,T)=\int_{\R^{k\times m}}e(X:\Xi+\Tr(T\Xi\Xi^t))f(\Xi)\,d\Xi$ on $(X,T)\in\R^{k\times m}\times\Sym_k(\R)$, one has the sharp global amplified bound
+\begin{equation}\label{eq:matrix-cone}
+ \norm{(E\otimes 1_H)A}_{L^{2D_*}(\R^d;\Sch^{2r_*}(K_0,H))}
+ \lesssim_{k,m}\norm{A}_{\Sch^{2r_*}(K_0,L^2(\R^{k\times m};H))}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\varepsilon>0$, put $E_\varepsilon=E e^{-\pi\varepsilon|\Xi|^2}$, $Z=\varepsilon I-iT$, and choose the branch $\log\det Z=\sum_{j=1}^k\log(\varepsilon-it_j)$ (sum of principal logarithms of the eigenvalues of $Z$, with $|\Imag\log\det Z|\le k\pi/2$). Consider the entire family of convolution kernels on $-\Lambda\le\Real z\le0$:
+\[
+ K_z^{(\varepsilon)}(X,T)
+ =e^{(z+1)^2}(\det Z)^{-\kappa(1+z)}\int_{\R^{k\times m}}e\bigl(X:\Xi+\Tr(T\Xi\Xi^t)\bigr)e^{-2\pi\varepsilon|\Xi|^2}\,d\Xi,
+\]
+where $\kappa=(k+1)/2$. At $z=-1$, $K_{-1}^{(\varepsilon)}$ is the convolution kernel of $E_\varepsilon E_\varepsilon^*$. Evaluating the Gaussian integral column by column gives
+\[
+ \int_{\R^{k\times m}}e\bigl(X:\Xi\bigr)e^{-2\pi\Tr(\Xi^t Z\Xi)}\,d\Xi
+ =2^{-l/2}(\det Z)^{-m/2}\exp\Bigl(-\frac{\pi}{2}\Tr(X^t Z^{-1}X)\Bigr).
+\]
+Since $\Real(Z^{-1})>0$, the exponential has modulus at most $1$. On $\Real z=-\Lambda$, we have $\kappa(1+z)+m/2=i\kappa\Imag z$, so the determinant powers cancel in modulus and
+\begin{equation}\label{eq:cone-left}
+ \norm{K_{-\Lambda+iy}^{(\varepsilon)}}_{L^\infty(\R^d)}
+ \le 2^{-l/2}e^{(\Lambda-1)^2-y^2+\kappa k\pi|y|/2}\le M_1(k,m)
+\end{equation}
+uniformly in $\varepsilon>0$ and $y\in\R$.
+
+On $\Real z=0$, set $a=\kappa(1+z)$, so $\Real a=\kappa>(k-1)/2$. Recall the symmetric-cone Laplace identity (proved for $Z=I$ by Cholesky decomposition $U=LL^t$ with Jacobian $2^k\prod_{j=1}^k L_{jj}^{k+1-j}$, for real $Z>0$ by congruence $U\mapsto Z^{-1/2}UZ^{-1/2}$ of Jacobian $(\det Z)^{-\kappa}$, and for $Z=\varepsilon I-iT$ by analytic continuation along $\varepsilon I-iwT$):
+\begin{equation}\label{eq:cone-laplace}
+ (\det Z)^{-a}=\Gamma_k(a)^{-1}\int_{U>0}e^{-\Tr(ZU)}(\det U)^{a-\kappa}\,dU,
+ \qquad
+ \Gamma_k(a)=\pi^{k(k-1)/4}\prod_{j=1}^k\Gamma\Bigl(a-\frac{j-1}{2}\Bigr).
+\end{equation}
+Taking the Fourier transform of $K_{iy}^{(\varepsilon)}$ in $X$ and the $K$ independent entries of $T$ (where $e^{i\Tr(TU)}$ scales diagonal frequencies by $1/(2\pi)$ and off-diagonal frequencies by $1/\pi$, while $e(\Tr(T\Xi\Xi^t))$ merely shifts the $T$-frequency), and noting $\Real(a-\kappa)=0$ and $e^{-\varepsilon\Tr U}\le1$, we obtain by Stirling's formula
+\begin{equation}\label{eq:cone-right}
+ \norm{\widehat{K_{iy}^{(\varepsilon)}}}_{L^\infty(\R^d)}
+ \le\frac{(2\pi)^K 2^{-k(k-1)/2}}{|\Gamma_k(\kappa(1+iy))|}e^{1-y^2}\le M_0(k,m)
+\end{equation}
+uniformly in $\varepsilon>0$ and $y\in\R$.
+
+We now apply the matrix-weight version of Frank--Sabin~\cite[Proposition~1]{FS2017} on $L^2(\R^d;H)$ (initially with $\dim H<\infty$). Let $W_1,W_2\colon\R^d\to\mathcal{B}(H)$ be simple compactly supported fields of nonnegative operators normalized by $\norm{W_j}_{L^{2\Lambda}(\R^d;\Sch^{4\Lambda}(H))}=1$, and consider the analytic operator family $T_z=W_1^{-z}(K_z^{(\varepsilon)}*\otimes 1_H)W_2^{-z}$ on $-\Lambda\le\Real z\le0$ (putting $W_j^{-z}=0$ on $\ker W_j$). On $\Real z=0$, $\norm{W_j^{-iy}(x)}_{\op}\le1$, so~\eqref{eq:cone-right} gives $\norm{T_{iy}}_{\op}\le M_0$. On $\Real z=-\Lambda$, the integral kernel of $T_{-\Lambda+iy}$ is $K_{-\Lambda+iy}^{(\varepsilon)}(x-y)W_1(x)^{\Lambda-iy}W_2(y)^{\Lambda-iy}$, whose Hilbert--Schmidt norm on $H$ satisfies (by Schatten H\"older $\frac{1}{2}=\frac{1}{4}+\frac{1}{4}$)
+\begin{align*}
+ \norm{W_1(x)^{\Lambda-iy}W_2(y)^{\Lambda-iy}}_{\Sch^2(H)}
+ &\le\norm{W_1(x)^\Lambda}_{\Sch^4(H)}\norm{W_2(y)^\Lambda}_{\Sch^4(H)}\\
+ &=\norm{W_1(x)}_{\Sch^{4\Lambda}(H)}^\Lambda\norm{W_2(y)}_{\Sch^{4\Lambda}(H)}^\Lambda.
+\end{align*}
+Squaring, integrating over $(x,y)\in\R^d\times\R^d$, and applying~\eqref{eq:cone-left} yields $\norm{T_{-\Lambda+iy}}_{\Sch^2(L^2(\R^d;H))}\le M_1$. Complex interpolation at $z=-1$ (as in~\cite[Proposition~1]{FS2017}) yields
+\begin{equation}\label{eq:matrix-weight-FS}
+ \norm{W_1(E_\varepsilon E_\varepsilon^*\otimes 1_H)W_2}_{\Sch^{2\Lambda}(L^2(\R^d;H))}
+ \le M_0^{1-1/\Lambda}M_1^{1/\Lambda}\norm{W_1}_{L^{2\Lambda}(\Sch^{4\Lambda})}\norm{W_2}_{L^{2\Lambda}(\Sch^{4\Lambda})}.
+\end{equation}
+Notice that $D_*'=\Lambda$ and $r_*'=2\Lambda$. Setting $W_1=W_2=V^{1/2}$ for any simple nonnegative $V\in L^{\Lambda}(\R^d;\Sch^{2\Lambda}(H))$ (so $\norm{W_j}_{L^{2\Lambda}(\Sch^{4\Lambda})}^2=\norm{V}_{L^\Lambda(\Sch^{2\Lambda})}$) and testing $B_\varepsilon(x)=(E_\varepsilon(x)\otimes 1_H)A$ against $V$ gives
+\begin{align*}
+ \int_{\R^d}\Tr_H\bigl(V(x)B_\varepsilon(x)B_\varepsilon(x)^*\bigr)\,dx
+ &=\Tr\bigl[(E_\varepsilon^*\otimes 1_H)V(E_\varepsilon\otimes 1_H)\,AA^*\bigr]\\
+ &\le\norm{V^{1/2}(E_\varepsilon E_\varepsilon^*\otimes 1_H)V^{1/2}}_{\Sch^{2\Lambda}}\norm{AA^*}_{\Sch^{r_*}}\\
+ &\le M_0^{1-1/\Lambda}M_1^{1/\Lambda}\norm{V}_{L^\Lambda(\Sch^{2\Lambda})}\norm{A}_{\Sch^{2r_*}}^2.
+\end{align*}
+Dualizing over $V$ gives $\norm{B_\varepsilon}_{L^{2D_*}(\Sch^{2r_*})}\le C_{k,m}\norm{A}_{\Sch^{2r_*}}$ uniformly in $\varepsilon>0$. Letting $\varepsilon\downarrow0$ via Fatou's lemma on compactly supported finite-rank $A$ and extending by density proves~\eqref{eq:matrix-cone}. Sharpness follows from a frequency cube of side $\delta$ (dual volume $\delta^{-l-2K}$, forcing $D_*=(l+2K)/l$ globally by two-sided dilations) and $L^l$ disjoint cells of side $1/L$ in a unit cube (forcing $r\le lD_*/(l+K)=r_*$).
+\end{proof}
+
+\subsection{Determinant fractional integration on \texorpdfstring{$\Sym_k(\R)$}{Sym\_k(R)}}\label{subsec:det-hls}
+
+To access the mixed-norm range $s>k+2$ of Theorem~\ref{thm:veronese}(ii), we need fractional integration against $|\det T|^{-\gamma}$ on $\Sym_k(\R)$. Because $|\det T|^{-\gamma}$ is singular along the smooth codimension-one hypersurface of rank-$(k-1)$ matrices, radial weak-Young inequalities do not apply.
+
+\begin{proposition}[Determinant Hardy--Littlewood--Sobolev]\label{prop:det-hls}
+Let $k\ge1$, $0<\gamma<1$, and $v=(k+1)/\gamma$. Then convolution with $|\det|^{-\gamma}$ on $\Sym_k(\R)$ satisfies
+\begin{equation}\label{eq:det-hls}
+ \norm{|\det|^{-\gamma}*f}_{L^v(\Sym_k(\R))}
+ \le C_{k,\gamma}\norm{f}_{L^{v'}(\Sym_k(\R))}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\Real z<1$, the function $D_z(T)=|\det T|^{-z}$ is locally integrable on $\Sym_k(\R)$ (by orthogonal diagonalization $T=O\operatorname{diag}(t)O^t$, whose eigenvalue Jacobian is proportional to $\prod_{i<j}|t_i-t_j|$). Let $\partial$ be the symmetric gradient ($\partial_{ii}=\partial/\partial T_{ii}$, $\partial_{ij}=\frac{1}{2}\partial/\partial T_{ij}$ for $i\neq j$) and set $P=\det(\partial)$. Applying $P$ to the cone Laplace identity~\eqref{eq:cone-laplace} at real $Z>0$ and continuing rationally in the matrix entries yields Cayley's identity $P(\det T)^a=b(a)(\det T)^{a-1}$ with $b(a)=\prod_{j=0}^{k-1}(a+j/2)$. Applying $P$ twice removes the sign change across $\det T=0$, giving the distributional identity $P^2 D_{z-2}=b(2-z)b(1-z)D_z$ (justified directly for $\Real z<-2k$ by classical differentiability of $|t|^{-z}$ and extended meromorphically). Fix an integer $J$ with $2J>\kappa+1$ ($\kappa=(k+1)/2$) and multiply by the pole-cancellation polynomial
+\[
+ p(z)=\prod_{j=0}^{J-1}b(2+2j-z)\,b(1+2j-z).
+\]
+Then $p(z)D_z$ is an entire $\mathcal{S}'(\Sym_k)$-valued family with polynomial vertical growth on $0\le\Real z\le\kappa$, and $p(\gamma)>0$ for all $0<\gamma<1$ since every factor $a+m/2$ is strictly positive.
+
+We verify that on $\Real z=\kappa$, the Fourier transform $u_z=\widehat{p(z)D_z}$ (with respect to the trace pairing) is a bounded multiplier of polynomial vertical growth, with \emph{no} hidden distribution supported on the singular locus $\{\det Y=0\}$. Under congruence $Y\mapsto CYC^t$ ($C\in GL_k(\R)$), $u_z$ pulls back with character $|\det C|^{2z-k-1}=|\det C|^{2i\Imag z}$ (by the congruence Jacobian $|\det C|^{k+1}$ and analytic continuation). On each open signature orbit of $\det Y\neq0$, dividing $u_z$ by the smooth homogeneous character $|\det Y|^{z-\kappa}$ yields a $GL_k(\R)$-invariant distribution, which is therefore constant on each orbit; pairing against fixed interior test bumps shows these orbit constants grow at most polynomially in $\Imag z$. Subtracting the resulting bounded function leaves a distribution $w$ supported on $\{\det Y=0\}$ with the same unimodular congruence character $|\det C|^{2i\Imag z}$. Suppose $w\neq0$ and let $r<k$ be the largest rank occurring in $\supp w$. Near a point of rank $r$, pass to block coordinates with nonsingular $r\times r$ top-left block $A$, off-diagonal block $B$, and Schur complement $Q=C_0-B^tA^{-1}B\in\Sym_{k-r}(\R)$. Unipotent congruences shift $B\mapsto B+AH$ while fixing $(A,Q)$, so $w$ is constant in $B$ and supported on $\{Q=0\}$. On the other hand, congruence by $\operatorname{diag}(I_r,cI_{k-r})$ ($c>0$) scales $(B,Q)\mapsto(cB,c^2Q)$: any nonzero normal derivative of order $j\ge0$ of $\delta(Q)$ scales by $c^{-2(\dim\Sym_{k-r}+j)}\neq1$, contradicting the unimodular character $|\det C|^{2i\Imag z}$ (including $r=0$). Hence $w\equiv0$, proving $\norm{\widehat{p(\kappa+iy)D_{\kappa+iy}}}_{L^\infty}\lesssim(1+|y|)^N$.
+
+On $\Real z=0$, $p(iy)D_{iy}$ is bounded in $L^\infty$ with polynomial growth in $|y|$. Damping the strip with $e^{z^2}$, smoothing by a compact approximate identity, applying Stein complex interpolation between $L^1\to L^\infty$ ($\Real z=0$) and $L^2\to L^2$ ($\Real z=\kappa$) at $\theta=\gamma/\kappa$, and removing the smoothing on smooth compact tests proves~\eqref{eq:det-hls}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:veronese}(ii): mixed norms and terminal failure}\label{subsec:mixed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:veronese}(ii)]
+Part~(i) is Proposition~\ref{prop:matrix-cone} ($m=1$ for~\eqref{eq:veronese-diag}, and Bessel interpolation on compact patches). For part~(ii), necessity of $k/s+2K/p=k$ (i.e.\ $1/p=(1-1/s)/(k+1)$) and $k/r\ge k/s+K/p$ (i.e.\ $r\le 2s/(s+1)$) follows from two-sided dilations $(X,T)\mapsto(\delta^{-1}X,\delta^{-2}T)$ and $L^k$ disjoint frequency cells of side $1/L$ in $[0,1]^k$.
+
+\emph{Range $1\le s\le k+2$.} At $s=1$ ($p=\infty$), spatial Plancherel gives $\norm{\sum\nu_j|E_{k,2}g_j|^2}_{L^\infty_T L^1_X}=\sum|\nu_j|=\norm{\nu}_{\ell^1}$ ($r=1$). At $s=k+2$ ($p=k+2$), part~(i) gives $r=2(k+2)/(k+3)=2s/(s+1)$. Interpolating the linear map $\nu\mapsto\sum\nu_j|E_{k,2}g_j|^2$ between $(s,p,r)=(1,\infty,1)$ and $(k+2,k+2,2(k+2)/(k+3))$ yields~\eqref{eq:veronese-mixed} at $r=2s/(s+1)$ for all $1\le s\le k+2$.
+
+\emph{Range $k+2<s<\infty$.} Set $\lambda=s'\in(1,\frac{k+2}{k+1})$ and $\gamma=1-(k+1)(\lambda-1)\in(0,1)$. Note that $r=\frac{2s}{s+1}$ satisfies $r'=2\lambda$, while $v=(k+1)/\gamma$ satisfies $1/v'=1-\gamma/(k+1)=\lambda-1/(k+1)=\lambda/p'$, i.e.\ $\lambda v'=p'$. Retain the exact analytic family $K_z^{(\varepsilon)}$ from Proposition~\ref{prop:matrix-cone} ($m=1$), now on the narrower strip $-\lambda\le\Real z\le0$. On $\Real z=0$,~\eqref{eq:cone-right} is unchanged. On $\Real z=-\lambda$, since $|\det(\varepsilon I-iT)|\ge|\det T|$ and $2\kappa(\lambda-1)+1=1-\gamma$, we have
+\[
+ |K_{-\lambda+iy}^{(\varepsilon)}(X,T)|^2\le C_k e^{C_k|y|}|\det T|^{-\gamma}
+\]
+uniformly in $\varepsilon>0$ and $X\in\R^k$. Weighting by simple nonnegative scalar weights $W_1,W_2$ (normalized in $L_T^{2p'}L_X^{2s'}$), integrating out $X_1,X_2$ in the squared Hilbert--Schmidt norm produces $f_j(T)=\norm{W_j(\cdot,T)}_{L_X^{2\lambda}}^{2\lambda}$, which satisfy $\norm{f_j}_{L_T^{v'}}=\norm{W_j}_{L_T^{2p'}L_X^{2\lambda}}^{2\lambda}=1$ since $\lambda v'=p'$. Applying Proposition~\ref{prop:det-hls} yields
+\[
+ \norm{W_1^{-z}(K_z^{(\varepsilon)}*)W_2^{-z}}_{\Sch^2}^2
+ \lesssim\iint_{\Sym_k^2}|\det(T-S)|^{-\gamma}f_1(T)f_2(S)\,dT\,dS
+ \lesssim\norm{f_1}_{L_T^{v'}}\norm{f_2}_{L_T^{v'}}=1.
+\]
+Complex interpolation at $z=-1$ gives $\norm{W_1 E_\varepsilon E_\varepsilon^* W_2}_{\Sch^{2\lambda}}\lesssim\norm{W_1}_{L_T^{2p'}L_X^{2s'}}\norm{W_2}_{L_T^{2p'}L_X^{2s'}}$, and duality + $\varepsilon\downarrow0$ establish~\eqref{eq:veronese-mixed} at $r=2s/(s+1)$ (the same $\Sch^{4\lambda}$ matrix-weight argument of Proposition~\ref{prop:matrix-cone} also yields Schatten amplification).
+
+\emph{Terminal sufficiency ($s=\infty$, $p=k+1$, $1\le r<2$).} Work directly with the regularized kernel $K_{-1}^{(\varepsilon)}$, which obeys $|K_{-1}^{(\varepsilon)}(X,T)|\le 2^{-k/2}|\det T|^{-1/2}$ almost everywhere. Factor a weight as $W_j(X,T)=w_j(T)V_j(X,T)$ with $\norm{V_j(\cdot,T)}_{L_X^2}=1$ on nonzero slices and $\norm{w_j}_{L_T^{u_*}}=1$, where $u_*=2p'=2(k+1)/k$. Fix $0<\beta<1/2<\alpha<1$ and consider the analytic operator family with kernel $K_{-1}^{(\varepsilon)}(X,T)|\det T|^{1/2-z}$ weighted by $w_j(T)^{u_*(1/2-z/(k+1))}V_j(X,T)$ on $\beta\le\Real z\le\alpha$. On $\Real z=\beta$, the squared kernel is bounded by $C|\det T|^{-2\beta}$, and Proposition~\ref{prop:det-hls} at $2\beta\in(0,1)$ bounds the Hilbert--Schmidt norm by $C\norm{w_1}_{u_\beta}^{u_*/u_\beta}\norm{w_2}_{u_\beta}^{u_*/u_\beta}$ with $1/u_\beta=(1-2\beta/(k+1))/2=1/2-\beta/(k+1)$. On $\Real z=\alpha$, Cauchy--Schwarz in $X$ on each side of the pairing and Proposition~\ref{prop:det-hls} at $\alpha\in(0,1)$ bound the operator norm using $1/u_\alpha=1/2-\alpha/(k+1)$ (both inverse weight exponents lie on the exact same affine line $z\mapsto 1/2-z/(k+1)$). Interpolating at $z=1/2$ yields the $\Sch^{2(\alpha-\beta)/(\alpha-1/2)}$ bound with $L_T^{2p'}L_X^2$ weights; since $2(\alpha-\beta)/(\alpha-1/2)$ approaches $2$ from above as $\beta\to0$ and $\alpha\to1$, duality against the norming class $L_T^{p'}L_X^1$ establishes~\eqref{eq:veronese-mixed} for every $1\le r<2$.
+
+\emph{Terminal failure at $(s,p,r)=(\infty,k+1,2)$.} Suppose~\eqref{eq:veronese-mixed} held at $r=2$. By duality, a fixed smooth compact weight $W(X,T)=\phi_1(X)\phi_2(T)$ positive near $0$ would give a uniform Hilbert--Schmidt bound for $W E_\varepsilon E_\varepsilon^* W$ (since Gaussian precomposition is contractive). Yet as $\varepsilon\downarrow0$, $|K_{-1}^{(\varepsilon)}(X,T)|^2\to 2^{-k}|\det T|^{-1}$ almost everywhere, independently of $X$. Fatou's lemma would force $|\det T|^{-1}$ to be locally integrable near a rank-$(k-1)$ symmetric matrix arbitrarily close to $0$---a contradiction, since $\det T$ is a smooth coordinate with nonvanishing gradient at every rank-$(k-1)$ matrix.
+\end{proof}
+
+\begin{remark}[Complex and split parabolas]\label{rem:other-mixed}
+The identical mixed-norm characterization ($1\le r\le 2s/(s+1)$ for $s<\infty$, $1\le r<2$ for $s=\infty$ with failure at $r=2$) holds for the complex parabola $Q(u)=(u_1^2-u_2^2,2u_1u_2)$ with $T\in\R^2$ and $1/p=(1-1/s)/2$ (replacing $|\det T|$ by $|T|^2$, using the radial Riesz family $\mathcal{F}_x K_z(\xi,T)=e(T\cdot Q(\xi))|T|^{-2-2z}/\Gamma(-z)$ and ordinary 2D HLS), and for the split parabola $(u_1^2,u_2^2)$ with $T\in\R^2$ and $1/p=(1-1/s)/2$ (replacing $\det T$ by $T_1T_2$ and using tensorized 1D HLS).
+\end{remark}
+
+\section{Two-surfaces in \texorpdfstring{$\R^4$}{R4} and the infinite smooth transition family}\label{sec:r4}
+
+\subsection{Rank-two quadratic normal forms and variable-phase elliptic surfaces}\label{subsec:r4-quad}
+
+For a quadratic graph $(u,v,F_1(u,v),F_2(u,v))$ with linearly independent quadratic forms $F_1,F_2\in\Sym_2(\R)$, the trace annihilator of $\operatorname{span}(F_1,F_2)$ is a nonzero symmetric $2\times2$ matrix up to scaling, classified under congruence into definite, indefinite, or rank-one representatives $I$, $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $\operatorname{diag}(0,1)$. Passing to their orthogonal planes yields the three normal forms in Table~\ref{tab:r4}, whose compact ranges prove the first assertion of Theorem~\ref{thm:r4}(i):
+\begin{itemize}
+\item \emph{Elliptic $(u^2-v^2,2uv)$:} this is the complex parabola $\Gamma(z)=(z,z^2)$ of Theorem~\ref{thm:affine}(i) ($n=2,b=2$), giving the sharp global and compact $(6,3/2)$ range.
+\item \emph{Split $(u^2,v^2)$:} applying Corollary~\ref{cor:tensor} to the tensor product of two planar parabolas (at $(6,3/2)$) yields the sharp global and compact $(6,3/2)$ bound for arbitrary (possibly entangled) orthonormal systems.
+\item \emph{Parabolic $(u^2,uv)$:} on a bounded patch $|v|\le C$, the two-node sum Jacobian is $J=2(u-u')^2$. Given $u+u'$ and $u^2+(u')^2$, the unordered pair $\{u,u'\}$ is determined; whenever $u\neq u'$, the linear system $v+v'$ and $uv+u'v'$ determines $(v,v')$ uniquely, so $M\le2$. Applying Propositions~\ref{prop:analytic} and~\ref{prop:closure} at $n=2$, $r=2$ ($q=8$) with 1D selection in $u$ alone (Lemma~\ref{lem:selection}, $b=1$) gives $\mathcal{H}=\frac{1}{2}\iint_{I_1\times I_2}|u-u'|^{-2}\,du\,dv\,du'\,dv'\le 4C^2$ on independent pairs, establishing $(8,2)$ (and $q\ge8$, $r\le q/4$ by Bessel). Sharpness follows from a $\delta\times1$ strip (dual volume $\delta^{-4}$, forcing $q\ge8$) and $L^2$ cells (forcing $r\le q/4$). Notice that the affine discriminant density $|\mathcal{D}|^{1/6}\,du\,dv$ (where $\mathcal{D}$ is the binary discriminant of $\det D^2(aF_1+bF_2)$) vanishes identically on $(u^2,uv)$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Normal form $F(u,v)$ & Pencil det $\det D^2(aF_1+bF_2)$ & Two-node Jacobian $J$ & Sharp compact range \\
+\midrule
+$(u^2-v^2,\,2uv)$ & $-4(a^2+b^2)$ & $4(h^2+l^2)$ & $q\ge6,\; 1\le r\le q/4$ \\
+$(u^2,\,v^2)$ & $4ab$ & $4|hl|$ & $q\ge6,\; 1\le r\le q/4$ \\
+$(u^2,\,uv)$ & $-b^2$ & $2h^2$ & $q\ge8,\; 1\le r\le q/4$ \\
+\bottomrule
+\end{tabular}
+\caption{The three rank-two quadratic normal forms in $\R^4$ ($(h,l)=(u-u',v-v')$).}\label{tab:r4}
+\end{table}
+
+We next prove part~(i)(a) of Theorem~\ref{thm:r4} (general variable-coefficient elliptic phases in $\R^4$, including non-holomorphic perturbations).
+
+\begin{proposition}[Variable-coefficient elliptic phases in $\R^4$]\label{prop:r4-elliptic}
+Let $X\subset\R^4$, $U\subset\R^2$ be open, $a\in C_c^\infty(X\times U)$, and $\phi\in C^\infty(X\times U;\R)$. Suppose that at every $(x,t)\in\supp a$, $G_x(t)=\nabla_x\phi(x,t)$ is an immersion whose normal second differential is an elliptic pencil (equivalently, in linear coordinates where $DG_x=(I_2,0)^t$, the lower Hessian $B=D^2F_x$ satisfies $|B[h,v]|\ge\kappa|h||v|$ for all $h,v\in\R^2$). Then $T_\lambda g(x)=\int e(\lambda\phi(x,t))a(x,t)g(t)\,dt$ obeys $\norm{(T_\lambda\otimes 1_H)A}_{L^q(\R^4;\Sch^{q/2})}\lesssim\lambda^{-4/q}\norm{A}_{\Sch^{q/2}}$ for all $q\in[6,\infty]$, sharp whenever $a\not\equiv0$.
+\end{proposition}
+
+\begin{proof}
+Localize to a small product box $B_X\times B_U$ centered at $(x_0,0)$. Choose \emph{fixed} linear coordinates on $\R^4$ and a fixed parameter chart so that at $(x_0,0)$, $DG_{x_0}(0)=(I_2,0)^t$, and let $B=D^2F_{x_0}(0)$ be the lower quadratic differential there, with $|B[h,v]|\ge\kappa|h||v|$. Write $m=(u+v)/2$ and $h=(u-v)/2$, and introduce the \emph{fixed model} symmetric coordinates
+\[
+ y=\Psi_{\mathrm{mod}}(u,v)=\bigl(2m,\; B[m,m]+B[h,h]\bigr)\in\R^4.
+\]
+The model map has real Jacobian $J_{\mathrm{mod}}=|\det_\R D\Psi_{\mathrm{mod}}|\asymp|h|^2\asymp|u-v|^2$ and multiplicity at most $2$ (for fixed $m$, $h\mapsto B[h,h]$ has $B[h,h]-B[k,k]=B[h+k,h-k]$, so choosing signs with $h\cdot k\ge0$ gives $|B[h,h]-B[k,k]|\ge\kappa\max(|h|,|k|)|h-k|$). Hence for any two pairs $(m,h),(m',k)$ with $h\cdot k\ge0$ and $R=\max(|h|,|k|)$,
+\[
+ |y-y'|\asymp|m-m'|+R|h-k|.
+\]
+For any smooth field $F$ on the box, the two-node sum $F(m+h)+F(m-h)$ has $m$-derivative bounded by $2\norm{DF}_\infty$ and $h$-derivative bounded by $2\norm{D^2F}_\infty|h|$ (since $DF(m+h)-DF(m-h)=O(\norm{D^2F}_\infty|h|)$). Comparing the lower two components of $G_x$ with $\frac{1}{2}B[t,t]$ on a sufficiently small box makes their first and second derivative errors $O(\varepsilon)$, so the upper components of $G_x(u)+G_x(v)-(G_x(u')+G_x(v'))$ equal $2(m-m')+O(\varepsilon|m-m'|+CR|h-k|)$ while the lower components control $R|h-k|$ up to $O(\varepsilon|m-m'|)$ (as $B[m,m]-B[m',m']=O(\varepsilon|m-m'|)$ on a small box). Absorbing $\varepsilon$ gives $|\nabla_x(S(x,y)-S(x,y'))|\ge c|y-y'|$ and $|\partial_x^\alpha(S(x,y)-S(x,y'))|\le C_\alpha|y-y'|$ for all $1\le|\alpha|\le6$ on the model image, where $S(x,y)=\phi(x,u)+\phi(x,v)$ and $b_a(x,y)=a(x,u)a(x,v)$ descend cleanly since model fibers are permutations.
+
+Applying the $x$-only integration by parts and Schur's test of \S\ref{subsec:proof-varphase} gives squared $L^2$-norm $O(\lambda^{-4})$. Running Proposition~\ref{prop:analytic} at $n=2$, $b=2$, $r=3/2$ with kernel $e(\lambda S)\,b_a(x,y)\,J_{\mathrm{mod}}^{3z/2-1}$ (left singularity $|u-v|^{-4}$, right modulus $J_{\mathrm{mod}}^{1/2}$) together with Lemmas~\ref{lem:selection}--\ref{lem:pair-holder} and Proposition~\ref{prop:closure} yields $\lambda^{-2/3}$ on rows at $q=6$, and Bessel interpolation completes $q\in[6,\infty]$. Normalized squares of side $h=\lambda^{-1/4}$ (dual volume $\lambda^{-4}h^{-6}$) and $\asymp\lambda^2$ cells of side $c/\lambda$ prove sharpness.
+\end{proof}
+
+\subsection{Smooth hyperbolic graphs under cubic non-degeneracy}\label{subsec:r4-hyp}
+
+We now prove part~(i)(b) of Theorem~\ref{thm:r4}.
+
+\begin{proposition}[Smooth hyperbolic two-surfaces in $\R^4$]\label{prop:r4-hyp}
+Let $F\in C^\infty(U;\R^2)$ ($0\in U\subset\R^2$) have independent second forms at $0$, such that $\det D^2(\theta\cdot F)(0)=0$ has two distinct real projective roots $\theta_1,\theta_2$, and for each $i=1,2$,
+\begin{equation}\label{eq:cubic-nondeg}
+ D^3(\theta_i\cdot F)(0)[v_i,v_i,v_i]\neq0
+ \qquad\text{on a nonzero null vector }v_i\in\ker D^2(\theta_i\cdot F)(0).
+\end{equation}
+Then on a sufficiently small neighborhood of $0$, the graph $(u,F(u))$ satisfies the sharp $(6,3/2)$ amplified estimate, uniformly under small $C^4$ perturbations preserving~\eqref{eq:cubic-nondeg}.
+\end{proposition}
+
+\begin{proof}
+By simple-root smoothness, on a small neighborhood of $0$ we factor $\det D^2(T\cdot F)(u)=L_1(u,T)L_2(u,T)$ into two linearly independent smooth linear forms in $T\in\R^2$. Let $b\in C_c^\infty$ be the square of a cutoff equal to $1$ on our patch, and consider on $-3/2\le\Real z\le0$ the analytic family of convolution kernels whose partial spatial Fourier transform in $(X,T)\in\R^2\times\R^2$ is
+\begin{equation}\label{eq:hyp-family}
+ \mathcal{F}_X K_z(u,T)=b(u)e\bigl(T\cdot F(u)\bigr)\prod_{i=1}^2\bigl(0^+-iL_i(u,T)\bigr)^{-(1+z)},
+\end{equation}
+where $(0^+-i\tau)^{-(1+z)}$ is the Fourier--Laplace boundary value of $\ind_{\rho>0}\rho^z/\Gamma(1+z)$ (continued to $\Real z>-2$ by one integration by parts, equal to $1$ at $z=-1$). Since $T\mapsto(L_1,L_2)$ has uniformly bounded inverse Jacobian for each $u$, on $\Real z=0$ the full Fourier multiplier norm is $O(e^{C|\Imag z|}(1+|\Imag z|)^C)$. At $z=-3/2+i\tau$, writing $T=\lambda\theta$ ($\lambda=|T|\ge1$, $|\theta|=1$), the two linear factors contribute $\lambda$, so bounding $\norm{K_{-3/2+i\tau}}_{L^\infty}$ reduces to showing
+\begin{equation}\label{eq:hyp-osc}
+ \biggl|\int_{\R^2}e\bigl(\lambda(\theta\cdot F(u)+\xi\cdot u)\bigr)
+ b(u)\bigl|\det D^2(\theta\cdot F)(u)\bigr|^{1/2-i\tau}c_\tau(u,\theta)\,du\biggr|
+ \lesssim e^{C|\tau|}(1+|\tau|)^C\lambda^{-1}
+\end{equation}
+uniformly in $\xi\in\R^2$, $|\theta|=1$, and $\lambda\ge1$, where $c_\tau$ is constant on each sign region with $|c_\tau|\le e^{C|\tau|}$.
+
+Away from the singular directions $\theta_1,\theta_2$, non-degenerate 2D stationary phase gives~\eqref{eq:hyp-osc} immediately. Near a singular direction (say $\theta_1$), rotate parameters to $(w,v)$ so that $P=\theta\cdot F+\xi\cdot u$ has $|P_{ww}|\gtrsim1$ and the $v$-axis is the null direction $v_1$ at $(0,\theta_1)$. Shrinking the support of $b$ inside a fixed larger monotonicity box, either $|P_w|\gtrsim1$ everywhere on $\supp b$---in which case one integration by parts in $w$ gives $O(\lambda^{-1})$ because $d(w,v)=\det D^2(\theta\cdot F)$ has $|d_v|\gtrsim1$ by~\eqref{eq:cubic-nondeg}, making $\partial_w(|d|^{1/2-i\tau})$ integrable---or $P_w=0$ defines a smooth curve $w=w_*(v)$ on a slightly enlarged interval. In the latter case, the one-variable Morse lemma puts $P(w,v)=g(v)\pm y^2$, where $g''(v)=d(w_*(v),v)/P_{ww}(w_*(v),v)$ satisfies $|g'''|\gtrsim1$ by~\eqref{eq:cubic-nondeg}. Writing the transformed amplitude (including the Morse Jacobian) as $B(y,v)=\tilde{b}(y,v)|d(y,v)|^{1/2-i\tau}c_\tau$, split $B(y,v)=\chi(y)B(0,v)+R_e(y,v)+R_o(y,v)$, where $\chi\in C_c^\infty$ equals $1$ near $0$, and $R_e,R_o$ are the even and odd parts of $B(y,v)-\chi(y)B(0,v)$ in $y$.
+
+The odd part $R_o$ integrates to $0$ against the even factor $e(\pm\lambda y^2)$. For the even part $R_e$ on $|y|\le y_0$ (where $\chi(y)=1$), notice that $|d_v(y,v)|\gtrsim1$ for small $y$ (since $w_*'(0)=0$). On the strip $|d(0,v)|\le C|y|$ of length $O(|y|)$, we have $|R_e(y,v)|\lesssim|y|^{1/2}$ and $|\partial_y R_e(y,v)|\lesssim(1+|\tau|)(|d(y,v)|^{-1/2}+|d(-y,v)|^{-1/2})$, integrating in $v$ to $O_\tau(|y|^{3/2})$ and $O_\tau(|y|^{1/2})$, respectively. On $|d(0,v)|>C|y|$, symmetric Taylor expansion in $y$ yields $|R_e(y,v)|\lesssim_\tau y^2|d(0,v)|^{-3/2}$ and $|\partial_y R_e(y,v)|\lesssim_\tau |y|\,|d(0,v)|^{-3/2}$, which again integrate in $v$ to $O_\tau(|y|^{3/2})$ and $O_\tau(|y|^{1/2})$. Hence
+\[
+ \norm{R_e(y,\cdot)}_{L^1_v}\lesssim_\tau |y|^{3/2},
+ \qquad
+ \norm{\partial_y R_e(y,\cdot)}_{L^1_v}\lesssim_\tau |y|^{1/2}
+ \qquad(|y|\le y_0).
+\]
+Integrating $R_e$ against $e(\pm\lambda y^2)$ trivially on $|y|\le\lambda^{-1/2}$ costs $O_\tau(\lambda^{-5/4})$; on $\lambda^{-1/2}\le|y|\le y_0$, one integration by parts in $y$ gives boundary cost $O_\tau(\lambda^{-5/4})$ and bulk cost $O_\tau(\lambda^{-1}\int_0^{y_0}y^{-1/2}\,dy)=O_\tau(\lambda^{-1})$; and on $|y|\ge y_0$, one integration by parts costs $O_\tau(\lambda^{-1})$.
+
+For the product term $\chi(y)B(0,v)$, the $y$-integral is $O(\lambda^{-1/2})$. In $v$, decompose dyadically by $\rho\sim|g''(v)|$ on each side of the unique zero $v_0$ of $g''$ (on a slightly enlarged interval if needed): each scale has length $O(\rho)$ and amplitude variation $O_\tau(\rho^{1/2})$. Scales $\rho\le\lambda^{-1/3}$ sum trivially to $O_\tau(\lambda^{-1/2})$. Above $\lambda^{-1/3}$, at most $O(1)$ scales have $\rho^2\asymp|g'(v_0)|$, where second-derivative van der Corput gives $O_\tau(\rho^{1/2}(\lambda\rho)^{-1/2})=O_\tau(\lambda^{-1/2})$; on all remaining scales $|g'|\gtrsim\rho^2$, so first-derivative integration by parts gives $O_\tau(\lambda^{-1}\rho^{-3/2})$, summing geometrically to $O_\tau(\lambda^{-1/2})$. Multiplying the $y$ and $v$ bounds proves~\eqref{eq:hyp-osc}. Smoothing~\eqref{eq:hyp-family} with a compact approximate identity and applying the $\Sch^{4\Lambda}$ matrix-weight interpolation of Proposition~\ref{prop:matrix-cone} ($\Lambda=3/2$, $\Sch^3$ weights, $q=6$, $r=3/2$) completes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:hyp-stop}
+Condition~\eqref{eq:cubic-nondeg} is essential for the damped estimate~\eqref{eq:hyp-osc}: the phase $(w-v^2)^2$ has determinant $-8(w-v^2)$, for which the left-hand side of~\eqref{eq:hyp-osc} at $\xi=0,\tau=0$ is $\asymp\lambda^{-3/4}\gg\lambda^{-1}$ (even though the graph $(u,v,(u-v^2)^2,v^2)$ is shear-equivalent to the split quadratic $(u^2,v^2)$).
+\end{remark}
+
+\subsection{The infinite transition family \texorpdfstring{$(u,v,u^2\pm v^m,uv)$}{(u,v,u2 +/- vm,uv)} and smooth \texorpdfstring{$m=3$}{m=3} threshold}\label{subsec:r4-trans}
+
+We now prove Theorem~\ref{thm:r4}(ii). Fix $m\ge3$, put $a=1+m/2$, $B=2m+2$, and set
+\[
+ s_m=\frac{B}{a}=4-\frac{4}{m+2},\qquad q_m=2s_m=8-\frac{8}{m+2},\qquad r_m=\frac{q_m}{4}=2-\frac{2}{m+2},
+\]
+so that $q_m=4r_m\in(6,8)$ and $m/(r_m-1)=2a$. Notice that an anisotropic cap of widths $(h^{m/2},h)$ around $(0,0)$ has area $h^a$ and dual box widths $(h^{-m/2},h^{-1},h^{-m},h^{-m/2-1})$ of volume $h^{-B}$, forcing $q\ge 2B/a=q_m$ (with global equality for $F_m^\pm$ by two-sided scaling), while $L^2$ cells force $r\le q/4$. The exact same cap test works at a smooth double-root point with $D^3(\theta_0\cdot F)[v_0,v_0,v_0]\neq0$ (after subtracting affine terms and normalizing the quadratic pair to $(u^2,uv)$, smooth remainders on widths $(h^{3/2},h)$ are $O(h^3)$ in the first normal and $O(h^{5/2})$ in the second, giving $m=3$).
+
+\begin{proposition}[Unit-annulus estimate with terminal-cell stopping]\label{prop:r4-annulus}
+For every $q\in(6,8)$ and $r=q/4$, the extension operator on the dyadic band $h\le|t|\le 2h$ satisfies the amplified row bound
+\begin{equation}\label{eq:annulus-row}
+ \norm{(E_{\{h\le|t|\le2h\}}\otimes 1_H)A}_{L^q(\R^4;\Sch^{2r})}
+ \lesssim_q h^{\frac{a}{2}-\frac{B}{q}}\norm{A}_{\Sch^{2r}}
+\end{equation}
+uniformly in $h>0$ for $F_m^\pm(u,v)=(u^2\pm v^m,uv)$ (with $t=v$), and uniformly for small $h>0$ for a smooth graph $F$ satisfying the transverse double-root hypothesis of Theorem~\ref{thm:r4}(ii) ($m=3$, with $t$ the transverse null coordinate below).
+\end{proposition}
+
+\begin{proof}
+We treat both settings in parallel. For $F_m^\pm$, dilation $(u,v)\mapsto(h^{m/2}u,hv)$ reduces~\eqref{eq:annulus-row} to the unit annulus $1\le|v|\le2$ (fixed sign of $v$). On $1\le|v|\le2$, the normal pencil determinant is $\pm 2m(m-1)v^{m-2}a_1^2-a_2^2$: in the elliptic sign Proposition~\ref{prop:r4-elliptic} applies, while in the split sign every root has $a_1\neq0$ and null vector with nonzero second component, so~\eqref{eq:cubic-nondeg} holds quantitatively and Proposition~\ref{prop:r4-hyp} applies. By $u$-translation shear invariance and Bessel interpolation, every unit-length $u$-interval enjoys a uniform amplified row bound at all $q\ge6$, $r=q/4$.
+
+For $|u-u'|\ge L$ ($L$ sufficiently large), the two-node Jacobian satisfies $J=|2(u-u')^2\mp m(v-v')(v^{m-1}-(v')^{m-1})|\gtrsim|u-u'|^2$, with multiplicity $M\le m^2$ by B\'ezout. On any $u$-selected pair with smaller length $\ell\ge L$ and $u$-separation $\ge\ell$, since $r\in(3/2,2)$ implies $2/(r-1)>2$, we have
+\[
+ \ell\int_{|x|\ge\ell}|x|^{-\frac{2}{r-1}}\,dx
+ \lesssim_r \ell^{2-\frac{2}{r-1}}\le L^{2-\frac{2}{r-1}}\lesssim_{r,L}1.
+\]
+Run Lemma~\ref{lem:selection} in $u$ on a finite root interval, \emph{stopping} dyadic subdivision at terminal intervals of side $L$ (Remark~\ref{rem:touching-fail}): every piece above scale $L$ has mass $<2m/N$, while terminal intervals (even if heavy) satisfy the local row bound with constant $C_L$, contributing at most $C_L^q\sum m_i^2\le C_L^q m^2$ to the first-$K$ narrow sum via Lemma~\ref{lem:compression}. Absorbing the non-terminal narrow part as in Proposition~\ref{prop:closure} and exhausting $\R$ proves~\eqref{eq:annulus-row} for $F_m^\pm$.
+
+In the smooth transverse double-root case ($m=3$), normalize at $0$ so the quadratic part of $F$ is $(u^2,uv)$ and $\partial_v^3 F_1(0)\neq0$. Writing $\det D^2(b_1F_1+b_2F_2)=A b_1^2+B_1 b_1b_2+C b_2^2$, we have $A=B_1=0$, $C=-1$ at $0$, and $\partial_v(B_1^2-4AC)(0)=8\partial_v^3 F_1(0)\neq0$. Hence the discriminant locus $\{B_1^2-4AC=0\}$ is a smooth curve $p(s)$ transverse to the smooth null vector field $N(s)$ of the rank-one normal along it. Parameterize a neighborhood of $0$ by $z=p(s)+tN(s)$ and put $n(z)=s$. On a band $h\le|t|\le2h$ (fixed sign), any cell $|s-s_0|\le L h^{3/2}$ fits in the linear frame $(p'(s_0),N(s_0))$ inside widths $(C_L h^{3/2},C h)$ with $t\asymp h$. Subtracting affine terms of $F$ at $p(s_0)$, normalizing the quadratic forms to $(U^2,UV)$, and dilating by $(h^{3/2},h;h^3,h^{5/2})$ sends $F$ in $C^k$ (uniformly in $s_0$, with error $O_L(h^{1/2})$) to the compact family $(U^2+c(s_0)V^3,UV)$ with $|c(s_0)|\gtrsim1$. By Propositions~\ref{prop:r4-elliptic} and~\ref{prop:r4-hyp}, every terminal cell of $s$-length $Lh^{3/2}$ obeys~\eqref{eq:annulus-row} uniformly.
+
+For non-terminal pairs in the band with $g=|s-s'|\ge L h^{3/2}$, write the pair as $z_0\pm H$ with $n(z_0+H)>n(z_0-H)$; then $|H|\lesssim g+h$, $\dist(z_0,\{t=0\})=O(h+g^2)$, and $2Dn(z_0)H=g+O((g+h)^3)$. Given two candidates $H,H'$ at the same mean $z_0$ with $G=\max(g,g')$, in the normalized linear frame at $p(n(z_0))$ the first coordinate of $W=H+H'$ satisfies $W_1\ge(g+g')/2-O((G+h)^3+(h+G^2)(G+h))\gtrsim G$. Averaging $D_H(F(z_0+H)+F(z_0-H))=2D^2F(z_0)[H,\cdot]+O(|H|^3)$ along the segment from $H'$ to $H$ produces $D^2F(p(n(z_0)))[W,\cdot]$ (of determinant $2W_1^2\gtrsim G^2$ and norm $O(G+h)$) plus an error whose determinant perturbation is $O((h+G^2)(G+h)^2+(G+h)^4)=o(G^2)+O(h^3)$. Fixing $L$ large (so $h^3\le G^2/L^2$) and then shrinking the chart makes the averaged matrix invertible, proving both $H=H'$ ($M\le2$) and $J\gtrsim g^2$. For $s$-selected non-edges of smaller length $\ell\ge L h^{3/2}$, integrating the two $t$'s costs $O(h^2)$, giving $\mathcal{H}\lesssim h^2\ell^{2-2/(r-1)}\lesssim h^{5-3/(r-1)}$. Taking power $(r-1)/q$ yields $h^{(5r-8)/q}=h^{a/2-B/q}$ (since $a=5/2$, $B=8$, $r=q/4$), and terminal-cell stopping closes~\eqref{eq:annulus-row}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r4}(ii)]
+Put $q=q_m$, $r=r_m$ (so $a/2-B/q=0$), and work separately on $t>0$ and $t<0$ ($t=v$ for $F_m^\pm$, $s=u$; $t$ the transverse coordinate in the smooth $m=3$ case). On a fixed ball $B_x\subset\R^4$ and bounded root rectangle $R_0=I_0\times\{0<t\le h_0\}$ with $|I_0|=h_0^{m/2}$, let $X=\sup_{m(E)>0}\norm{F_E}_{L^q(B_x)}/m(E)^{1/(2r)}$ over all measurable $E\subseteq R_0$.
+
+Define a dyadic \emph{bottom-rectangle tree}: each rectangle $R=I\times(0,h]$ with $|I|=\ell=h^{m/2}$ splits into a \emph{top band} $I\times(2^{-2/m}h,h]$ and two \emph{bottom children} $I_\pm\times(0,2^{-2/m}h]$ of length $\ell/2=(2^{-2/m}h)^{m/2}$. The top bands of the entire tree are pairwise disjoint, and every subset of a top band obeys the critical row bound~\eqref{eq:annulus-row} with uniform constant $C_0$ (as $a/2-B/q=0$). Given $E\subseteq R_0$ and an integer $N$, set $\tau=m(E)/N$. First pre-remove every top band whose intersection with $E$ has mass $\ge\tau$: there are at most $N$ of them, and by Lemma~\ref{lem:compression} and~\eqref{eq:annulus-row} their combined row norm is at most $C_0 N^{1-1/(2r)}m(E)^{1/(2r)}$. On the remaining set, greedily remove a smallest-side bottom rectangle of residual mass $\ge\tau$ (appending the final remainder if positive). Because its two bottom children and its own top band each have mass $<\tau$, every removed bottom piece $E_i$ has mass $<3\tau$, with nondecreasing lengths $\ell_1\le\ell_2\le\cdots$ and $h_i=\ell_i^{2/m}$.
+
+For $i<j$, draw a directed edge $i\to j$ if $E_j$ contains any point $(s',t')$ with $\dist(s',I_i)<C_0\ell_i$ and $0<t'\le h_i$ (for a large fixed $C_0$). Only $O(C_0)$ bottom rectangles of length $\ell_i$ meet this region, and by nesting every later rectangle meeting one contains it completely, so the forward degree is bounded by a constant $K_0(C_0)$. We claim that every non-edge pair $i<j$ satisfies the \emph{sublinear-in-$X$} bilinear bound
+\begin{equation}\label{eq:sublin-X}
+ \norm{F_{E_i}F_{E_j}}_{L^{q/2}(B_x)}
+ \le C(1+X)\,m(E_i)^{1/(2r)}m(E_j)^{1/(2r)}.
+\end{equation}
+Let $s_c$ be the center of $I_i$ (or a point of $E_i$ if needed) and write $\ell=\ell_i$, $h=h_i$. Split $E_j=E_j^{\mathrm{far}}\sqcup E_j^{\mathrm{near}}$, where $E_j^{\mathrm{far}}=\{(s',t')\in E_j:|s'-s_c|>C_0\max(h,t')^{m/2}\}$. On $E_i\times E_j^{\mathrm{far}}$, we have $J\gtrsim|s'-s_c|^2$ and $M\le C$ (for $F_m^\pm$ directly; for smooth $m=3$ by the mean argument of Proposition~\ref{prop:r4-annulus} with $h$ replaced by $\max(h,t')<(G/C_0)^{2/3}$). Integrating $t'\le(|s'-s_c|/C_0)^{2/m}$ first gives
+\[
+ \mathcal{H}(E_i,E_j^{\mathrm{far}})
+ \lesssim \ell h\int_{C_0\ell}^\infty x^{\frac{2}{m}-\frac{2}{r-1}}\,dx
+ \lesssim \ell^{1+2/m}\cdot \ell^{1+2/m-2/(r-1)}=1,
+\]
+since $m/(r-1)=2a=2+m$ implies $2+4/m-2/(r-1)=0$. Thus Proposition~\ref{prop:analytic} gives~\eqref{eq:sublin-X} for $E_j^{\mathrm{far}}$ with no $X$ at all.
+
+On $E_j^{\mathrm{near}}$, non-adjacency forces $t'>h$ (off faces of measure zero). Decompose $E_j^{\mathrm{near}}$ into dyadic height bands $E_{j,H}=E_j^{\mathrm{near}}\cap\{H<t'\le2H\}$ for $H=2^\nu h$ ($\nu\ge0$), each lying in $|s'-s_c|\le C_0(2H)^{m/2}$. Rescale both $E_i$ and $E_{j,H}$ by the scale-$H$ normalization at $s_c$ (with zero scaling loss at $q=q_m$, $a/2=B/q$). Writing $\theta=h/H=2^{-\nu}$, the normalized piece $\widetilde{E}_i$ has area $O(\theta^a)$ and lies within $O(\theta)$ of $0$ (in the smooth $m=3$ case, frame errors $O(\ell^2+h\ell)=O(h^{5/2})$ divided by $H^{3/2}$ are $O(h\theta^{3/2})\le O(\theta)$), while $\widetilde{E}_{j,H}$ lies in a fixed box separated from the transition, where its normalized row bound at $q=6$ holds uniformly by Propositions~\ref{prop:r4-elliptic}--\ref{prop:r4-hyp}.
+
+Set $\delta=\theta^\varepsilon$ ($0<\varepsilon<a(r-1)/5$) and let $J_0(Y)=\det(DF_H(Y)-DF_H(0))$ for the normalized normal part $F_H$. Since $\partial_U^2 J_0\approx 4$ is bounded away from zero, the exceptional subset $\widetilde{E}_{j,H}^{\mathrm{exc}}=\{|J_0|\le C_1\delta\}$ has area $O(\delta^{1/2})$ (splitting each horizontal line at $|\partial_U J_0|\sim\sqrt\delta$). Choosing $C_1$ above twice the Lipschitz error from $\widetilde{E}_i$, on the complement $\widetilde{E}_{j,H}^{\mathrm{good}}$ every pair has normalized Jacobian $\gtrsim\delta$, which on a bounded $C^2$ 4D box forces least singular value $\gtrsim\delta$, separation $\gtrsim\delta$ between distinct points in a fiber, and hence multiplicity $M\lesssim\delta^{-4}$. Proposition~\ref{prop:analytic} on the good part gives $M\mathcal{H}^{r-1}\lesssim\delta^{-4}(\theta^a\delta^{-1/(r-1)})^{r-1}=\theta^{a(r-1)}\delta^{-5}=\theta^{a(r-1)-5\varepsilon}$, which decays geometrically in $\nu$. On the exceptional part $\widetilde{E}_{j,H}^{\mathrm{exc}}$, interpolating the uniform $L^6(\Sch^3)$ row bound with the Bessel $L^\infty(\Sch^\infty)$ bound (norm $O(\delta^{1/4})$ from area $O(\delta^{1/2})$) at $6/q\in(0,1)$ yields a normalized $L^q(\Sch^{2r})$ row gain of $\delta^{(1-6/q)/4}$. Undoing the critical dilation, bounding $\norm{F_{E_i}}_{L^q(B_x)}\le X m(E_i)^{1/(2r)}$, and applying Cauchy--Schwarz in $L^{q/2}(B_x)$ gives
+\[
+ \norm{F_{E_i}F_{E_{j,H}^{\mathrm{exc}}}}_{L^{q/2}(B_x)}
+ \lesssim X\delta^{(1-6/q)/4}m(E_i)^{1/(2r)}m(E_j)^{1/(2r)},
+\]
+which also sums geometrically over $H=2^\nu h$, proving~\eqref{eq:sublin-X}.
+
+Running the selection closure of Proposition~\ref{prop:closure} on the bottom pieces (with $K=K_0+1$ and $B_0=3$), the broad term takes the \emph{square root} of~\eqref{eq:sublin-X}, yielding
+\[
+ X\le C_N+K^{1-1/q}(B_0/N)^{1/q}X+C_N(1+X)^{1/2}.
+\]
+Fixing $N$ so that $K^{1-1/q}(B_0/N)^{1/q}\le1/2$ and solving the quadratic inequality in $\sqrt{1+X}$ bounds $X$ uniformly in $B_x$ and $R_0$, completing Theorem~\ref{thm:r4}(ii).
+\end{proof}
+
+\subsection{The flat affine convex family in \texorpdfstring{$\R^4$}{R4}}\label{subsec:r4-flat}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r4}(iii)]
+Discard the zero-measure set $\{f''(v)=0\}$. On the open active set $\{f''>0\}$, set $w(v)=\int_{v_*}^v\sqrt{f''(t)}\,dt$; then $v\mapsto w$ is strictly increasing and a local $C^1$-diffeomorphism. At $n=2$, $r=3/2$, and $\alpha=(f'')^{1/12}$, the sum Jacobian satisfies (by Cauchy--Schwarz on $\int_{v'}^v\sqrt{f''}$)
+\[
+ J=2(u-u')^2+(v-v')(f'(v)-f'(v'))\ge 2(u-u')^2+(w-w')^2.
+\]
+Hence the left-line integrand satisfies
+\[
+ (|\alpha_1\alpha_2|^3/J)^2\,du\,dv\,du'\,dv'
+ \le |(u-u',w-w')|^{-4}\,du\,dw\,du'\,dw'.
+\]
+For fixed mean and half-differences $(H,K)$, the fourth sum coordinate fixes $HK$; when $HK\neq0$, increasing $|K|$ strictly decreases $2H^2$ and weakly increases $f(v_0+K)+f(v_0-K)$, forcing $M\le2$ (and $HK=0$ is null). Applying Propositions~\ref{prop:analytic} and~\ref{prop:closure} with $b=2$ in the Euclidean coordinate $(u,w)$ yields the global amplified $(6,3/2)$ estimate.
+\end{proof}
+
+\section{Unrestricted critical \texorpdfstring{$(20,2)$}{(20,2)} theorem for the cubic Veronese surface}\label{sec:cubic}
+
+Before proving Theorem~\ref{thm:cubic}, we record why the pairwise separation method of Section~\ref{sec:engine} cannot directly prove the conjectural maximal coefficient exponent for higher-degree Veronese manifolds $\mathcal{V}_{2,m}$ ($m\ge3$).
+
+\begin{remark}[Collinear divergence on separated squares]\label{rem:collinear}
+For $\mathcal{V}_{2,m}$ with even $d=d_{2,m}=\binom{m+2}{2}-1$, put $n=d/2$, $D=D_{2,m}=\binom{m+2}{3}$, and $r=D/n$. Place $n$ well-separated fixed squares centered at $(j,0)$ ($1\le j\le n$) along a line. Restricting the remaining $n-2$ nodes to lie at height $h<y<2h$ above the line through the first two nodes occupies volume $\gtrsim h^{n-2}$, while the anisotropic scaling $y\mapsto hy$ multiplies the sum Jacobian by $h^{D-n}$, so $J\lesssim h^{D-n}$ there. Consequently, the left-line integral~\eqref{eq:H-func} on this separated configuration is at least $c\sum_h h^{n-2-(D-n)/(r-1)}=c\sum_h h^{-2}=\infty$ (since $(D-n)/(r-1)=n$).
+\end{remark}
+
+\subsection{Reduction to a \texorpdfstring{$GL_2$}{GL2}-invariant five-fold convolution bound}\label{subsec:cubic-red}
+
+To bypass Remark~\ref{rem:collinear} at $m=3$, we square the operator \emph{first}, retaining full correlations via the $\Sch^2(H)$-valued integral kernel $k(u,v)$ of $AA^*$. Notice that $B(x)=(E_{2,3}(x)\otimes 1_H)A$ satisfies $\norm{B(x)}_{\Sch^4(K,H)}^2=\norm{B(x)B(x)^*}_{\Sch^2(H)}$ and $B(x)B(x)^*=\iint e(x\cdot(V_{2,3}(u)-V_{2,3}(v)))k(u,v)\,du\,dv$, while $\norm{k}_{L^2(\R^4;\Sch^2(H))}=\norm{A}_{\Sch^4(K,L^2(\R^2;H))}^2$. Because $10\ge2$, Minkowski's inequality in $L^5$ upgrades any scalar $L^2\to L^{10}$ bound automatically to Hilbert-space-valued ($\Sch^2(H)$-valued) inputs. Theorem~\ref{thm:cubic} therefore reduces completely to the scalar difference-extension inequality
+\begin{equation}\label{eq:cubic-diff}
+ \Bignorm{\iint_{\R^2\times\R^2}e\bigl(x\cdot(V_{2,3}(u)-V_{2,3}(v))\bigr)f(u,v)\,du\,dv}_{L^{10}(\R^9)}
+ \lesssim\norm{f}_{L^2(\R^4)}.
+\end{equation}
+
+Substitute $u=w+h$, $v=w-h$ and divide the target $\R^9\cong\R^2\oplus\Sym^2(\R^2)\oplus\Sym^3(\R^2)$ by $2$ (with full tensor contraction as pairing); the phase map becomes
+\[
+ \Psi(h,w)=\bigl(h,\; 2h\odot w,\; h^{\otimes3}+3h\odot w\odot w\bigr),
+\]
+where $\odot$ denotes averaged symmetrization. For every $L\in GL_2(\R)$, the simultaneous change $(h,w)\mapsto(Lh,Lw)$ multiplies parameter volume by $|\det L|^2$ and acts on $\R^9$ as $L\oplus\Sym^2(L)\oplus\Sym^3(L)$, whose determinant is $|\det L|^{1+3+6}=|\det L|^{10}$. Thus both the $L^2\to L^{10}$ norm of $E_\Psi f(x)=\iint e(x\cdot\Psi(h,w))f(h,w)\,dh\,dw$ and the $L^\infty$ norm of any five-fold convolution of pushforward measures $\Psi_*(dh\,dw)$ are \emph{exactly invariant} under $GL_2(\R)$.
+
+Decompose $\R^2\setminus\{0\}$ into finitely many rotated sectors $h=r(1,t)$, $|t|\le1/4$, $r>0$, and split $r>0$ into dyadic annuli $R_0\le r<2R_0$. Because the first linear Fourier coordinate of $E_\Psi$ is $h_1=r$, Littlewood--Paley theory in the first coordinate (testing against $L^{10/9}$ and using Minkowski in $L^5$) and dilation reduce~\eqref{eq:cubic-diff} to the unit annulus $\mathcal{A}=\{h=r(1,t):1\le r\le2,\,|t|\le1/4,\,w\in\R^2\}$. For any interval $I\subseteq[-1/4,1/4]$, let $\mu_I$ be the pushforward under $\Psi$ of $dh\,dw$ restricted to $\mathcal{A}\cap\{t\in I\}$.
+
+\begin{lemma}[Localized five-fold convolution decay]\label{lem:cubic-conv}
+Let $I_1,\ldots,I_5\subseteq[-1/4,1/4]$ be intervals such that two of them are separated by at least $c>0$ and at least one has length $|I_{i_0}|\le l\le1$. Then $\mu_{I_1}*\cdots*\mu_{I_5}$ has a bounded density on $\R^9$ satisfying
+\begin{equation}\label{eq:cubic-conv}
+ \norm{\mu_{I_1}*\cdots*\mu_{I_5}}_{L^\infty(\R^9)}
+ \lesssim_c l^{1/2000}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:cubic} from Lemma~\ref{lem:cubic-conv}]
+On any measurable subset of $\mathcal{A}$ with mass $m(E)=\iint_E|f|^2\,dh\,dw$, apply the 1D Selection Lemma (Lemma~\ref{lem:selection}, $b=1$, $n=5$, $K=12$) in the slope variable $t\in[-1/4,1/4]$. For five independent pieces $E_1,\ldots,E_5$, let $\ell_0=\min_i\ell_i$ be the shortest enclosing length (attained at $i_0$ with center $t_0$). Non-adjacency ensures $\diam(t_1,\ldots,t_5)\ge\ell_0$ on $\prod_{i=1}^5 E_i$. Split $\prod_{i=1}^5 E_i=\bigsqcup_{d}\Omega_d$ by dyadic diameter $d\le\diam(t_1,\ldots,t_5)<2d$ ($d=2^j\ell_0$, $j\ge0$). On $\Omega_d$, all five slopes satisfy $|t_i-t_0|<3d$. The shear $L(h_1,h_2)=(h_1,(h_2-t_0h_1)/(16d))$ preserves $h_1=r\in[1,2]$, maps every slope into $(-3/16,3/16)\subset[-1/4,1/4]$, increases the diameter to $\ge1/16$, and maps the enclosing interval of $E_{i_0}$ to an interval of length $\ell_0/(16d)$. Covering $[-1/4,1/4]$ by a fixed grid of $50$ intervals of length $1/100$ (intersecting the $i_0$-th with the transformed enclosure), every $5$-tuple of grid intervals meeting $L(\Omega_d)$ has two intervals separated by $\ge1/16-2/100>1/32$. By $GL_2$-invariance and Lemma~\ref{lem:cubic-conv}, the pushforward of $\ind_{\Omega_d}\prod dh_i\,dw_i$ by $\sum_{i=1}^5\Psi(h_i,w_i)$ has density bounded by $C(\ell_0/d)^{1/2000}$.
+
+For each $d$, pairing the piece $S_d(x)=\int_{\Omega_d}e(x\cdot\sum\Psi)\prod_{i=1}^5 f_i$ against $\varphi\in L^2(\R^9)$ via Plancherel and Cauchy--Schwarz gives $\norm{S_d}_{L^2(\R^9)}\lesssim(\ell_0/d)^{1/4000}\prod_{i=1}^5\norm{f_i}_{L^2}$. Summing geometrically over $d=2^j\ell_0$ yields $\norm{\prod_{i=1}^5 E_\Psi f_i}_{L^2(\R^9)}\lesssim\prod_{i=1}^5\norm{f_i}_{L^2}$. Closing via the elementary $r=1$ bootstrap of Proposition~\ref{prop:closure} ($p=10$, $n=5$, $K=12$, narrow factor $K^{9/10}(2/N)^{4/10}$) on bounded truncations and exhausting proves~\eqref{eq:cubic-diff}, hence Theorem~\ref{thm:cubic}.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:cubic-conv}}\label{subsec:cubic-proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cubic-conv}]
+Write the sum coordinates on $\R^9$ as $(H,Y,Z)\in\R^2\times\Sym_2(\R)\times\Sym_3(\R)$ (note $5\le H_1\le10$, $|H_2|\le H_1/4$ on $\supp(\mu_{I_1}*\cdots*\mu_{I_5})$), with dual frequencies $(X,T,C)$. Observe first that the binary cubic $C_*$ with polynomial $v_1^3+3v_1v_2^2$ satisfies $C_*[h,w,w]=h_1(w_1^2+w_2^2)+2h_2w_1w_2\ge\frac{3}{4}|w|^2$ and $C_*[h,h,h]>0$ on $\mathcal{A}$, so
+\begin{equation}\label{eq:proper-Cstar}
+ C_*:Z\ge\frac{9}{4}\sum_{i=1}^5|w_i|^2
+ \qquad\text{on }\supp(\mu_{I_1}*\cdots*\mu_{I_5}).
+\end{equation}
+In particular, bounding $C_*:Z$ confines all five $w_i$ to a compact ball, giving polynomial growth and properness.
+
+\paragraph{Step 1: Fresnel reduction and the oscillatory majorant.}
+Decompose $C=RD$ with dyadic $R\in 2^\Z$ and $1\le|D|<2$ in an orthogonally invariant norm on $\Sym_3(\R)$ ($dC=R^4\,dD$). Define
+\[
+ S(v)=D[v,\cdot,\cdot]\in\Sym_2(\R),\qquad
+ Q(v)=\det S(v),\qquad
+ P(v)=D[v,v,v],\qquad
+ \eta=\norm{Q}.
+\]
+With $P(v_t)=a+3bt+3ct^2+dt^3$ on $v_t=(1,t)$, one has $Q(v_t)=(ac-b^2)+(ad-bc)t+(bd-c^2)t^2$, whose coefficients are literally the three $2\times2$ minors of the $3\times2$ matrix $[S(e_1),S(e_2)]$, and whose discriminant $\mathcal{D}=(ad-bc)^2-4(ac-b^2)(bd-c^2)$ is proportional to that of $P$. Whenever $\eta>0$, pick one of the three standard basis matrices $B\in\Sym_2(\R)$ so that $|\det(S(e_1),S(e_2),B)|\asymp\eta$, and change variables $T\in\Sym_2(\R)$ to $(U,z)\in\R^2\times\R$ by
+\[
+ T=3RS(U)+R\sqrt{\eta}\,zB,
+ \qquad dT\asymp R^3\eta^{3/2}\,dU\,dz.
+\]
+In the phase $2T[h_i,w_i]+RP(h_i)+3RD[h_i,w_i,w_i]$ of the $i$-th factor, shifting $\tilde{w}_i=w_i+U$ separates the $U$-terms as $-3RD[h_i,U,U]-2R\sqrt{\eta}\,zB[h_i,U]$, which are linear in $h_i$ and therefore sum cleanly to $-3RD[H,U,U]-2R\sqrt{\eta}\,zB[H,U]$ at $H=\sum h_i$. Completing the square in $\tilde{w}_i$ leaves the constant phase $-\frac{1}{3}R\eta z^2 r_i g(t_i)$, where $g(t)=(Bv_t)^t S(v_t)^{-1}(Bv_t)$, and the 2D Fresnel integral in $\tilde{w}_i$ yields modulus $c_0 R^{-1}r_i^{-1}|Q(v_{t_i})|^{-1/2}$, canceling the polar Jacobian $r_i$ in $dh_i=r_i\,dr_i\,dt_i$. Pairing $-T:Y$ and performing the 2D Fresnel integral in $U$ (quadratic form $-3RU^t S(H)U$) yields modulus $O(R^{-1}|Q(H)|^{-1/2})$. Putting
+\[
+ G_I(X,z)=c_0 R^{-1}\int_I\int_1^2
+ e\Bigl(rX\cdot v_t+Rr^3 P(v_t)-\frac{1}{3}R\eta z^2 r g(t)\Bigr)
+ \frac{\chi(t)}{|Q(v_t)|^{1/2}}\,dr\,dt
+\]
+(where $\chi(t)$ is the unimodular Fresnel signature factor, constant on each connected component of $\{Q\neq0\}$), the resulting formal inversion majorant at $(H,Y,Z)$ is
+\begin{equation}\label{eq:cubic-maj}
+ C\sum_{R\in 2^\Z}\int_{1\le|D|<2}R^6\eta^{3/2}|Q(H)|^{-1/2}
+ \iint_{\R^2\times\R}\prod_{i=1}^5|G_{I_i}(X,z)|\,dX\,dz\,dD.
+\end{equation}
+
+\paragraph{Step 2: Two scalar oscillations and the exact identity for $g''$.}
+Write $P(t)=P(v_t)$, $Q(t)=Q(v_t)$, and $v=(0,1)^t$. Differentiating $g(t)=(Bv_t)^t S(v_t)^{-1}(Bv_t)$ twice (using $S'(v_t)=S(v)$ and $S''=0$) gives $g''(t)=2 b_0^t S(v_t)^{-1}b_0$ where $b_0=Bv-S(v)S(v_t)^{-1}Bv_t$. Since $v_t^t S(v)=v^t S(v_t)$ by symmetry of $D$, we have $v_t^t b_0=0$, so $b_0=(v^t b_0)(-t,1)^t$. Direct calculation gives $(-t,1)S(v_t)^{-1}(-t,1)^t=P(t)/Q(t)$ and (by unimodular shear invariance in the basis $(v_t,v)$) $v^t b_0=\det(S(e_1),S(e_2),B)/Q(t)$, yielding the exact identity
+\begin{equation}\label{eq:g-pp}
+ g''(t)=\frac{2\det(S(e_1),S(e_2),B)^2 P(t)}{Q(t)^3}.
+\end{equation}
+
+Partition $I$ into connected components $J$ of length $a_0$ on which $p\le|P|\le2p$ and $q_0\le|Q|\le2q_0$ ($p,q_0\in 2^\Z$; at most $O(1)$ components per dyadic pair). Set $d_0=q_0/\eta$ and $M=\min(1,(Rp)^{-1/2})$. By Plancherel in $X$ (as $(r,t)\mapsto r v_t$ has Jacobian $r\asymp1$) and second-derivative van der Corput in $r$ ($|\partial_r^2(Rr^3P)|=6Rr|P|\ge6Rp$),
+\[
+ \norm{G_J(\cdot,z)}_{L^2_X}^2\lesssim R^{-2}q_0^{-1}a_0,
+ \qquad
+ \norm{G_J(\cdot,z)}_{L^\infty_X}\lesssim R^{-1}q_0^{-1/2}a_0 M.
+\]
+On the other hand, polynomial rescaling gives $\sup_J|P''|\lesssim p/a_0^2$. Combining~\eqref{eq:g-pp} with $|\det(S(e_1),S(e_2),B)|\asymp\eta$, we see that whenever $|z|\ge C d_0^{3/2}/a_0$ the $t$-second derivative of the phase in $G_J$ has magnitude $\gtrsim Rz^2 p/d_0^3$. Since $Q$ has at most one critical point on $J$, $|Q|^{-1/2}$ has total variation $O(q_0^{-1/2})$, so second-derivative van der Corput in $t$ gives
+\[
+ \norm{G_J(\cdot,z)}_{L^\infty_X}
+ \lesssim R^{-1}q_0^{-1/2}d_0^{3/2}\bigl(|z|\sqrt{Rp}\bigr)^{-1}
+ \qquad\text{for }|z|\ge C d_0^{3/2}/a_0.
+\]
+Setting $Z_*=C d_0^{3/2}/(a_0 M\sqrt{Rp})$ (noting $Z_*\ge C d_0^{3/2}/a_0$ since $M\sqrt{Rp}\le1$) and integrating $\norm{G_J(\cdot,z)}_\infty^3\norm{G_J(\cdot,z)}_2^2$ separately over $|z|\le Z_*$ and $|z|>Z_*$ yields
+\[
+ \iint_{\R^2\times\R}|G_J(X,z)|^5\,dX\,dz
+ \lesssim R^{-5}q_0^{-5/2}a_0^3 M^2 d_0^{3/2}(Rp)^{-1/2}.
+\]
+Multiplying by $R^6\eta^{3/2}$ cancels $\eta^{3/2}$ identically and leaves $R^{1/2}M^2 q_0^{-1}a_0^3 p^{-1/2}$. Summing over \emph{all} $R\in 2^\Z$ gives $\sum_{R\in 2^\Z}R^{1/2}M^2\lesssim p^{-1/2}$. Applying H\"older in $(R,X,z)$ and Minkowski in $L^5_{R,X,z}$ across $J\subset I_i$ bounds~\eqref{eq:cubic-maj} by
+\begin{equation}\label{eq:cubic-B}
+ C\int_{1\le|D|<2}|Q(H)|^{-1/2}\prod_{i=1}^5 B_{I_i}(D)\,dD,
+ \qquad
+ B_I(D)=\sum_{J\subset I}\Bigl(\frac{a_0^3}{p q_0}\Bigr)^{1/5}.
+\end{equation}
+
+\paragraph{Step 3: Discriminant shells and rotation averaging.}
+Write $\Delta=|\mathcal{D}|$. Expanding $P$ and $Q$ at the center of $J$ (with coefficients $O(1)$ on $1\le|D|<2$), their translation-invariant discriminant obeys $\Delta\lesssim p+(p/a_0)^2$ and $\Delta\lesssim q_0+(q_0/a_0)^2$, giving $p,q_0\gtrsim a_0\Delta$ and $a_0\lesssim\min(p,q_0)/\Delta$. Hence $A_J:=a_0^3/(pq_0)\lesssim|I|^{1/2}(pq_0)^{1/4}\Delta^{-5/2}$. If $A_J\le M_I$ on all $J\subset I$, interpolating $A_J=A_J^{1-\sigma}A_J^\sigma$ and summing the convergent geometric series in $p,q_0\lesssim1$ gives, for any $0<\sigma<1/10$,
+\begin{equation}\label{eq:BI-bound}
+ B_I(D)\lesssim_\sigma M_I^{(1-\sigma)/5}|I|^{\sigma/10}\Delta^{-\sigma/2}.
+\end{equation}
+
+To bound $M_I$ uniformly across rotations of $D$, cover $\{1\le|D|<2\}$ by four fixed rotated frames in which the $t^3$-coefficient $d$ has $|d|\asymp1$, divide by $d$, and depress the cubic by a bounded shift $t\mapsto t-\alpha$ (Jacobian $|d|^3\asymp1$), bringing the forms (up to $\asymp1$ factors) to
+\[
+ P(t)=t^3+3ut+v,\qquad Q(t)=ut^2+vt-u^2,\qquad \Delta\asymp|v^2+4u^3|,
+\]
+with $\eta\asymp|u|+|v|$ (using the reciprocal chart $s=1/t$ near $\infty$; projective transitions preserve angular arc lengths and $A_J$ up to constants). Partition $(u,v)$ into weighted dyadic shells $\rho/2\le\max(|u|^{1/2},|v|^{1/3})\le\rho\lesssim1$, setting $U_0=u/\rho^2$, $V_0=v/\rho^3$, and $d_*=|V_0^2+4U_0^3|$ (so $\Delta\asymp\rho^6 d_*$, $du\,dv=\rho^5\,dU_0\,dV_0$, and $\eta^{-1/2}\lesssim\rho^{-1}|U_0|^{-1/2}$). We claim:
+\begin{equation}\label{eq:MI-bounds}
+ M_I\lesssim \rho^{-4}d_*^{-1/2}\text{ on every }I,
+ \qquad
+ M_I\lesssim_c \rho^{-3}\text{ on }I\text{ separated from }t=0\text{ by angle }c.
+\end{equation}
+Indeed, on $|t|\le C\rho$, rescale $t=\rho x$ ($a'=a_0/\rho$, $p'=p/\rho^3$, $q_0'=q_0/\rho^4$, $A_J=\rho^{-4}(a')^3/(p'q_0')$). Since $(U_0,V_0)$ stays away from $(0,0)$, neither $Q_0(x)=U_0x^2+V_0x-U_0^2$ nor $P_0(x)=x^3+3U_0x+V_0$ can have its value and first two derivatives vanish simultaneously, giving $p',q_0'\gtrsim(a')^2$; moreover, for $a'\le\sqrt{d_*}$ the discriminant bound gives $p',q_0'\gtrsim a'\sqrt{d_*}$. Thus $(a')^3/(p'q_0')\lesssim\min(a'/d_*,1/a')\le d_*^{-1/2}$, proving the first bound of~\eqref{eq:MI-bounds}. On $C\rho\le|t|\asymp b_0\lesssim1$, we have $p\gtrsim b_0^3$ while $y\mapsto Q(b_0 y)$ has coefficient norm $\gtrsim\max(|u|b_0^2,|v|b_0)\gtrsim\rho^3 b_0$, giving $q_0\gtrsim\rho^3 b_0(a_0/b_0)^2$ and hence $A_J\lesssim(\rho^3 b_0)^{-1}$. (Components crossing scales retain a subinterval of length $\ge a_0/4$ at their largest scale, and the reciprocal chart near $\infty$ has $|\tilde{P}|\gtrsim1$, $|\tilde{Q}|_{\mathrm{coeff}}\gtrsim\rho^3$, giving $A_J\lesssim\rho^{-3}$.) This proves~\eqref{eq:MI-bounds}.
+
+Because two of $I_1,\ldots,I_5$ are separated by $c$, for any rotation $R_\theta\in SO(2)$ at least one of the five rotated arcs $R_\theta(I_i)$ stays separated from $t=0$ by angle $\gtrsim c$, while $R_\theta(I_{i_0})$ retains length $\asymp l$. Using~\eqref{eq:BI-bound}--\eqref{eq:MI-bounds} with the second bound on the separated arc and the first on the other four yields, \emph{uniformly in $\theta$},
+\[
+ \prod_{i=1}^5 B_{R_\theta(I_i)}(D)
+ \lesssim_{\sigma,c} l^{\sigma/10}\rho^{-19(1-\sigma)/5}d_*^{-(1-\sigma)/2}(\rho^6 d_*)^{-5\sigma/2}.
+\]
+Averaging~\eqref{eq:cubic-B} over $D\mapsto D_\theta$ ($SO(2)$-invariance of $1\le|D|<2$) pulls this uniform bound outside the $\theta$-integral, leaving $\frac{1}{2\pi}\int_0^{2\pi}|Q_D(R_\theta H)|^{-1/2}\,d\theta$. Diagonalizing $Q_D$ (eigenvalue ratio $\asymp\Delta/\eta^2$, larger eigenvalue $\asymp\eta$) bounds this angular average by $C\eta^{-1/2}(1+\log(C/\Delta))$. On the compact normalized shell $\max(|U_0|^{1/2},|V_0|^{1/3})\in[1/2,1]$, the curves $\{U_0=0\}$ and $\{V_0^2+4U_0^3=0\}$ are disjoint and the second is smooth, so $|U_0|^{-1/2}d_*^{-1/2-2\sigma}$ is integrable for $\sigma=1/200$. The remaining $\rho$-power is $5-1-19(1-\sigma)/5-15\sigma=(1-56\sigma)/5>0$, so summing over dyadic $\rho\lesssim1$ bounds~\eqref{eq:cubic-maj} by $C_c l^{1/2000}$ uniformly in $(H,Y)$.
+
+\paragraph{Step 4: Distributional justification and exclusion of the pure-cube cone.}
+Let $\nu=\mu_{I_1}*\cdots*\mu_{I_5}$ and let $\nu_\delta$ be its damped version with $e^{-\delta\sum_{i=1}^5|w_i|^2}$; by~\eqref{eq:proper-Cstar}, $\nu_\delta\to\nu$ in $\mathcal{S}'(\R^9)$. For each factor, the Gaussian integral in $w_i$ satisfies $|\det(\delta I-6\pi i S_C(h_i))|^{-1/2}\lesssim R^{-1}r_i^{-1}|Q_D(v_{t_i})|^{-1/2}$ uniformly in $\delta>0$ and $T$, so on any compact subset of $\{\eta(C)\neq0\}$ the product of the five factors is dominated by $C(1+\log(C/\Delta))^5\in L^1_{\mathrm{loc}}(dC)$, justifying $\delta\downarrow0$ on $\mathcal{S}(\R^2_X\times\R^3_T)\otimes C_c^\infty(\{\eta\neq0\})$. For almost every $C$ with $\eta(C)\neq0$, inserting $e^{-\varepsilon|U|^2}$ justifies the $U$-Fresnel inversion and the absolute bound~\eqref{eq:cubic-maj} (integrated over bounded $H$) gives an $L^1$ majorant as $\varepsilon\downarrow0$. Hence the partial Fourier transform $\mathcal{F}_Z\nu$ agrees off the pure-cube cone $\Sigma=\{\eta(C)=0\}$ with a function $b(H,Y,C)$ obeying $\int_{\R^4}|b(H,Y,C)|\,dC\lesssim_c l^{1/2000}$ uniformly in $(H,Y)$.
+
+Put $u=\mathcal{F}_Z\nu-b$, a tempered distribution supported in $\R^2_H\times\R^3_Y\times\Sigma$. Decompose $C=sC_*+C_\perp$ ($C_\perp\in C_*^\perp\cong\R^3$). Because $C_*$ is not a pure binary cube ($C_*\notin\Sigma$), the projection $\pi\colon\Sigma\to C_*^\perp$ along $\R C_*$ is proper, so $\pi(\Sigma)$ is a closed subset of $\R^3$ of measure zero (being the polynomial image of the 2D cone of pure cubes). Taking the 1D inverse Fourier transform $\mathcal{F}_s^{-1}$ solely along $s$ (dual to $z_*=C_*:Z$), $\mathcal{F}_s^{-1}u$ is supported in $\R^2_H\times\R^3_Y\times\R_{z_*}\times\pi(\Sigma)$. Yet $\mathcal{F}_s^{-1}b$ is locally integrable, and for any $\Phi(H,Y,z_*)\in C_c^\infty(\R^6)$, properness~\eqref{eq:proper-Cstar} restricts $\nu$ to a finite compactly supported measure on $\supp\Phi$, so $\langle\mathcal{F}_s^{-1}\mathcal{F}_Z\nu,\Phi\otimes\cdot\rangle$ is a continuous function of $C_\perp$. Thus $\langle\mathcal{F}_s^{-1}u,\Phi\otimes\cdot\rangle$ is a locally integrable function supported on the null set $\pi(\Sigma)$, hence identically zero. Therefore $u=0$, $\mathcal{F}_Z\nu=b$, and Fourier inversion in $Z$ proves~\eqref{eq:cubic-conv}.
+\end{proof}
+
+\section{Closing applications: cubic convolution pentagon and Lieb--Thirring asymptotics}\label{sec:apps}
+
+\subsection{The exact restricted weak and strong type pentagon in \texorpdfstring{$\R^3$}{R3}}\label{subsec:polygon}
+
+Throughout this subsection $n=3$, $(a,\beta)=(1/p,1/t)\in[0,1]^2$, and $k=|\check\sigma|^2\lesssim A=\max(1,H)^{-2}$ by~\cite[Theorem~2.4]{CDH2}. We first give a six-line real-variable proof of the $L^{6/5}\to L^6$ bound for the global cone kernel $G(u,v,w)=|w|^{-1/2}|u-w\phi(v/w)|^{-1/2}$ (avoiding complex interpolation altogether).
+
+\begin{proposition}[Real-variable cone bound]\label{prop:real-cone}
+Let $\phi\in C^2(\R)$ satisfy $\phi''\ge c_0>0$ on $\R$. Then $K_1(u,v)=|u-\phi(v)|^{-1/2}$ maps $L^{6/5}(\R^2)\to L^6(\R^2)$ with norm $O(c_0^{-1/6})$, and $G(u,v,w)=|w|^{-1/2}|u-w\phi(v/w)|^{-1/2}$ maps $L^{6/5}(\R^3)\to L^6(\R^3)$ with norm $O(c_0^{-1/6})$.
+\end{proposition}
+
+\begin{proof}
+Let $f\ge0$, write $I_\sigma h=|\cdot|^{-\sigma}*h$ on $\R$ with norm $H_{\sigma;p,q}=\norm{I_\sigma}_{L^p(\R)\to L^q(\R)}$, and set $h_t=I_{1/2}f(\cdot,t)$. Then $(K_1*f)(u,v)=\int_\R h_t(u-\phi(v-t))\,dt$. For $s\neq t$, the map $(u,v)\mapsto(u-\phi(v-s),u-\phi(v-t))$ is a global diffeomorphism of $\R^2$ (the difference $\phi(v-t)-\phi(v-s)$ has $v$-derivative of constant sign and modulus $\ge c_0|s-t|$) with Jacobian $\ge c_0|s-t|$. Squaring $K_1*f$ and applying Minkowski's inequality in $L^3(\R^2)$ followed by 1D Hardy--Littlewood--Sobolev twice gives
+\begin{align*}
+ \norm{K_1*f}_{L^6(\R^2)}^2
+ &\le c_0^{-1/3}\iint_{\R^2}|s-t|^{-1/3}\norm{h_s}_{L^3(\R)}\norm{h_t}_{L^3(\R)}\,ds\,dt\\
+ &\le c_0^{-1/3}H_{1/3;6/5,6}\,H_{1/2;6/5,3}^2\norm{f}_{L^{6/5}(\R^2)}^2.
+\end{align*}
+(Note that taking $h_t=f(\cdot,t)$ and Minkowski in $L^{3/2}$ identically gives $\norm{\sigma_\phi*f}_{L^3(\R^2)}\lesssim c_0^{-1/3}\norm{f}_{L^{3/2}(\R^2)}$ for the graph measure $\sigma_\phi$.) For $w\neq0$, $G(u,v,w)=|w|^{-1}K_1(u/w,v/w)$, so rescaling $\R^2$ by $|w|$ yields slice norm $O(c_0^{-1/6}|w|^{-1/3})$ from $L^{6/5}(\R^2)$ to $L^6(\R^2)$. Minkowski in $L^6_{u,v}$ and 1D Hardy--Littlewood--Sobolev ($5/6-1/6=1-1/3$) in $w$ conclude $\norm{G*f}_{L^6(\R^3)}\lesssim c_0^{-1/6}\norm{f}_{L^{6/5}(\R^3)}$.
+\end{proof}
+
+\begin{lemma}[Slope-uniform cone average]\label{lem:cone-avg}
+Let $\phi\in C^2(\R)$ satisfy $0<c_0\le\phi''\le C_0$, and let $\mu$ be the pushforward of $b(r,y)\,dr\,dy$ under $(r,y)\mapsto(r\phi(y),ry,r)$ on $1\le|r|\le2$, with $|b|\le B_0$ and bounded slope support. Then $\norm{\mu*f}_{L^2(\R^3)}\lesssim_{c_0,C_0}B_0\norm{f}_{L^{6/5}(\R^3)}$, uniformly in the slope support of $b$.
+\end{lemma}
+
+\begin{proof}
+Splitting into $r>0$ and $r<0$ (related by reflection), assume $1\le r\le2$. For a difference $(u,v,w)=(r\phi(y)-s\phi(z),ry-sz,r-s)$ with $w>0$ ($w<0$ by swapping; $\{w=0\}\cup\{y=z\}$ is null), fixing $s$ and passing from $(r,y)$ to $(w,v)$ costs Jacobian $1/r\le1$. At fixed $(s,w,v)$, the derivative of $u(z)=r\phi((v+sz)/r)-s\phi(z)$ is $s(\phi'(y)-\phi'(z))$, vanishing only at $z=v/w$, so $u(z)$ has two monotone branches. Since $y=(s/r)z+(w/r)(v/w)$, convexity bounds $\frac{c_0}{2}\frac{rs}{w}|y-z|^2\le w\phi(v/w)-u\le\frac{C_0}{2}\frac{rs}{w}|y-z|^2$. Thus $|u'(z)|^{-1}\le c_0^{-1}|y-z|^{-1}\le c_0^{-1}\sqrt{2C_0}\,G(u,v,w)$. Integrating over $s\in[1,2]$ proves $|\mu|*|\widetilde\mu|\le 2B_0^2 c_0^{-1}\sqrt{2C_0}\,G$ pointwise, independently of the slope support, and Proposition~\ref{prop:real-cone} gives $\norm{\mu*f}_2^2\le\langle(|\mu|*|\widetilde\mu|)*|f|,|f|\rangle\lesssim B_0^2\norm{f}_{6/5}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polygon}]
+\emph{Local cone domination.} Cover $[-1,1]$ by finitely many inner charts, each contained in a larger closed chart on which linear changes put $\gamma(t)=(t,g(t),h(t))$ with $|g''|$ and $|(h''/g'')'|$ bounded away from zero. Given $x=(u,v,w)$ with $|x|\asymp R\gg1$, pick a chart whose inner part contains a global minimizer $t_1$ of $H(x)$, and set $M=\max(1,H(x))\gtrsim R^{1/3}$. If $M\ge c\sqrt{R}$, then $A(x)\lesssim R^{-1}$. Otherwise $|w|\asymp R$ and $|v/w+h''(t_1)/g''(t_1)|\lesssim M^2/R\le c^2$, so the margin yields a unique $t_0=t_0(v/w)$ in the larger chart solving $P''(t_0)=0$ with $|t_0-t_1|\lesssim M^2/R$ ($P(t)=ut+vg(t)+wh(t)$). Setting $\phi(s)=-sg'(t_0(s))-h'(t_0(s))$ gives $\phi'(s)=-g'(t_0(s))$, $|\phi''(s)|=|g''(t_0)t_0'|\asymp1$, and by Taylor expansion $|u-w\phi(v/w)|=|P'(t_0)|\lesssim M+M^4/R\lesssim M^4/R$, whence $A(x)\lesssim G(u,v,w)$. Extending $\phi''$ globally with $0<c_0\le\phi''\le C_0$ (after reflecting $u$ if needed), $A$ is dominated by a finite sum of kernels $G$ (up to linear changes) plus $C(1+|x|)^{-1}$.
+
+\emph{Inner restricted weak vertices $(11/12,1/4)$ and $(3/4,1/12)$.} Fix a bounded slope interval $J_0$ and decompose $|s|^{-1/2}=\sum_{h\in 2^\Z}h^{-1/2}\Psi(s/h)$ ($s=u-w\phi(v/w)$) via an even smooth annular partition $\sum_h\chi(h\xi)=1$ off $0$ with $\widehat\Psi(\xi)=c|\xi|^{-1/2}\chi(\xi)$, so $\sum_h h^{-1/2}|\Psi(s/h)|\lesssim|s|^{-1/2}$ off $0$. For \emph{all} dyadic $R,h\in 2^\Z$, let $L_{R,h}$ be convolution with $|w|^{-1/2}\ind_{\{R\le|w|<2R\}}\ind_{\{v/w\in J_0\}}h^{-1/2}\Psi(s/h)$, and set $\rho=Rh$, $\delta=h/R$. We have $\norm{L_{R,h}}_{1\to\infty}\lesssim\rho^{-1/2}$, while dilating by $R$ expresses $L_{R,h}$ as $R^{-1}$ times a unit-radius cone average (with parameter density $|r|^{1/2}$) convolved in $u$ with $\delta^{-1/2}\Psi(\cdot/\delta)$ (of $L^1$ norm $\delta^{1/2}\norm{\Psi}_1$, valid for all $\delta>0$, including $\delta>1$). By Lemma~\ref{lem:cone-avg} and $R$-scaling $R^{2-3(5/6-1/2)}=R$, $\norm{L_{R,h}}_{6/5\to2}\lesssim R\delta^{1/2}=\rho^{1/2}$, uniformly in $J_0$. Interpolating $1/4$ of the way gives $\norm{L_{R,h}}_{24/23\to8}\lesssim\rho^{-1/4}$.
+
+Insert even enlarged 1D Littlewood--Paley projections $P_h$ in the $u$-variable (equal to $1$ on $|\xi_1|\asymp h^{-1}$), so $L_{R,h}=P_h L_{R,h}P_h$. Set $A_h=\norm{P_h f}_{24/23}\norm{P_h g}_{8/7}$ and $B_h=\norm{P_h f}_{6/5}\norm{P_h g}_2$. Balancing $\rho^{-1/4}A_h$ against $\rho^{1/2}B_h$ over all $R\in 2^\Z$ yields $\sum_{R\in 2^\Z}|\langle L_{R,h}f,g\rangle|\lesssim A_h^{2/3}B_h^{1/3}$. Applying H\"older in $h$ with exponents $(3,3,6,6)$ and the Minkowski/Littlewood--Paley bound $(\sum_h\norm{P_h\varphi}_v^2)^{1/2}\le\norm{(\sum_h|P_h\varphi|^2)^{1/2}}_v\lesssim_v\norm{\varphi}_v$ ($1<v\le2$) gives
+\[
+ \sum_{h\in 2^\Z}\sum_{R\in 2^\Z}\bigl|\langle L_{R,h}f,g\rangle\bigr|
+ \lesssim \norm{f}_{24/23}^{2/3}\norm{f}_{6/5}^{1/3}\norm{g}_{8/7}^{2/3}\norm{g}_2^{1/3}.
+\]
+Testing on compactly supported $|f|\le\ind_{E_0}$, $|g|\le\ind_{F_0}$ yields $|E_0|^{11/12}|F_0|^{3/4}$ uniformly in $J_0$. Reconstructing the positive truncated cone kernel via the locally integrable majorant $CG$, then exhausting $J_0$ by monotone convergence, establishes restricted weak type $(12/11,4)$ for $G*$ (the remainder $(1+|x|)^{-1}$ obeys 3D HLS on $a-\beta=2/3$). Reflection gives $(4/3,12)$.
+
+\emph{Outer weak vertices $(1,2/7)$, $(5/7,0)$, edges, and interior.} If $H(x)\le M$ ($M\ge1$), frame inversion gives $|x|\lesssim M^3$. Taylor expansion from a minimizer to a mesh point of step $M^{-1}$ shows $|x\cdot\gamma^{(j)}|\lesssim M^j$ ($1\le j\le3$) at one of $O(M)$ mesh points, each confining $x$ to a box of volume $O(M^6)$. Thus $|\{A>\lambda\}|\lesssim\lambda^{-7/2}$ ($0<\lambda<1$), i.e.\ $A\in L^{7/2,\infty}\cap L^\infty$, giving $L^1\to L^{7/2,\infty}$ and by reflection $L^{7/5,1}\to L^\infty$. Real interpolation between adjacent non-axis vertices yields $L^{p,p}\to L^{t,p}\hookrightarrow L^t$ (as $p<t$) on the three open diagonal edges; Young's inequality covers $A\in L^u$ ($u>7/2$) along the axes (including $(1,0)$), and Riesz--Thorin fills the interior of~\eqref{eq:pentagon}.
+
+\emph{Necessity and strong failure at the four corners.} Localizing to a single embedded positive arc (deleting finitely many nowhere dense branch-endpoint preimages and intersection relative boundaries from an open subarc where $\alpha>0$, and choosing nonnegative $\chi\in C_c^\infty(\R^3)$ equal to $1$ near the surviving point) gives $k_0=|\check{\chi\sigma}|^2\le\norm{\check\chi}_1(|\check\chi|*k)$, transferring both strong and restricted pairing bounds to $T_0=k_0*$. In local graph coordinates with density $b_0\ge c_1>0$, set $f_L(y)=\ind_{\{|y'|\le L\}}(1+(y_1/L)^2)^{-1}$ for $L\gg1$ and, for $L\le R\le L^3$, let $d_0=(L/R)^{1/2}\ge L^{-1}$ and $\Omega_{L,R}=\{R\le w<2R,\,v/w\in J_1,\,|u-w\phi(v/w)|\le cL\}$ ($|\Omega_{L,R}|\asymp R^2 L$, with critical points $t_0(v/w)$ strictly inside $\{b_0\ge c_1\}$). For $x\in\Omega_{L,R}$ and $|y'|\le L$, put $P(t)=(x-(0,y'))\cdot\gamma(t)$ and $a_x(t)=b_0(t)e(P(t))$; pairing $a_x$ against $\psi(t)=e(P(t))\eta((t-t_0)/d_0)$ (a small bump) gives $|\langle a_x,\psi\rangle|\gtrsim d_0$, while $|P'|\lesssim L+Rd_0^2\lesssim L$ on $\supp\psi$ gives $\int(1+(y_1/L)^2)|\widehat\psi|^2=\norm{\psi}_2^2+(2\pi L)^{-2}\norm{\psi'}_2^2\lesssim d_0$. Weighted Plancherel and integrating in $y'$ yield $k_0*f_L(x)\gtrsim L^2 d_0$ on $\Omega_{L,R}$.
+
+For finite $p\ge1$, $\norm{f_L}_{p,1}\lesssim_p L^{3a}$; for $p=\infty$, dominating $f_L\ind_{[-M,M]^3}\le\ind_{[-M,M]^3}$ in the restricted pairing bound (cost $1$) and letting $M\to\infty$ avoids any fixed-box assumption. Testing on $\Omega_{L,R}$ forces $L^{5/2+\beta}R^{-1/2+2\beta}\lesssim L^{3a}$ for all $L\le R\le L^3$; setting $R=L$ and $R=L^3$ and reflecting yields~\eqref{eq:pentagon}. At $(11/12,1/4)$, the $R$-exponent $-\frac{1}{2}+2\beta$ vanishes, so each of the $\asymp\log L$ disjoint dyadic shells $\Omega_{L,2^j}$ ($L\le 2^j\le L^3$) contributes $\gtrsim L^{11}$ to $\int|k_0*f_L|^4$, forcing $\norm{k_0*f_L}_4/\norm{f_L}_{12/11}\gtrsim(\log L)^{1/4}\to\infty$. At $(1,2/7)$, strong $L^1\to L^{7/2}$ boundedness implies $k_0\in L^{7/2}$ via an approximate identity and Fatou; yet $g_L=L^{-3}f_L$ satisfies $\norm{g_L}_1\asymp1$ and $\norm{g_L}_{7/2}\asymp L^{-15/7}\to0$, so approximating $k_0$ in $L^{7/2}$ by $C_c^\infty$ functions forces $\norm{k_0*g_L}_{7/2}\to0$, contradicting $k_0*g_L\gtrsim L^{-2}$ on $|\Omega_{L,L^3}|\asymp L^7$. Duality excludes $(3/4,1/12)$ and $(5/7,0)$, and $k\lesssim A$ transfers all exclusions to $A$.
+\end{proof}
+
+We also record the sharp two-slope dyadic shell bounds for $T_j f=(|\check\sigma|^2\ind_{\{R\le|x|<2R\}})*f$ ($R=2^j\gg1$), explaining why naive two-point Bourgain summation over annular shells misses the critical point $p=6/5$ (balancing $p=1$ against $p=5/4$ gives $11/13>5/6$, whereas fixing normal wavelength $h$ above restores an affine exponent).
+
+\begin{proposition}[Sharp dyadic shell norms]\label{prop:dyadic}
+For $n=3$ and every sufficiently large $R=2^j$, both $T_j$ and the corresponding shell of $A*$ satisfy
+\begin{equation}\label{eq:dyadic-sharp}
+ \norm{T_j}_{L^p(\R^3)\to L^{p'}(\R^3)}
+ \asymp_p
+ \begin{cases}
+  R^{4/p'-2/3}, & 1\le p\le 6/5,\\
+  R^{6/p'-1},   & 6/5\le p\le 2.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Upper bounds follow by interpolating $\norm{k\ind_{\{R\le|x|<2R\}}}_\infty=O(R^{-2/3})$ ($1\to\infty$), $\norm{k\ind_{\{R\le|x|<2R\}}}_1=O(R^2)$ ($2\to2$), and Proposition~\ref{prop:real-cone} ($O(1)$ at $6/5\to6$). For the matching lower bounds, pass to $k_0=|\check{\chi\sigma}|^2$ centered at $t_*=0$. Pick an interior shell vector $x_0$ ($|x_0|=\frac{3}{2}R$) annihilating $\gamma'(0),\gamma''(0)$, and take a box $\mathcal{B}_1$ around $x_0$ of half-widths $(cR^{1/3},cR^{2/3},cR)$ in derivative coordinates (volume $V_1\asymp R^2$): rescaling $t=R^{-1/3}v$ shows that the oscillatory integral converges uniformly on $|v|\le M$ to the nonzero cubic Airy integral while the tail $|v|>M$ is $O(M^{-2})$ by first-derivative integration by parts, giving $|\check{\chi\sigma}|\gtrsim R^{-1/3}$ on $\mathcal{B}_1$. Similarly, around a simple stationary direction $x_1$ ($|x_1|=\frac{3}{2}R$, $|x_1\cdot\gamma''(0)|\asymp R$), uniform stationary phase on a box $\mathcal{B}_2$ of all widths $cR$ (volume $V_2\asymp R^3$) yields $|\check{\chi\sigma}|\gtrsim R^{-1/2}$. Testing $k_0\le\norm{\check\chi}_1(|\check\chi|*k)$ on congruent subboxes whose differences lie in $\mathcal{B}_1$ or $\mathcal{B}_2$ (noting that the tail $|y|>c_1 R$ of $|\check\chi|$ contributes $O_N(R^{-N})V_i^2$ by rapid decay, while $|y|\le c_1 R$ keeps differences inside $\{R\le|x|<2R\}$) yields $\norm{T_j}_{p\to p'}\gtrsim R^{-2/3}V_1^{2/p'-1}\asymp R^{4/p'-2/3}$ and $\gtrsim R^{-1}V_2^{2/p'-1}\asymp R^{6/p'-1}$.
+\end{proof}
+
+\subsection{Higher-codimension Lieb--Thirring asymptotics}\label{subsec:lt}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lt}]
+By Theorem~\ref{thm:affine}(i) and Corollary~\ref{cor:duality}, for $V\ge0$ in $L^p(\R^n)$ ($p=D/(D-1)$) the operator $A_V=\sqrt{V}EE^*\sqrt{V}$ satisfies $\norm{A_V}_{\Sch^a}\le C_E\norm{V}_{L^p}$ with $a=(n+1)/(n-1)$. Writing $M_y f(x)=e(x'\cdot y)f(x)$ for normal modulation ($x=(x_1,x')\in\R\times\R^k$, $k=n-1$), Plancherel and the unit-Jacobian translation $\eta=(t^2,\ldots,t^n)+y$ yield the exact Birman--Schwinger Bochner representation (initially as a quadratic form for $W=\sqrt{V}\in C_c^\infty$):
+\begin{equation}\label{eq:bs-bochner}
+ B_{e_0}:=\sqrt{V}(H_0+e_0)^{-1}\sqrt{V}
+ =\int_{\R^k}\frac{M_y A_V M_y^*}{|y|^\alpha+e_0}\,dy,
+ \qquad e_0>0.
+\end{equation}
+Since $y\mapsto M_y A_V M_y^*$ is norm-continuous in $\Sch^a$ (by finite-rank approximation) and the scalar integral equals $c_{k,\alpha}e_0^{-\tau}$ ($\tau=1-k/\alpha>0$),~\eqref{eq:bs-bochner} converges as a Bochner integral in $\Sch^a$, and the identical identity for any complex $W\in L^{2p}(\R^n)$ gives $\norm{W(H_0+e_0)^{-1/2}}_{\Sch^{2a}}^2\le c_{k,\alpha}e_0^{-\tau}C_E\norm{W}_{L^{2p}}^2$. Because $e_0^{-\tau}\to0$ as $e_0\to\infty$, $V$ is infinitesimally form-bounded and form-compact with respect to $H_0$; factoring the shifted quadratic form by $(H_0+e_0)^{1/2}$ yields a compact resolvent difference, self-adjointness for real $V$, discreteness of the spectrum off $[0,\infty)$ for complex $V$ by analytic Fredholm theory, and the Birman--Schwinger principle $\#\{j:e_j(g)>e_0\}=\#\{j:\lambda_j(gB_{e_0})>1\}$ for real $V\ge0$.
+
+Let $\mu_1\ge\mu_2\ge\cdots\ge0$ be the eigenvalues of $A_V$. Taking the supremum over rank-$j$ projections in~\eqref{eq:bs-bochner} gives Ky Fan's inequality $j\lambda_j(B_{e_0})\le\sum_{i=1}^j\lambda_i(B_{e_0})\le c_{k,\alpha}e_0^{-\tau}\sum_{i=1}^j\mu_i$. Letting $e_0\uparrow e_j(g)$ whenever $e_j(g)>0$ yields $e_j(g)^\tau\le g c_{k,\alpha}j^{-1}\sum_{i=1}^j\mu_i$. Applying discrete Hardy's inequality on $\ell^a$ (valid with constant $a/(a-1)$ by extending $\mu_i$ to a decreasing step function on $(i-1,i]$ and applying Minkowski to $\int_0^1 f(tx)\,dt$) establishes~\eqref{eq:lt-bound}.
+
+Substituting $y=e_0^{1/\alpha}v$ in~\eqref{eq:bs-bochner} and applying dominated convergence in $\Sch^a$ gives $e_0^\tau B_{e_0}\to c_{k,\alpha}A_V$ in norm as $e_0\downarrow0$. For any $b>0$, evaluating the Birman--Schwinger count at $e_0=(gb)^{1/\tau}$ sends $\lambda_j(gB_{e_0})\to c_{k,\alpha}\mu_j/b$; bracketing $b$ above and below $c_{k,\alpha}\mu_j$ proves $e_j(g)^\tau/g\to c_{k,\alpha}\mu_j$ for every $j\ge1$ (including $\mu_j=0$). Since the Hardy majorant lies in $\ell^a$, dominated convergence proves $\lim_{g\downarrow0}g^{-a}\sum_j e_j(g)^\sigma=c_{k,\alpha}^a\Tr(A_V^a)$.
+
+To see that $a=(n+1)/(n-1)$ cannot be lowered at fixed $p,\tau$, suppose $\sum_j e_j(g)^{b\tau}\lesssim g^b\norm{V}_p^b$ for some $b<a$. Fatou's lemma and the weak-coupling limit would force $\Tr(A_V^b)\lesssim\norm{V}_p^b$. For $1\le b<a$, testing $V_L=L^{-n/p}\ind_{\{|x|\le cL\}}$ on the $L$ disjoint normalized parameter cells $g_1,\ldots,g_L$ of \S\ref{subsec:proof-varphase} gives diagonal entries $\langle g_j,E^*V_L E g_j\rangle\gtrsim L^{n-1-n/p}=L^{-1/a}$; Jensen on the diagonal forces $\Tr(A_{V_L}^b)\gtrsim L\cdot L^{-b/a}=L^{1-b/a}\to\infty$ (and $0<b<1$ contradicts $b=1$ via $\Sch^b\subset\Sch^1$).
+
+Finally, for complex $V\in L^p(\R^n)$ and $\sigma\ge1$, choose an orthonormal Schur basis triangularizing $H_0+gV$ on any finite invariant sum of root spaces. For each basis vector $\psi_j$ corresponding to eigenvalue $z_j$, $\Real((1+iu)z_j)=\langle\psi_j,(H_0+g\Real((1+iu)V))\psi_j\rangle$. By scalar Jensen's inequality for the convex function $x\mapsto(-x)_+^\sigma$ ($\sigma\ge1$) applied to the spectral measure of the self-adjoint operator $H_0+g\Real((1+iu)V)$,
+\[
+ \sum_j(-\Real z_j+u\Imag z_j)_+^\sigma
+ =\sum_j\bigl(-\Real((1+iu)z_j)\bigr)_+^\sigma
+ \le\Tr\bigl[(H_0-g(\Real((1+iu)V))_-)_-^\sigma\bigr].
+\]
+Bounding the right-hand side by~\eqref{eq:lt-bound} with potential $(1+u^2)^{1/2}|V|$ and exhausting all finite collections of discrete eigenvalues establishes~\eqref{eq:lt-complex}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\raggedright
+
+\bibitem{ACK2004}
+G.~I.~Arkhipov, V.~N.~Chubarikov, and A.~A.~Karatsuba.
+\emph{Trigonometric sums in number theory and analysis}.
+De Gruyter Expositions in Mathematics, vol.~39, Walter de Gruyter, Berlin, 2004.
+
+\bibitem{BH2014}
+J.-G.~Bak and S.~Ham.
+\emph{Restriction of the Fourier transform to some complex curves}.
+\arX{1111.6409}, 2011.
+
+\bibitem{BL2004}
+J.-G.~Bak and S.~Lee.
+\emph{Restriction of the Fourier transform to a quadratic surface in $\R^n$}.
+Math. Z. \textbf{247} (2004), no.~2, 409--422.
+
+\bibitem{BLN2019}
+N.~Bez, S.~Lee, and S.~Nakamura.
+\emph{Strichartz estimates for orthonormal families of initial data and weighted oscillatory integral estimates}.
+Forum Math. Sigma \textbf{9} (2021), e1, 1--52 (\arX{1910.03407}).
+
+\bibitem{Christ1985}
+M.~Christ.
+\emph{On the restriction of the Fourier transform to curves: endpoint results and the degenerate case}.
+Trans. Amer. Math. Soc. \textbf{287} (1985), no.~1, 223--238.
+
+\bibitem{CDH1}
+J.-C.~Cuenin, J.~Denson, and J.~Hickman.
+\emph{Space curve Fourier restriction for orthonormal functions}.
+\arX{2610.02596}, 2026.
+
+\bibitem{CDH2}
+J.-C.~Cuenin, J.~Denson, and J.~Hickman.
+\emph{Remarks on space curve $L^2$ Fourier restriction}.
+\arX{2610.27968}, 2026.
+
+\bibitem{CM2020}
+J.-C.~Cuenin and K.~Merz.
+\emph{Weak coupling limit for Schr\"odinger-type operators with degenerate kinetic energy for a large class of potentials}.
+Lett. Math. Phys. \textbf{111} (2021), no.~2, Paper No.~46 (\arX{2006.07110}).
+
+\bibitem{CM2022}
+J.-C.~Cuenin and K.~Merz.
+\emph{On the number and sums of eigenvalues of Schr\"odinger-type operators with degenerate kinetic energy}.
+Oper. Theory Adv. Appl. \textbf{291}, Birkh\"auser, Cham, 2023, pp.~313--340 (\arX{2202.05212}).
+
+\bibitem{dDP2020}
+J.~de~Dios~Pont.
+\emph{A uniform Fourier restriction theorem for complex polynomial curves}.
+\arX{2003.14140}, 2020.
+
+\bibitem{DW2010}
+S.~Dendrinos and J.~Wright.
+\emph{Fourier restriction to polynomial curves I: A geometric inequality}.
+Amer. J. Math. \textbf{132} (2010), no.~4, 1031--1076.
+
+\bibitem{Drury1985}
+S.~W.~Drury.
+\emph{Restrictions of Fourier transforms to curves}.
+Ann. Inst. Fourier (Grenoble) \textbf{35} (1985), no.~1, 117--123.
+
+\bibitem{FLLS2006}
+R.~L.~Frank, A.~Laptev, E.~H.~Lieb, and R.~Seiringer.
+\emph{Lieb--Thirring inequalities for Schr\"odinger operators with complex-valued potentials}.
+Lett. Math. Phys. \textbf{77} (2006), no.~3, 309--316.
+
+\bibitem{FLLS2014}
+R.~L.~Frank, M.~Lewin, E.~H.~Lieb, and R.~Seiringer.
+\emph{Strichartz inequality for orthonormal functions}.
+J. Eur. Math. Soc. (JEMS) \textbf{16} (2014), no.~7, 1507--1526.
+
+\bibitem{FS2017}
+R.~L.~Frank and J.~Sabin.
+\emph{Restriction theorems for orthonormal functions, Strichartz inequalities, and uniform Sobolev estimates}.
+Amer. J. Math. \textbf{139} (2017), no.~6, 1649--1691.
+
+\bibitem{GO2022}
+S.~Guo and C.~Oh.
+\emph{Fourier restriction estimates for surfaces of co-dimension two in $\R^5$}.
+J. Anal. Math. \textbf{148} (2022), 471--499 (\arX{2009.07244}).
+
+\bibitem{HS2025}
+J.~Hickman and R.~Srivastava.
+\emph{Counting integral points near space curves: a Fourier analytic approach}.
+Int. Math. Res. Not. IMRN (2025), no.~14, rnaf200.
+
+\bibitem{Ko2019}
+H.~Ko.
+\emph{Problems in harmonic analysis related to space curve}.
+Ph.D. Thesis, Seoul National University, August 2019.
+
+\bibitem{LV2010}
+S.~Lee and A.~Vargas.
+\emph{Restriction estimates for some surfaces with vanishing curvatures}.
+J. Funct. Anal. \textbf{258} (2010), no.~9, 2884--2909.
+
+\bibitem{LT1975}
+E.~H.~Lieb and W.~E.~Thirring.
+\emph{Bound on kinetic energy of fermions which proves stability of matter}.
+Phys. Rev. Lett. \textbf{35} (1975), 687--689.
+
+\bibitem{LT1976}
+E.~H.~Lieb and W.~E.~Thirring.
+\emph{Inequalities for the moments of the eigenvalues of the Schr\"odinger hamiltonian and their relation to Sobolev inequalities}.
+In \emph{Studies in Mathematical Physics}, Princeton Univ. Press, 1976, 269--303.
+
+\bibitem{Oberlin1989}
+D.~M.~Oberlin.
+\emph{Convolution estimates for some distributions with singularities on the light cone}.
+Duke Math. J. \textbf{59} (1989), no.~3, 747--757.
+
+\bibitem{Oberlin2005}
+D.~M.~Oberlin.
+\emph{A restriction theorem for a $k$-surface in $\R^n$}.
+Canad. Math. Bull. \textbf{48} (2005), no.~2, 260--266.
+
+\bibitem{Prestini1978}
+E.~Prestini.
+\emph{A restriction theorem for space curves}.
+Proc. Amer. Math. Soc. \textbf{70} (1978), no.~1, 8--10.
+
+\bibitem{Simon2005}
+B.~Simon.
+\emph{Trace ideals and their applications}.
+Second edition, Mathematical Surveys and Monographs, vol.~120, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Sjolin1974}
+P.~Sj\"olin.
+\emph{Fourier multipliers and estimates of the Fourier transform of measures carried by smooth curves in $\R^2$}.
+Studia Math. \textbf{51} (1974), 169--182.
+
+\bibitem{Stovall2016}
+B.~Stovall.
+\emph{Uniform estimates for Fourier restriction to polynomial curves in $\R^d$}.
+Amer. J. Math. \textbf{138} (2016), no.~2, 449--471.
+
+\bibitem{Tierney2026}
+E.~Tierney.
+\emph{Orthonormal Fourier restriction and weighted X-ray estimates}.
+\arX{2611.38182}, 2026.
+
+\end{thebibliography}
+\end{document}
