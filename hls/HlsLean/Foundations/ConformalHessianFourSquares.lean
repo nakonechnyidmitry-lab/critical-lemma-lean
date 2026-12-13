@@ -1,5 +1,5 @@
 import HlsLean.PureBareDefinitions
-import HlsLean.Foundations.PureBareEquiv
+import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.SmoothAnalyticHessian
 import HlsLean.Foundations.Theorem6IFTCompletion
 import HlsLean.Foundations.ConformalAndEndpointLimit
@@ -36,7 +36,7 @@ open scoped ENNReal ContDiff ZeroAtInfty RealInnerProductSpace
 
 namespace HlsLean.ConformalHessian
 
-open PureBare PureBareEquiv Foundations.StabilityFull
+open PureBare PureBareCoreEquiv Foundations.StabilityFull
 open private gamma_analytic ratio_first
   ratio_second psiDiff triTerm
   beta_variance from HlsLean.Foundations.ConformalAndEndpointLimit

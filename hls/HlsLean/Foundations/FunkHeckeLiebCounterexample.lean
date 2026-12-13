@@ -1,5 +1,5 @@
 import HlsLean.PureBareDefinitions
-import HlsLean.Foundations.PureBareEquiv
+import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.LocalBianchiEgnell
 import HlsLean.Foundations.Theorem6IFTCompletion
 import HlsLean.Foundations.ConformalAndEndpointLimit
@@ -27,7 +27,7 @@ open MeasureTheory Set Filter Topology Real
 open scoped ENNReal ContDiff ZeroAtInfty RealInnerProductSpace InnerProduct
 
 namespace HlsLean.FunkHeckeEx
-open PureBare PureBareEquiv
+open PureBare PureBareCoreEquiv
 
 /-! ## One germ for the regularity and curvature assertions -/
 

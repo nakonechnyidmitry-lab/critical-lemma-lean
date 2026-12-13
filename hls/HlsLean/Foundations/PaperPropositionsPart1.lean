@@ -1,5 +1,5 @@
 import HlsLean.PureBareDefinitions
-import HlsLean.Foundations.PureBareEquiv
+import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.Theorem2FullSpectrum
 import HlsLean.Foundations.HighOrderGlobalUniqueness
 import HlsLean.Foundations.Theorem6IFTCompletion
@@ -20,7 +20,8 @@ open MeasureTheory Set Filter Topology HlsLean.PureBare
 open scoped ENNReal NNReal InnerProductSpace InnerProduct ZeroAtInfty ContDiff
 open Real (exp exp_pos)
 namespace HlsLean.PaperProps1
-open PureBareEquiv (toBare ofBare)
+open PureBareCoreEquiv (toBare ofBare bare_superlinear_radial_morse
+  bare_theorem_2_weighted_full_kernel_dim_one bare_theorem_2_unweighted_full_kernel_dim_n_plus_one)
 variable {n : ℕ}
 set_option maxHeartbeats 1600000
 

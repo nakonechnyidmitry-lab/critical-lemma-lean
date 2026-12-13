@@ -1,5 +1,5 @@
 import HlsLean.PureBareDefinitions
-import HlsLean.Foundations.PureBareEquiv
+import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.ConformalAndEndpointLimit
 
 /-!
@@ -17,7 +17,7 @@ open scoped ENNReal ContDiff ZeroAtInfty NNReal
 
 namespace HlsLean.ConformalPure
 
-open PureBareEquiv (toBare)
+open PureBareCoreEquiv (toBare)
 
 variable {n : ℕ}
 

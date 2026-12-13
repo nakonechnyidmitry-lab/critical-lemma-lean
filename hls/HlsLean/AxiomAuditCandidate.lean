@@ -7,16 +7,15 @@ import Lean.Util.Sorry
 /-!
 # Audit of the public Stein–Weiss theorems
 
-Run this file from the package root with the three mathematical source
-headers and their compiled modules available. The driver never imports
-legacy façades. It compares the two import closures, checks every public
-type recursively and scans all loaded project declarations, including
-private helpers and generated code. A mismatch fails elaboration.
+Run from the package root. Compare source headers with compiled imports
+throughout the project graph. The only project edge inside the two
+dictionaries is from PureBareThm5Defs to PureBareDefinitions.
 
-At the Init and Mathlib boundary the type walk continues through signatures.
-Inside the dictionary it also follows bodies, proof fields, inductive
-families, recursor rules and projections. Proof dependencies are checked
-separately using Lean's transitive axiom collector.
+Follow all public signatures through Init and Mathlib signatures, and
+through both signatures and implementations in the dictionaries. Check
+also dictionary declarations unused by the façade. Independently check
+the transitive postulates of every loaded project declaration, including
+private and generated declarations and the current driver.
 -/
 
 open Lean Elab Command
@@ -24,26 +23,27 @@ open Lean Elab Command
 namespace HlsLean.AxiomAuditCandidate
 
 private def dictionary : Name := `HlsLean.PureBareDefinitions
+private def supplement : Name := `HlsLean.PureBareThm5Defs
 private def bridge : Name := `HlsLean.Foundations.PureBareCoreEquiv
 private def surface : Name := `HlsLean.MainCandidate
 private def driver : Name := `HlsLean.AxiomAuditCandidate
 
+private def isDictionary (m : Name) : Bool := m == dictionary || m == supplement
+
 private def project (m : Name) : Bool :=
-  (`HlsLean).isPrefixOf m || m.toString.startsWith "Scout"
+  (`HlsLean).isPrefixOf m || m.toString.startsWith "Scout" ||
+    #[`BiharmonicLean, `KlpLean, `MaxCutLean].any (·.isPrefixOf m)
 
 private def library (m : Name) : Bool :=
   (`Init).isPrefixOf m || (`Mathlib).isPrefixOf m
 
 private def allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
 
-/-- Reviewed type fingerprints. The five geometric statements also have
-a direct structural check against the original bare formulation. -/
-private def expected : Array (Name × UInt64) := #[
+/-- Theorems proved in the façade. The fingerprints include all implicit arguments. -/
+private def directResults : Array (Name × UInt64) := #[
   (`theorem_0_bound_and_existence, 2124964748),
   (`theorem_1_global_uniqueness_all_orders, 743223303),
   (`theorem_2i_full_spectrum_and_kernel, 2975913870),
-  (`pure_endpoint_mass_identity, 262476829),
-  (`pure_endpoint_both_edges, 1281454075),
   (`theorem_3i_classification, 1417787489),
   (`theorem_3ii_strip_and_compactness, 994871423),
   (`theorem_3iii_lane_emden, 3433331181),
@@ -54,14 +54,98 @@ private def expected : Array (Name × UInt64) := #[
   (`theorem_4_dual_unit_mazur, 2370119761),
   (`theorem_4_mixed_quadratic, 130764116),
   (`theorem_4_dual_map, 32259074),
-  (`pure_conformal_reduction_exact, 2339857571),
-  (`pure_conformal_optimizer, 2852318725),
   (`theorem_5_small_weight_bounds, 828800884),
+  (`pure_prop_15_conformal_dichotomy, 2873522729),
   (`theorem_6_smooth_analytic_hessian, 240495681),
-  (`pure_diagonal_hessian_exact, 2624578518),
   (`remark_1_admissibility, 1643140504),
   (`nonvacuity_all_regimes, 3860963890)
 ]
+
+/-- Each group fixes its defining module, namespace and exact inventory.
+Copies must preserve the entire type, universe parameters and proof reference. -/
+private def leaves : Array (Name × Name × Array (Name × UInt64)) := #[
+  (`HlsLean.Foundations.ConformalPureSurface, `HlsLean.ConformalPure, #[
+    (`pure_endpoint_mass_identity, 262476829),
+    (`pure_endpoint_both_edges, 1281454075),
+    (`pure_conformal_reduction_exact, 2339857571),
+    (`pure_conformal_optimizer, 2852318725),
+    (`pure_diagonal_hessian_exact, 2624578518)
+  ]),
+  (`HlsLean.Foundations.FunkHeckeLiebCounterexample, `HlsLean.FunkHeckeEx, #[
+    (`pure_lieb_diagonal_n4_alpha3_funk_hecke, 3728524272),
+    (`pure_theorem_6_unified_with_lieb_diagonal, 1517644190)
+  ]),
+  (`HlsLean.Foundations.ConformalHessianFourSquares, `HlsLean.ConformalHessian, #[
+    (`pure_prop_conformal_hessian_order, 2994100302),
+    (`pure_prop_conformal_hessian_coefficients, 2560764542),
+    (`pure_prop_conformal_hessian_four_squares, 657277298),
+    (`pure_prop_conformal_hessian_diag_curv, 2125134225)
+  ]),
+  (`HlsLean.Foundations.PaperPropositionsPart1, `HlsLean.PaperProps1, #[
+    (`pure_prop_1_sym, 1365610855),
+    (`pure_lem_1_rad_comp, 2695692321),
+    (`pure_prop_2_tails, 830716046),
+    (`pure_prop_3_reg_op, 3392398481),
+    (`pure_lem_2_and_prop_4_hardy, 2863655182),
+    (`pure_cor_1_rad_simp, 1756208383),
+    (`pure_prop_5_angular, 1768996055),
+    (`pure_lem_3_and_prop_6_pq_ge_1, 1599674571),
+    (`pure_prop_7_morse_comp, 1364387812),
+    (`pure_prop_8_chart, 3763487958)
+  ]),
+  (`HlsLean.Foundations.PaperPropositionsPart2, `HlsLean.PaperProps2, #[
+    (`pure_rem_1_admissibility_necessity, 2122189446),
+    (`pure_lem_4_5_6_and_prop_9_left_edge, 1370565503),
+    (`pure_prop_10_sublinear_strip, 240687022),
+    (`pure_prop_11_bounded_idx, 637907366),
+    (`pure_lem_7_and_prop_12_local_const, 1540488833),
+    (`pure_prop_13_nonradial_comp, 3634720732),
+    (`pure_lem_8_vanishing_weights, 3376003108),
+    (`pure_rem_2_dual_dist, 1076538976),
+    (`pure_prop_17_app_tp2, 2262271170)
+  ]),
+  (`HlsLean.Foundations.ParityStrengthenings, `HlsLean.ParityPolish, #[
+    (`pure_theorem_1_exact_biimplication, 627656783),
+    (`pure_theorem_3ii_strong_varying_Lp, 3213368582),
+    (`pure_rem_2_dual_mixed_bound, 3510067041),
+    (`pure_section6_fixed_phase_product, 2642246611),
+    (`pure_section6_dual_mixed_and_fixed_phase, 1152708032),
+    (`pure_theorem_6_contDiffOn_open, 1495252510),
+    (`pure_prop3_spatial_smoothness, 946466449)
+  ]),
+  (`HlsLean.Foundations.PureBareThm5Equiv, `HlsLean.PureBareThm5Equiv, #[
+    (`I_m_eq, 3259999101),
+    (`I_w_eq, 2965890571),
+    (`N_slot_eq, 1353608383),
+    (`N_eq, 4075378916),
+    (`ℓ_thm5_eq, 3350878911),
+    (`centered_mass, 922513617),
+    (`D_sq_mazur, 2363799437),
+    (`firstSpace_eq, 2196958922),
+    (`firstSpace_one, 1564796119),
+    (`C₁Norm_eq, 1459597139),
+    (`angular_norm_bounds, 2143643843),
+    (`ratioSet_eq, 1249624147),
+    (`localRatio_eq, 3640047627),
+    (`nonnegative_distances, 2372661719),
+    (`ratios_subset, 3752542872),
+    (`c_bestReal_eq, 3940072887),
+    (`c_locReal_eq, 1000170446),
+    (`c_bestComplex_eq, 4037309725),
+    (`c_locComplex_eq, 2213189431),
+    (`ratioFamilies_forall, 1815939134),
+    (`coefficient_limits_iff, 3796218034),
+    (`small_weight_best_upper, 3787983030),
+    (`small_weight_best_isBigO, 3842145097),
+    (`translation_quotient_limit, 702464830),
+    (`small_weight_dichotomy, 381557237),
+    (`conformal_quotient, 2347960012),
+    (`conformal_dichotomy, 1805638)
+  ])
+]
+
+private def expected : Array (Name × UInt64) :=
+  directResults ++ leaves.flatMap (fun g => g.2.2)
 
 private def moduleData (env : Environment) (m : Name) : CommandElabM ModuleData := do
   let some i := env.getModuleIdx? m | throwError "Missing module {m}"
@@ -81,15 +165,18 @@ private def checkHeader (env : Environment) (m : Name) : CommandElabM Unit := do
   let compiled := (← moduleData env m).imports.map (·.module)
   if msgs.hasErrors || (Elab.headerToImports header).map (·.module) != compiled then
     throwError "Source and compiled imports disagree for {m}"
-  if m == dictionary then
+  if isDictionary m then
     let explicit := compiled.filter (· != `Init)
-    if explicit.isEmpty then throwError "Empty dictionary import list"
+    unless explicit.any (fun imp => (`Mathlib).isPrefixOf imp) do
+      throwError "No specific Mathlib imports in {m}"
+    unless explicit.contains dictionary == (m == supplement) do
+      throwError "Unexpected dictionary edge in {m}"
     for imp in explicit do
+      if m == supplement && imp == dictionary then continue
       unless (`Mathlib).isPrefixOf imp && imp != `Mathlib do
-        throwError "Expected a specific Mathlib import, got {imp}"
+        throwError "Expected a specific Mathlib import in {m}, got {imp}"
 
-/-- Traverse the edges belonging to a single root, independently of what
-else is present in the driver. No project import may enter the dictionary. -/
+/-- Traverse each root independently, keeping the single dictionary edge explicit. -/
 private def importsOf (env : Environment) (root : Name) :
     CommandElabM (Std.HashSet Name) := do
   let mut seen : Std.HashSet Name := {}
@@ -99,22 +186,49 @@ private def importsOf (env : Environment) (root : Name) :
     if seen.contains m then continue
     if m == root || m == `HlsLean.Main || m == `HlsLean.Foundations.PureBareEquiv then
       throwError "Forbidden import {m} reachable from {root}"
-    if root == dictionary && project m then throwError "Dictionary imports {m}"
+    if isDictionary root && project m && !(root == supplement && m == dictionary) then
+      throwError "Unexpected project dependency {m} below {root}"
     if m == `Mathlib then throwError "Monolithic import below {root}"
     seen := seen.insert m
     for imp in (← moduleData env m).imports do
       unless seen.contains imp.module do pending := pending.push imp.module
   return seen
 
-private def checkImports (env : Environment) : CommandElabM (Nat × Nat) := do
-  for m in #[dictionary, bridge, surface] do checkHeader env m
+private def checkImports (env : Environment) : CommandElabM (Nat × Nat × Nat × Nat) := do
   let base ← importsOf env dictionary
+  let small ← importsOf env supplement
   let deps ← importsOf env surface
-  for m in #[dictionary, bridge, `HlsLean.Foundations.ConformalAndEndpointLimit] do
-    unless deps.contains m do throwError "Missing required dependency {m}"
+  let direct := (← moduleData env surface).imports.map (·.module)
+  for m in #[dictionary, supplement, bridge] ++ leaves.map Prod.fst do
+    unless direct.contains m && deps.contains m do throwError "Missing direct import {m}"
+  unless small.contains dictionary do throwError "Missing base dictionary"
   for m in #[`HlsLean.Main, `HlsLean.Foundations.PureBareEquiv] do
     if (env.getModuleIdx? m).isSome then throwError "Legacy module loaded by audit: {m}"
-  return (base.size, deps.size)
+  let mut checked := 0
+  for entry in env.header.modules do
+    if project entry.module then
+      unless entry.module == surface || deps.contains entry.module do
+        throwError "Extraneous project import in audit: {entry.module}"
+      checkHeader env entry.module
+      checked := checked + 1
+  return (base.size, small.size, deps.size, checked)
+
+/-- A re-export is a kernel theorem in the façade, with the exact source
+theorem as its proof. A name-resolution alias alone cannot pass. -/
+private def checkCopies (env : Environment) : CommandElabM Nat := do
+  let mut matched := 0
+  for (m, ns, results) in leaves do
+    for (short, _) in results do
+      let dest := surface ++ short
+      let src := ns ++ short
+      let some (.thmInfo copy) := env.find? dest | throwError "Missing theorem {dest}"
+      let some (.thmInfo orig) := env.find? src | throwError "Missing theorem {src}"
+      unless (← origin env src) == m do throwError "Unexpected source module for {src}"
+      unless copy.type == orig.type && copy.levelParams == orig.levelParams &&
+          copy.value == mkConst src (orig.levelParams.map mkLevelParam) do
+        throwError "Re-export mismatch between {dest} and {src}"
+      matched := matched + 1
+  return matched
 
 /-- The theorem statements agree term for term after moving the dictionary.
 This check needs only the lower-level theorems in the acyclic graph. -/
@@ -162,13 +276,15 @@ private def bodyReferences (env : Environment) (ci : ConstantInfo) :
 checks even dictionary declarations outside the public dependency graph. -/
 private def checkGraph (env : Environment) (roots : Array Name) :
     CommandElabM (Nat × Nat × Nat × Nat) := do
-  let data ← moduleData env dictionary
+  let base ← moduleData env dictionary
+  let small ← moduleData env supplement
+  let allNames := base.constNames ++ small.constNames
   let mut seen : Std.HashSet Name := {}
   let mut count := 0
   let mut used := 0
   let mut publicTotal := 0
   for fromTypes in #[true, false] do
-    let mut pending := if fromTypes then roots else data.constNames
+    let mut pending := if fromTypes then roots else allNames
     while let some n := pending.back? do
       pending := pending.pop
       if seen.contains n then continue
@@ -177,7 +293,7 @@ private def checkGraph (env : Environment) (roots : Array Name) :
       let some ci := env.find? n | throwError "Unknown constant {n} from {m}"
       if n == `sorryAx then throwError "Placeholder in type closure"
       pending := pending ++ ci.type.getUsedConstants
-      if m == dictionary then
+      if isDictionary m then
         unless (`HlsLean.PureBare).isPrefixOf (privateToUserName n) do
           throwError "Unexpected dictionary name {n}"
         count := count + 1
@@ -187,31 +303,71 @@ private def checkGraph (env : Environment) (roots : Array Name) :
     if fromTypes then
       used := count
       publicTotal := seen.size
-  unless count == data.constants.size do
-    throwError "Dictionary coverage mismatch {count} / {data.constants.size}"
+  unless count == base.constants.size + small.constants.size do
+    throwError "Dictionary coverage mismatch {count} / {base.constants.size} + {small.constants.size}"
   return (publicTotal, used, seen.size, count)
 
-private def checkAxioms (n : Name) : CommandElabM Unit := do
-  for ax in ← Lean.collectAxioms n do
-    unless allowed.contains ax do throwError "Forbidden axiom {ax} in {n}"
+private def checkAxioms (n : Name) (requireAll := false) : CommandElabM Unit := do
+  let deps ← Lean.collectAxioms n
+  for ax in deps do
+    unless allowed.contains ax do throwError "Forbidden postulate {ax} in {n}"
+  if requireAll && !allowed.all (fun ax => deps.contains ax) then
+    throwError "Unexpected postulate set {deps} in {n}"
 
-/-- Require a theorem in this exact module for every manifest entry.
-The reverse inclusion is checked in the project census. -/
-private def checkPublic (env : Environment) : CommandElabM (Array Name × Array String) := do
-  unless expected.size == 22 && (expected.map Prod.fst).toList.Nodup do
-    throwError "Expected 22 distinct named theorems"
+/-- The limits theorem can be a direct re-export or a transport to the
+pure dictionary. In both cases its proof must use a theorem from the
+completed module. Follow any intermediate proofs in the façade. -/
+private def usesTheoremFrom (env : Environment) (m : Name) (proof : Expr) :
+    CommandElabM Bool := do
+  let mut pending := proof.getUsedConstants
+  let mut seen : Std.HashSet Name := {}
+  while let some n := pending.back? do
+    pending := pending.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let src ← origin env n
+    if src != m && src != surface then continue
+    let some ci := env.find? n | throwError "Missing proof dependency {n}"
+    if src == m && ci.isTheorem then return true
+    if let some v := ci.value? (allowOpaque := true) then
+      pending := pending ++ v.getUsedConstants
+  return false
+
+/-- Only an explicit import activates the reserved name. The same type,
+postulate and inventory checks apply to it as to the existing results. -/
+private def checkLimitsSlot (env : Environment) : CommandElabM (Array Name) := do
+  let m := `HlsLean.Foundations.Theorem5LimitsCompletion
+  unless (← moduleData env surface).imports.any (·.module == m) do
+    if (env.getModuleIdx? m).isSome then throwError "Indirect import of {m}"
+    return #[]
+  let n := surface ++ `theorem_5_small_weight_limits
+  let some (.thmInfo dest) := env.find? n | throwError "Missing theorem {n}"
+  unless ← usesTheoremFrom env m dest.value do
+    throwError "The proof of {n} must use a theorem from {m}"
+  return #[n]
+
+/-- The census checks the reverse inclusion, including unexpected public names. -/
+private def checkPublic (env : Environment) :
+    CommandElabM (Array Name × Array Name × Array String) := do
+  unless expected.size == 82 && (expected.map Prod.fst).toList.Nodup do
+    throwError "Expected 82 distinct named theorems before the limits block"
+  let targets := (expected.map fun item => surface ++ item.1) ++ (← checkLimitsSlot env)
   let mut roots := #[]
   let mut items := #[]
-  for (short, signature) in expected do
-    let n := surface ++ short
+  for n in targets do
     let some (.thmInfo thm) := env.find? n | throwError "Missing theorem {n}"
     unless (← origin env n) == surface do throwError "Wrong origin for {n}"
-    unless hash thm.type == signature do
-      throwError "Changed type for {n}, expected {signature}, got {hash thm.type}"
-    checkAxioms n
+    let short := n.replacePrefix surface Name.anonymous
+    match expected.find? (·.1 == short) with
+    | some (_, signature) =>
+      unless hash thm.type == signature do
+        throwError "Changed type for {n}, expected {signature}, got {hash thm.type}"
+    | none =>
+      unless short == `theorem_5_small_weight_limits do throwError "Unregistered theorem {n}"
+    checkAxioms n true
     roots := roots ++ thm.type.getUsedConstants
     items := items.push s!"{short}={hash thm.type}"
-  return (roots, items)
+  return (targets, roots, items)
 
 private def checkDeclaration (m : Name) (ci : ConstantInfo) : CommandElabM Unit := do
   if let .axiomInfo _ := ci then throwError "Local postulate {ci.name} in {m}"
@@ -223,11 +379,11 @@ private def checkDeclaration (m : Name) (ci : ConstantInfo) : CommandElabM Unit 
 
 /-- Include all project modules in the environment, even those unused by
 the named proofs. Inspect the running audit itself from the local map. -/
-private def census (env : Environment) : CommandElabM (Nat × Nat × Nat × Nat) := do
+private def census (env : Environment) (targets : Array Name) :
+    CommandElabM (Nat × Nat × Nat × Nat) := do
   unless env.mainModule == driver do throwError "Run this file as {driver}"
-  let targets := expected.map fun item => surface ++ item.1
   let mut hls := 0
-  let mut scouts := 0
+  let mut other := 0
   let mut decls := 0
   let mut unexpected : Array Name := #[]
   let mut found := 0
@@ -242,7 +398,7 @@ private def census (env : Environment) : CommandElabM (Nat × Nat × Nat × Nat)
         throwError "Foreign declaration {n} in {m}"
       continue
     unless entry.hasData do throwError "No loaded declarations for {m}"
-    if (`HlsLean).isPrefixOf m then hls := hls + 1 else scouts := scouts + 1
+    if (`HlsLean).isPrefixOf m then hls := hls + 1 else other := other + 1
     for ci in data.constants do
       checkDeclaration m ci
       let n := ci.name
@@ -260,20 +416,22 @@ private def census (env : Environment) : CommandElabM (Nat × Nat × Nat × Nat)
     checkDeclaration driver ci
     localCount := localCount + 1
   unless unexpected.isEmpty do throwError "Unlisted declarations {unexpected}"
-  return (hls, scouts, decls, localCount)
+  return (hls, other, decls, localCount)
 
 private def audit : CommandElabM Unit := do
   let env ← getEnv
-  let (base, deps) ← checkImports env
+  let (base, small, deps, headers) ← checkImports env
+  let copies ← checkCopies env
   checkConformal env
-  let (roots, items) ← checkPublic env
+  let (targets, roots, items) ← checkPublic env
   let (symbols, used, total, full) ← checkGraph env roots
-  let (hls, scouts, decls, localCount) ← census env
-  logInfo m!"PASS MainCandidate theorems={items.size} conformalMatches=5 typeLeaks=0\n\
-    dictionaryImports={base} projectImports=0 candidateImports={deps} legacyMain=0 legacyEquiv=0\n\
+  let (hls, other, decls, localCount) ← census env targets
+  logInfo m!"PASS MainCandidate theorems={items.size} exactCopies={copies} conformalMatches=5 typeLeaks=0 limitsSlot={targets.size - expected.size}\n\
+    baseImports={base} thm5Imports={small} dictionaryEdges=1 foreignProjectImports=0\n\
+    headers={headers} candidateImports={deps} legacyMain=0 legacyEquiv=0\n\
     typeSymbols={symbols} dictionaryUsed={used} fullSymbols={total} dictionarySize={full}\n\
-    loadedHLS={hls} loadedScout={scouts} importedDecls={decls} auditDecls={localCount}\n\
-    localAxioms=0 forbiddenAxioms=0 sorryAx=0 allowed={allowed}\n\
+    loadedHLS={hls} otherProjectModules={other} importedDecls={decls} auditDecls={localCount}\n\
+    localAxioms=0 forbiddenAxioms=0 sorryAx=0 publicPostulates={allowed}\n\
     {String.intercalate " " items.toList}"
 
 set_option maxHeartbeats 50000000 in

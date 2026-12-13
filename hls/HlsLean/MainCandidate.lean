@@ -1,4 +1,5 @@
 import HlsLean.PureBareDefinitions
+import HlsLean.PureBareThm5Defs
 import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.HighOrderGlobalUniqueness
 import HlsLean.Foundations.TwoSlotStability
@@ -12,6 +13,23 @@ import HlsLean.Foundations.Theorem6IFTCompletion
 import HlsLean.Foundations.LocalBianchiEgnell
 import HlsLean.Foundations.ConformalAndEndpointLimit
 
+import HlsLean.Foundations.ConformalPureSurface
+import HlsLean.Foundations.FunkHeckeLiebCounterexample
+import HlsLean.Foundations.ConformalHessianFourSquares
+import HlsLean.Foundations.PaperPropositionsPart1
+import HlsLean.Foundations.PaperPropositionsPart2
+import HlsLean.Foundations.ParityStrengthenings
+import HlsLean.Foundations.PureBareThm5Equiv
+import Batteries.Tactic.Alias
+
+/- BEGIN THEOREM 5 / PROPOSITION 14 INSERTION POINT
+Replace this comment with a single block starting with the import of
+HlsLean.Foundations.Theorem5LimitsCompletion, then declare
+HlsLean.MainCandidate.theorem_5_small_weight_limits in the pure vocabulary.
+Include both coefficient limits for all three scalar classes and the
+first angular gap asymptotic. No part of this block is assumed below.
+END THEOREM 5 / PROPOSITION 14 INSERTION POINT -/
+
 /-!
 # Critical HLS and Stein–Weiss inequalities
 
@@ -19,16 +37,17 @@ The numbering follows the paper. The second Lebesgue exponent is `q` here
 (`r` in the paper). Throughout, `BareExponents n` includes `0 < α < n`.
 The boundary statements use unrestricted real parameters instead.
 
-Each statement uses the independent dictionary in `PureBareDefinitions`.
-The comparison with the analytic development is confined to proofs.
-The five conformal statements are transported here directly from
-`ConformalAndEndpointLimit`. The audit compares their elaborated types,
-including all implicit arguments, with the originals under this transport.
+The public statements use PureBareDefinitions and its small-weight
+extension PureBareThm5Defs. Each re-export is a theorem in this module
+with the original elaborated type and universe parameters. The audit
+also compares the five conformal signatures to the bare formulations
+after moving them to the pure dictionary.
 
 Theorem 2(ii) uses approximation numbers indexed from zero. The indices
 one and two give the second and third singular values respectively.
-Theorem 5 includes the conformal reduction and linear upper bounds.
-The two general first-order limits are reserved for a later insertion.
+Theorem 5 includes the fixed-translation limit, conformal reduction and
+linear upper bounds. Its general first-order limits and Proposition 14
+remain open in this file.
 -/
 
 noncomputable section
@@ -107,6 +126,9 @@ theorem theorem_1_global_uniqueness_all_orders (e : BareExponents n) :
     have hs := (Thm2Spec.bare_optimizer_potentials (toBare e) f g h).2.1
     have hm := Thm2Spec.bare_optimizer_morse (toBare e) f g h
     exact ⟨hs, hm, solutions _ _ hs hm⟩
+
+/-- **1 (S4).** Exact equivalences in all three classes and the potential criterion. -/
+alias pure_theorem_1_exact_biimplication := ParityPolish.pure_theorem_1_exact_biimplication
 
 set_option maxHeartbeats 2800000 in
 /-- **2(i).** The first three radial levels are attained successive maxima
@@ -289,226 +311,8 @@ theorem theorem_2i_full_spectrum_and_kernel (n : ℕ) :
 
 /-! ## 2(ii). Normalized endpoint equation and limits at both ends -/
 
-section Endpoints
-
-open Real
-
-set_option maxHeartbeats 2500000 in
-/-- The subtracted equation forces mass one, regularity and the exact tail.
-The projected compact operator is unique. Only the final implication uses
-a bound on its norm. -/
-theorem pure_endpoint_mass_identity {α : ℝ} (ha : 0 < α) (ho : α < min 2 (n:ℝ))
-    (F : EuclideanSpace ℝ (Fin n) → ℝ) (z : F 0 = 1) (p : ∀ x, 0 < F x)
-    (a : ∀ x y, ‖x‖ ≤ ‖y‖ → F y ≤ F x) (i : Integrable F)
-    (eq : let l := (n:ℝ)-α
-          let q := α/l
-          let V := fun y => ∫ w, ‖y-w‖ ^ (-l) * F w
-          let areaN := (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere.real univ
-          ∀ x, let g := fun y => (‖x-y‖ ^ (-l) - ‖y‖ ^ (-l)) * (V y)^q
-               Integrable g ∧ log (F x) = ((n:ℝ)*(q+1)/areaN) * ∫ y, g y) :
-    let areaN := (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere.real univ
-    let lam := (n:ℝ)-α
-    let q := α/lam
-    let Ω := fun (a r s : ℝ) => s ^ (-((n:ℝ)-a)) *
-      ∑' j : ℕ, ((ascPochhammer ℝ j).eval (((n:ℝ)-a)/2) *
-        (ascPochhammer ℝ j).eval (1-a/2)) /
-        ((ascPochhammer ℝ j).eval ((n:ℝ)/2) * (j.factorial:ℝ)) * (r/s)^(2*j)
-    let lag := fun (a b c z : ℝ) => if z = 0 then 0 else
-      exp (-b * max z 0 - c * max (-z) 0) * Ω a (exp (-|z|)) 1
-    let k := lag α lam 0
-    let ρ := fun (f : ℝ → ℝ) t => exp ((n:ℝ)*t) * (areaN * f t)
-    let B := fun (f : ℝ → ℝ) (t : ℝ) => ∫ z, k z * ρ f (t+z)
-    let μ := fun f => (volume.withDensity (fun t => ENNReal.ofReal (ρ f t))).map Real.exp
-    let η := fun f => (volume.withDensity (fun t => ENNReal.ofReal (B f t ^ (q+1)))).map Real.exp
-    let Op := fun (f : ℝ → ℝ) => Lp ℝ 2 (η f) →L[ℝ] Lp ℝ 2 (μ f)
-    let second := fun f (M : Op f) =>
-      ⨅ R : {R : Op f // R.rank ≤ (↑(1:ℕ) : Cardinal)}, ‖M - R.val‖₊
-    let A := fun f (r s : ℝ) => (if r < s then Ω α r s else Ω α s r) /
-      (exp (-lam * log s) * B f (log s))
-    let acts := fun f (M : Op f) =>
-      (∀ w, (∫ r, M w r ∂μ f) = 0) ∧
-      ∀ w : Lp ℝ 2 (η f), (∃ b C : ℝ, ∀ᵐ y ∂η f, ‖w y‖ ≤ C ∧ (y ∉ Iio b → w y = 0)) →
-        ∃ c : ℝ, M w =ᵐ[μ f] fun r =>
-          √((n:ℝ)*(q+1)*q) * (∫ y, A f r y * w y ∂η f) - c
-    let result := fun (f : ℝ → ℝ) =>
-      ContDiff ℝ 1 f ∧ Tendsto f atBot (𝓝 1) ∧
-      (∃ C > 0, Tendsto (fun t => exp ((n:ℝ)*(q+1)*t) * f t) atTop (𝓝 C)) ∧
-      Tendsto (B f) atTop (𝓝 1) ∧ IsProbabilityMeasure (μ f) ∧
-      ∃ M : Op f, acts f M ∧ IsCompactOperator M ∧
-        (∀ N : Op f, acts f N → N = M) ∧
-        (0 < ‖M‖ → (second f M : ℝ) < ‖M‖) ∧
-        (‖M‖ ≤ 1 → (second f M : ℝ)^2 < 1)
-    (∫ y, F y) = 1 ∧ Continuous F ∧ ∀ v : EuclideanSpace ℝ (Fin n), ‖v‖ = 1 →
-      result (fun t : ℝ => F (exp t • v)) :=
-  ConformalEndpoint.bare_endpoint_mass_identity ha ho F z p a i eq
-
-set_option maxHeartbeats 5000000 in
-/-- **2(ii).** The unique normalized, radially stable solution is strictly
-decreasing in radius. Both edges converge to it locally uniformly and in L¹,
-with the same limiting squared singular value below one. This includes the
-uniform finite gap and the quadratic remainder on a transverse section. -/
-theorem pure_endpoint_both_edges {α : ℝ} (ha : 0 < α) (ho : α < min 2 (n:ℝ)) :
-    let V : Type := EuclideanSpace ℝ (Fin n)
-    let H : Type := Lp ℝ 2 (volume : Measure ℝ)
-    let Y : Type := C₀(ℝ,ℝ) × C₀(ℝ,ℝ)
-    let areaN := (volume : Measure V).toSphere.real univ
-    let lam := (n:ℝ)-α
-    let q := α/lam
-    let Ω := fun (a r s : ℝ) => s ^ (-((n:ℝ)-a)) *
-      ∑' j : ℕ, ((ascPochhammer ℝ j).eval (((n:ℝ)-a)/2) *
-        (ascPochhammer ℝ j).eval (1-a/2)) /
-        ((ascPochhammer ℝ j).eval ((n:ℝ)/2) * (j.factorial:ℝ)) * (r/s)^(2*j)
-    let lag := fun (a b c z : ℝ) => if z = 0 then 0 else
-      exp (-b * max z 0 - c * max (-z) 0) * Ω a (exp (-|z|)) 1
-    let K := fun (e : BareExponents n) z => areaN * lag e.α e.b e.a z
-    let U := fun (b : ℝ) (w : C₀(ℝ,ℝ)) (y : V) => exp (-(b * log ‖y‖)) * w (log ‖y‖)
-    let pair := fun (e : BareExponents n) (x : Y) =>
-      let J := ∫ y, U e.a x.1 y ^ (e.P+1)
-      (fun y => J ^ (-(1/e.p)) * U e.a x.1 y ^ e.P,
-       fun y => J ^ (-(1/e.q)) * U e.b x.2 y ^ e.Q)
-    let sv := fun (T : H →L[ℝ] H) (j : ℕ) =>
-      ⨅ R : {R : H →L[ℝ] H // R.rank ≤ j}, ‖T - R.val‖₊
-    let rows := fun (e : BareExponents n) (x : Y) =>
-      (∀ t, 0 < x.1 t) ∧ (∀ t, 0 < x.2 t) ∧
-      (∫ t, Real.sign t * x.1 t ^ (e.P+1)) = 0 ∧
-      (∀ t, x.1 t = ∫ z, K e z * x.2 (t-z) ^ e.Q) ∧
-      (∀ t, x.2 t = ∫ z, K e z * x.1 (t+z) ^ e.P)
-    let action := fun (e : BareExponents n) (x : Y) (T : H →L[ℝ] H) =>
-      ∀ w : H, ∀ᵐ t, Integrable (fun s => x.1 t ^ ((e.P-1)/2) *
-        K e (t-s) * x.2 s ^ ((e.Q-1)/2) * w s) ∧
-        T w t = ∫ s, x.1 t ^ ((e.P-1)/2) * K e (t-s) * x.2 s ^ ((e.Q-1)/2) * w s
-    let regular := fun (e : BareExponents n) (x : Y) (u : ℝ) (T : H →L[ℝ] H) =>
-      rows e x ∧ 0 < u ∧ Tendsto (fun t => exp (-e.a*t) * x.1 t) atBot (𝓝 u) ∧
-        action e x T ∧ e.P*e.Q*(sv T 2 : ℝ)^2 < 1
-    let finiteData := fun (e : BareExponents n) (L R : V → ℝ)
-        (x : Y) (u : ℝ) (T : H →L[ℝ] H) =>
-      (rows e x ∧ IsBareExtremal e (pair e x).1 (pair e x).2 ∧
-        SameNormalizedOrbit e (pair e x).1 (pair e x).2 L R) ∧
-      0 < u ∧ Tendsto (fun t => exp (-e.a*t) * x.1 t) atBot (𝓝 u) ∧ action e x T ∧
-      e.P*e.Q*(sv T 1 : ℝ)^2 = 1 ∧ e.P*e.Q*(sv T 2 : ℝ)^2 < 1
-    let src := fun (f : ℝ → ℝ) (x : V) => if ‖x‖ = 0 then 1 else f (log ‖x‖)
-    let W := fun (e : BareExponents n) (x : Y) (u : ℝ) =>
-      let c := (e.a*(e.Q+1)/areaN) ^ (1 / (e.P*e.Q-1))
-      src (fun t => (exp (-e.a*t) * (x.1 (t + log (c / u) / e.a) / c)) ^ e.P)
-    let persists := fun (E : ℕ → BareExponents n) (f : ℝ → ℝ) =>
-      ∀ y : V, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
-        ∃ (x : Y) (u : ℝ) (T : H →L[ℝ] H), regular (E i) x u T ∧
-          dist (W (E i) x u y) (src f y) < ε
-    let k := lag α lam 0
-    let ρ := fun (f : ℝ → ℝ) t => exp ((n:ℝ)*t) * (areaN * f t)
-    let B := fun (f : ℝ → ℝ) (t : ℝ) => ∫ z, k z * ρ f (t+z)
-    let μ := fun f => (volume.withDensity (fun t => ENNReal.ofReal (ρ f t))).map Real.exp
-    let η := fun f => (volume.withDensity (fun t => ENNReal.ofReal (B f t ^ (q+1)))).map Real.exp
-    let Op := fun (f : ℝ → ℝ) => Lp ℝ 2 (η f) →L[ℝ] Lp ℝ 2 (μ f)
-    let second := fun f (M : Op f) =>
-      ⨅ R : {R : Op f // R.rank ≤ (↑(1:ℕ) : Cardinal)}, ‖M - R.val‖₊
-    let A := fun f (r s : ℝ) => (if r < s then Ω α r s else Ω α s r) /
-      (exp (-lam * log s) * B f (log s))
-    let acts := fun f (M : Op f) =>
-      (∀ w, (∫ r, M w r ∂μ f) = 0) ∧
-      ∀ w : Lp ℝ 2 (η f), (∃ b C : ℝ, ∀ᵐ y ∂η f, ‖w y‖ ≤ C ∧ (y ∉ Iio b → w y = 0)) →
-        ∃ c : ℝ, M w =ᵐ[μ f] fun r =>
-          √((n:ℝ)*(q+1)*q) * (∫ y, A f r y * w y ∂η f) - c
-    let stable := fun f =>
-      src f 0 = 1 ∧ (∀ y, 0 < src f y) ∧
-      (∀ x y, ‖x‖ ≤ ‖y‖ → src f y ≤ src f x) ∧ Integrable (src f) ∧
-      (let Z := fun y => ∫ z, ‖y-z‖ ^ (-lam) * src f z
-       ∀ x, let Hx := fun y => (‖x-y‖ ^ (-lam) - ‖y‖ ^ (-lam)) * (Z y)^q
-            Integrable Hx ∧ log (src f x) = ((n:ℝ)*(q+1)/areaN) * ∫ y, Hx y) ∧
-      ∃ M : Op f, acts f M ∧ ‖M‖ ≤ 1
-    let limit := fun f (M : Op f) => stable f ∧ (∫ y, src f y) = 1 ∧ ContDiff ℝ 1 f ∧
-      IsProbabilityMeasure (μ f) ∧ acts f M ∧ ‖M‖ = 1 ∧ IsCompactOperator M ∧
-      (second f M : ℝ)^2 < 1 ∧
-      (∀ t, log (f t) = (n:ℝ)*(q+1) *
-        (-(∫ s in Iio t, B f s ^ q) + ∫ z, (k z - (if z < 0 then 1 else 0)) * B f (t-z) ^ q)) ∧
-      Continuous (src f)
-    let strictLocal := fun f =>
-      let R := ρ f
-      let V := fun (r : ℝ → ℝ) (t : ℝ) => ∫ z, k z * r (t+z)
-      let probe := fun (W : H) (r : ℝ → ℝ) => ∫ t, (√(R t) * W t) * (r t / R t)
-      let den := fun (r : ℝ → ℝ) t =>
-        r t * log (r t) - R t * log (R t) - (n:ℝ)*t*(r t - R t)
-      let pot := fun (r : ℝ → ℝ) t => V r t ^ (q+1) - V R t ^ (q+1)
-      let gap := fun (r : ℝ → ℝ) => (∫ t, den r t) - (n:ℝ) * ∫ t, pot r t
-      let functional := fun (e : BareExponents n) (r : ℝ → ℝ) =>
-        let ε := e.a * (e.Q+1)
-        let D := ∫ t, exp (-ε*t) * V r t ^ (e.Q+1)
-        let N := ∫ t, r t * (exp (-(n:ℝ)*t) * r t) ^ (e.p-1)
-        (n:ℝ) * (log (ε * D) / ε) - log N / (e.p-1)
-      let value := (n:ℝ) * (∫ t, V R t ^ (q+1) - (if 0 < t then 1 else 0)) -
-        ∫ t, R t * log (exp (-(n:ℝ)*t) * R t)
-      ∃ (W : H) (l h δ : ℝ), 0 < l ∧ l < 1 ∧ 1 < h ∧ h ≤ 2 ∧ 0 < δ ∧
-        (∀ᶠ ε in 𝓝[>] (0:ℝ),
-          let m := fun z => probe W (fun t => R (z+t))
-          (m (-ε) < probe W R ∧ probe W R < m ε) ∨
-          (m ε < probe W R ∧ probe W R < m (-ε))) ∧
-        (let tests := fun r : ℝ → ℝ =>
-           Measurable r ∧ (∫ t, r t) = 1 ∧ (∀ t, 0 ≤ r t ∧ r t ≤ h * R t) ∧
-           (∀ t, l * V R t ≤ V r t) ∧ probe W r = probe W R
-         ∀ E : ℕ → BareExponents n, (∀ i, (E i).α = α) →
-           (∀ i, IsUnweightedSymmetric (E i)) → Tendsto (fun i => (E i).a) atTop (𝓝 0) →
-           ∃ y : ℕ → ℝ → ℝ, (∀ i, tests (y i) ∧
-             ∀ r, tests r → functional (E i) r ≤ functional (E i) (y i)) ∧
-             Tendsto (fun i => ∫ t, (y i t - R t)^2 / R t) atTop (𝓝 0) ∧
-             Tendsto (fun i => ∫ t, ‖y i t - R t‖) atTop (𝓝 0) ∧
-             Tendsto (fun i => functional (E i) (y i)) atTop (𝓝 value)) ∧
-        ∀ r : ℝ → ℝ, Measurable r → (∫ t, r t) = 1 →
-          (∀ t, 0 ≤ r t ∧ r t ≤ h * R t) → (∀ t, l * V R t ≤ V r t) →
-          probe W r = probe W R →
-          Integrable (den r) ∧ Integrable (pot r) ∧
-          Integrable (fun t => (r t - R t)^2 / R t) ∧
-          δ * (∫ t, (r t - R t)^2 / R t) ≤ gap r ∧ (gap r ≤ 0 → r =ᵐ[volume] R)
-    let conv := fun (X : ℕ → V → ℝ) (g : ℕ → ℝ) (f : ℝ → ℝ) (M : Op f) =>
-      TendstoLocallyUniformly X (src f) atTop ∧
-      Tendsto (fun j => eLpNorm (X j - src f) 1 volume) atTop (𝓝 0) ∧
-      Tendsto g atTop (𝓝 ((second f M : ℝ)^2))
-    let result := fun f (M : Op f) (D : ℕ → BareExponents n) (L R : ℕ → V → ℝ) =>
-      ∃ (x : ℕ → Y) (u : ℕ → ℝ) (T : ℕ → H →L[ℝ] H),
-        (∀ i, finiteData (D i) (L i) (R i) (x i) (u i) (T i)) ∧
-        let X := fun i => W (D i) (x i) (u i)
-        let g := fun i => (D i).P*(D i).Q*(sv (T i) 2 : ℝ)^2
-        conv X g f M ∧ ∀ k, persists D k ↔ k = f
-    (∃ b < (1:ℝ), ∀ e : BareExponents n, e.α = α → IsUnweightedSymmetric e →
-      ∀ F G : V → ℝ, IsBareExtremal e F G →
-      ∃ (x : Y) (u : ℝ) (T : H →L[ℝ] H), finiteData e F G x u T ∧ e.P*e.Q*(sv T 2 : ℝ)^2 ≤ b ∧
-        ∀ (y : Y) v S, regular e y v S → x = y ∧ u = v ∧ T = S) ∧
-    {k | stable k}.Countable ∧
-    (∀ k, stable k → strictLocal k) ∧
-    (∀ k, stable k → (∃ M : Op k, limit k M) ∧
-      ∃ ε > (0:ℝ), ∀ g, stable g → (∀ t, dist (log (g t)) (log (k t)) < ε) → g = k) ∧
-    ∃ (f : ℝ → ℝ) (M : Op f), limit f M ∧
-    (∀ N : Op f, acts f N → N = M) ∧
-    (∀ x y : V, ‖x‖ < ‖y‖ → src f y < src f x) ∧
-    (∀ k, stable k → k = f) ∧
-    (∀ F : V → ℝ, F 0 = 1 → (∀ x, 0 < F x) →
-      (∀ x y, ‖x‖ ≤ ‖y‖ → F y ≤ F x) → Integrable F →
-      (let Z := fun y => ∫ z, ‖y-z‖ ^ (-lam) * F z
-       ∀ x, let Hx := fun y => (‖x-y‖ ^ (-lam) - ‖y‖ ^ (-lam)) * (Z y)^q
-            Integrable Hx ∧ log (F x) = ((n:ℝ)*(q+1)/areaN) * ∫ y, Hx y) →
-      ∀ v : V, ‖v‖ = 1 →
-        (let r := fun t : ℝ => F (exp t • v)
-         ∃ N : Op r, acts r N ∧ ‖N‖ ≤ 1) → F = src f) ∧
-    ∀ (E : ℕ → BareExponents n) (F G : ℕ → V → ℝ),
-    (∀ i, IsBareExtremal (E i) (F i) (G i)) → (∀ i, (E i).α = α) →
-    (∀ i, IsUnweightedSymmetric (E i)) →
-    (Tendsto (fun i => (E i).a - (E i).β) atTop (𝓝 0) → result f M E F G) ∧
-    (Tendsto (fun i => (E i).b - (E i).γ) atTop (𝓝 0) →
-      result f M (fun i => (E i).swap) G F) := by
-  intro V H Y areaN lam q Ω lag K U pair sv rows action regular finiteData src W persists
-    k ρ B μ η Op second A acts stable limit strictLocal conv result
-  obtain ⟨⟨b, hb, bound⟩, countable, localMax, isolated, f, M, hM, unique, decreasing,
-      stableUnique, physicalUnique, edges⟩ := ConformalEndpoint.bare_endpoint_both_edges ha ho
-  refine ⟨⟨b, hb, fun e => bound (toBare e)⟩, countable, ?_, isolated, f, M, hM, unique,
-    decreasing, stableUnique, physicalUnique, ?_⟩
-  · intro g hg
-    obtain ⟨w, l, h, δ, hl, lh, hh, h₂, hδ, transverse, attain, gap⟩ := localMax g hg
-    exact ⟨w, l, h, δ, hl, lh, hh, h₂, hδ, transverse,
-      fun E => attain (fun i => toBare (E i)), gap⟩
-  · intro E F G opt order unweighted
-    -- Swapping the slots commutes definitionally with transport.
-    exact edges (fun i => toBare (E i)) F G opt order unweighted
-
-end Endpoints
+alias pure_endpoint_mass_identity := ConformalPure.pure_endpoint_mass_identity
+alias pure_endpoint_both_edges := ConformalPure.pure_endpoint_both_edges
 
 /-! ## 3. Positive solutions -/
 
@@ -634,6 +438,9 @@ theorem theorem_3ii_strip_and_compactness (n : ℕ) (hn : 1 ≤ n) :
         hα.1 hα.2 hc (fun i => toBare (E i)) U V M
         (fun i => (he i).1.1) (fun i => (he i).1.2) (fun i => (he i).2) hs sol idx
       exact ⟨φ, fromBare e, data⟩
+
+/-- **3(ii) (S2).** Common subsequence with strong convergence in the varying norms. -/
+alias pure_theorem_3ii_strong_varying_Lp := ParityPolish.pure_theorem_3ii_strong_varying_Lp
 
 /-- **3(iii).** The distributional fractional Lane–Emden system is
 equivalent to the two normalized Riesz equations on the critical hyperbola. -/
@@ -836,6 +643,9 @@ theorem theorem_4_exact_local_constant (e : BareExponents n) :
       exact ⟨⟨f.aestronglyMeasurable, a.trans_lt ENNReal.one_lt_top⟩,
         ⟨g.aestronglyMeasurable, b.trans_lt ENNReal.one_lt_top⟩, a, b⟩
 
+/-- **4.** Physical Funk–Hecke example with local constant 1/8 below the spectral value 7/48. -/
+alias pure_lieb_diagonal_n4_alpha3_funk_hecke := FunkHeckeEx.pure_lieb_diagonal_n4_alpha3_funk_hecke
+
 set_option maxHeartbeats 1800000 in
 /-- **4.** In each class a single sequence realizes both obstructions to
 changing the exponent two. Here δ denotes the squared Mazur distance.
@@ -1024,62 +834,20 @@ theorem theorem_4_dual_map (e : BareExponents n) :
     rw [eq]
     exact d
 
+/-! ### Remark 2 and the fixed-phase product bound (S3) -/
+
+alias pure_rem_2_dual_mixed_bound := ParityPolish.pure_rem_2_dual_mixed_bound
+alias pure_section6_fixed_phase_product := ParityPolish.pure_section6_fixed_phase_product
+alias pure_section6_dual_mixed_and_fixed_phase := ParityPolish.pure_section6_dual_mixed_and_fixed_phase
+
 /-! ## 5. Small weights
 
 The physical quotient fixes the optimal dilation. The estimates below also
 apply to perturbations of nonconformal unweighted optimizers.
 -/
 
-section Conformal
-
-open Real
-
-/-- The normalized bubble has optimal length `√(1+h²)` and optimal reciprocal
-scale `1/√(1+h²)`. The minimum occurs at a positive displacement exactly in
-dimensions one and two. -/
-theorem pure_conformal_reduction_exact (hn : 1 ≤ n)
-    (v : EuclideanSpace ℝ (Fin n)) (hv : ‖v‖ = 1) :
-    let b := fun x : EuclideanSpace ℝ (Fin n) => ((1+‖x‖^2)^n)⁻¹
-    let Z := ∫ x, b x
-    let m := fun x => Z⁻¹ * b x
-    let L := fun h : ℝ => ∫ x, m x * log (‖x + h • v‖ / ‖x‖)
-    let I := fun h r : ℝ => ∫ x, (√(m (x + h • v)) -
-      r ^ ((n:ℝ)/2) * √(m (r • x))) ^ 2
-    let D₂ := fun h => 2 * sInf (I h '' Ioi 0)
-    let Q := fun h => L h / D₂ h
-    let H := fun u => (∫ t in (0:ℝ)..π, sin t ^ (n-1))⁻¹ *
-      ∫ t in (0:ℝ)..π, sin t ^ (n-1) * (cosh u + sinh u * cos t) ^ (-(n:ℝ)/2)
-    let a := ((n:ℝ)+1)/(n:ℝ)^2
-    0 < Z ∧ Integrable m ∧ (∫ x, m x) = 1 ∧ (∀ x, 0 < m x) ∧
-    (∀ h > 0, L h = log (1+h^2)/2 ∧
-      let R := √(1+h^2)
-      (∀ r > 0, r ≠ R⁻¹ → I h R⁻¹ < I h r) ∧
-      (∀ ρ > 0, ρ ≠ R → I h R⁻¹ < I h ρ⁻¹) ∧
-      D₂ h = 2 * I h R⁻¹) ∧
-    (∀ u > 0, L (sinh u) = log (cosh u) ∧ D₂ (sinh u) = 4*(1-H u) ∧
-      Q (sinh u) = log (cosh u) / (4*(1-H u))) ∧
-    Tendsto Q (𝓝[>] 0) (𝓝 a) ∧ 0 < sInf (Q '' Ioi 0) ∧
-      ((3 ≤ n ∧ sInf (Q '' Ioi 0) = a ∧ ∀ h > 0, a < Q h) ∨
-       ((n = 1 ∨ n = 2) ∧ sInf (Q '' Ioi 0) < a ∧
-         ∃! h : ℝ, 0 < h ∧ ∀ t > 0, t ≠ h → Q h < Q t)) :=
-  ConformalEndpoint.bare_conformal_reduction_exact hn v hv
-
-/-- On the Lieb diagonal the two optimizer densities equal the normalized
-bubble pointwise. The mass and sharp constant have explicit Gamma formulas. -/
-theorem pure_conformal_optimizer (e : BareExponents n) (h : IsDiagonalLieb e) :
-    let Z := ∫ x : EuclideanSpace ℝ (Fin n), ((1+‖x‖^2)^n)⁻¹
-    let m := fun x : EuclideanSpace ℝ (Fin n) => Z⁻¹ * ((1+‖x‖^2)^n)⁻¹
-    let f := fun x => Z ^ (-(1/e.p)) * liebBubble n e.α x
-    e.a - e.β = e.lam/2 ∧ e.b - e.γ = e.lam/2 ∧
-    e.p = 2*n/((n:ℝ)+e.α) ∧ e.q = e.p ∧
-    Z = π ^ ((n:ℝ)/2) * Gamma ((n:ℝ)/2) / Gamma n ∧
-    IsBareExtremal e f f ∧ (∀ x, f x ^ e.p = m x ∧ f x ^ e.q = m x) ∧
-    (sharpSWConstant e).toReal =
-      π ^ (((n:ℝ)-e.α)/2) * Gamma (e.α/2) / Gamma (((n:ℝ)+e.α)/2) *
-        (Gamma n / Gamma ((n:ℝ)/2)) ^ (e.α/n) :=
-  ConformalEndpoint.bare_conformal_optimizer (toBare e) h
-
-end Conformal
+alias pure_conformal_reduction_exact := ConformalPure.pure_conformal_reduction_exact
+alias pure_conformal_optimizer := ConformalPure.pure_conformal_optimizer
 
 open private signed_nonneg complex_eq_signed embed_deficit embed_mem embed_norm
   from HlsLean.Foundations.LocalBianchiEgnell
@@ -1178,13 +946,130 @@ theorem theorem_5_small_weight_bounds (n : ℕ) (hn : 1 ≤ n) :
         globalInterval _ _ _ _ real hr (hp.trans_eq signed.symm) (by rw [signed]; exact ratio),
         globalInterval _ _ _ _ complex hz (hp.trans_eq phased.symm) (by rw [phased, value]; exact ratio)⟩
 
-/-! ### Theorem 5 insertion point — general small-weight limits
+/-! ### Small-weight coefficients for nonnegative, real and complex inputs
 
-Insert the transport from `Theorem5LimitsCompletion` here once available.
-For fixed effective exponents and a limiting weight split, the missing
-conclusions are the limits of c_best(t)/t and c_loc(t)/t for each scalar
-class. The conformal reduction alone does not establish these limits.
+The limit equivalence is a change of notation between simultaneous
+convergence and the three separate scalar statements. The translated
+test holds at a fixed displacement. The two general infimum limits
+belong in the single insertion block at the end of the import list.
 -/
+
+alias I_m_eq := PureBareThm5Equiv.I_m_eq
+alias I_w_eq := PureBareThm5Equiv.I_w_eq
+alias N_slot_eq := PureBareThm5Equiv.N_slot_eq
+alias N_eq := PureBareThm5Equiv.N_eq
+alias ℓ_thm5_eq := PureBareThm5Equiv.ℓ_thm5_eq
+alias centered_mass := PureBareThm5Equiv.centered_mass
+alias D_sq_mazur := PureBareThm5Equiv.D_sq_mazur
+
+alias firstSpace_eq := PureBareThm5Equiv.firstSpace_eq
+alias firstSpace_one := PureBareThm5Equiv.firstSpace_one
+alias C₁Norm_eq := PureBareThm5Equiv.C₁Norm_eq
+alias angular_norm_bounds := PureBareThm5Equiv.angular_norm_bounds
+
+alias ratioSet_eq := PureBareThm5Equiv.ratioSet_eq
+alias localRatio_eq := PureBareThm5Equiv.localRatio_eq
+alias nonnegative_distances := PureBareThm5Equiv.nonnegative_distances
+alias ratios_subset := PureBareThm5Equiv.ratios_subset
+alias c_bestReal_eq := PureBareThm5Equiv.c_bestReal_eq
+alias c_locReal_eq := PureBareThm5Equiv.c_locReal_eq
+alias c_bestComplex_eq := PureBareThm5Equiv.c_bestComplex_eq
+alias c_locComplex_eq := PureBareThm5Equiv.c_locComplex_eq
+alias ratioFamilies_forall := PureBareThm5Equiv.ratioFamilies_forall
+alias coefficient_limits_iff := PureBareThm5Equiv.coefficient_limits_iff
+
+alias small_weight_best_upper := PureBareThm5Equiv.small_weight_best_upper
+alias small_weight_best_isBigO := PureBareThm5Equiv.small_weight_best_isBigO
+alias translation_quotient_limit := PureBareThm5Equiv.translation_quotient_limit
+alias small_weight_dichotomy := PureBareThm5Equiv.small_weight_dichotomy
+alias conformal_quotient := PureBareThm5Equiv.conformal_quotient
+alias conformal_dichotomy := PureBareThm5Equiv.conformal_dichotomy
+
+section ConformalDichotomy
+
+open Foundations.StabilityFull Real
+
+/-- In dimension at least three the marginal loss per unit logarithmic
+cost decreases strictly. The flux starts at zero and has negative derivative. -/
+private theorem marginal_strictAnti (hn : 3 ≤ n) :
+    StrictAntiOn (marginalLoss n) (Ioi 0) := by
+  have hp : 0 < n := by omega
+  have flux : StrictAntiOn (marginalLossFlux n) (Ici 0) := by
+    refine strictAntiOn_of_deriv_neg (convex_Ici 0)
+      (continuousOn_of_forall_continuousAt fun y _ =>
+        (hasDerivAt_marginalLossFlux n hp y).continuousAt) fun y hy => ?_
+    rw [interior_Ici, mem_Ioi] at hy
+    rw [(hasDerivAt_marginalLossFlux n hp y).deriv]
+    have hdim : (3 : ℝ) ≤ n := by exact_mod_cast hn
+    have hfac : 0 < ((n : ℝ) / 2)^2 - 2 / cosh y ^ 2 := by
+      have hsq : 1 ≤ cosh y ^ 2 := one_le_pow₀ (one_le_cosh y)
+      have hk : 2 < ((n : ℝ) / 2)^2 := by nlinarith
+      rw [sub_pos, div_lt_iff₀ (sq_pos_of_pos (cosh_pos y))]
+      exact hk.trans_le (le_mul_of_one_le_right (sq_nonneg _) hsq)
+    exact mul_neg_of_pos_of_neg
+      (mul_pos (div_pos (sinh_pos_iff.mpr hy) (cosh_pos y)) hfac) (overlapA_neg n hp hy)
+  refine strictAntiOn_of_deriv_neg (convex_Ioi 0)
+    (continuousOn_of_forall_continuousAt fun y hy =>
+      (hasDerivAt_marginalLoss n hp hy).continuousAt) fun y hy => ?_
+  rw [interior_Ioi, mem_Ioi] at hy
+  rw [(hasDerivAt_marginalLoss n hp hy).deriv]
+  have hneg := flux (mem_Ici.mpr le_rfl) (mem_Ici.mpr hy.le) hy
+  rw [show marginalLossFlux n 0 = 0 by simp [marginalLossFlux, overlapA_zero n hp]] at hneg
+  exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hneg (sq_pos_of_pos (cosh_pos y)))
+    (pow_pos (sinh_pos_iff.mpr hy) _)
+
+/-- Compare the loss up to x with the terminal marginal rate times the
+cost. This comparison only uses continuity of the overlap at zero. -/
+private theorem conformal_strictMono (hn : 3 ≤ n) : StrictMonoOn (Q_n n) (Ioi 0) := by
+  have hp : 0 < n := by omega
+  rw [PureBareThm5Equiv.Q_n_eq]
+  refine strictMonoOn_of_deriv_pos (convex_Ioi 0)
+    (continuousOn_of_forall_continuousAt fun x hx =>
+      (hasDerivAt_slopeQuotient_overlap n hp hx).continuousAt) fun x hx => ?_
+  rw [interior_Ioi, mem_Ioi] at hx
+  let F (y : ℝ) := 1 - overlapH n y - log (cosh y) * marginalLoss n x
+  have dF (y : ℝ) : HasDerivAt F
+      (-overlapH1 n y - sinh y / cosh y * marginalLoss n x) y :=
+    ((hasDerivAt_overlapH n y).const_sub 1).sub
+      (((hasDerivAt_cosh y).log (cosh_pos y).ne').mul_const _)
+  have inc : StrictMonoOn F (Icc 0 x) := by
+    refine strictMonoOn_of_deriv_pos (convex_Icc 0 x)
+      (continuousOn_of_forall_continuousAt fun y _ => (dF y).continuousAt) fun y hy => ?_
+    rw [interior_Icc] at hy
+    rw [(dF y).deriv, sub_pos]
+    have hs := sinh_pos_iff.mpr hy.1
+    have hc := cosh_pos y
+    calc
+      _ < sinh y / cosh y * marginalLoss n y :=
+        mul_lt_mul_of_pos_left (marginal_strictAnti hn hy.1 hx hy.2) (div_pos hs hc)
+      _ = -overlapH1 n y := by unfold marginalLoss; field_simp
+  have atX := inc (left_mem_Icc.mpr hx.le) (right_mem_Icc.mpr hx.le) hx
+  rw [show F 0 = 0 by simp [F, overlapH_zero]] at atX
+  have neg : slopeNum n x < 0 := sub_neg.mpr (sub_pos.mp atX)
+  rw [(hasDerivAt_slopeQuotient_overlap n hp hx).deriv]
+  exact div_pos (mul_pos_of_neg_of_neg
+    (neg_neg_of_pos (div_pos (sinh_pos_iff.mpr hx) (cosh_pos x))) neg)
+    (mul_pos four_pos (sq_pos_of_pos (sub_pos.mpr (overlapH_lt_one n hp hx))))
+
+/-- **Proposition 15.** The quotient in the physical displacement variable
+is strictly increasing for n ≥ 3. In dimensions one and two its minimum
+occurs at a unique positive displacement. -/
+theorem pure_prop_15_conformal_dichotomy (hn : 1 ≤ n) {v : X n} (hv : ‖v‖ = 1) (b : ℝ) :
+    let Q := q_w conformal conformal v b
+    let G := g_thm5 conformal conformal v b
+    let Λ := conformalSlope n
+    Tendsto Q (𝓝[>] 0) (𝓝 Λ) ∧ 0 < G ∧
+      ((3 ≤ n ∧ G = Λ ∧ StrictMonoOn Q (Ioi 0) ∧ ∀ h > 0, Λ < Q h) ∨
+       (n ≤ 2 ∧ G < Λ ∧ ∃! h : ℝ, 0 < h ∧ ∀ t > 0, t ≠ h → Q h < Q t)) := by
+  obtain ⟨lim, pos, hi | lo⟩ := conformal_dichotomy hn hv b
+  · refine ⟨lim, pos, .inl ⟨hi.1, hi.2.1, ?_, hi.2.2⟩⟩
+    intro x hx y hy hxy
+    rw [conformal_quotient hn hv b hx, conformal_quotient hn hv b hy]
+    exact conformal_strictMono hi.1 (arsinh_pos_iff.mpr hx) (arsinh_pos_iff.mpr hy)
+      (arsinh_strictMono hxy)
+  · exact ⟨lim, pos, .inr lo⟩
+
+end ConformalDichotomy
 
 /-! ## 6. Parameter dependence and the Lieb diagonal -/
 
@@ -1273,36 +1158,43 @@ theorem theorem_6_smooth_analytic_hessian (e : BareExponents n) :
     exact ⟨U, V, F, G, U₀, V₀, F₀, G₀, hu, hv, hf, hg, hu₀, hv₀, hf₀, hg₀,
       near.mono fun _ h d hd w => h (toBare d) hd w.1 w.2⟩
 
-section Diagonal
+/-- **6 (S1).** All orders of differentiation on a single open ball. -/
+alias pure_theorem_6_contDiffOn_open := ParityPolish.pure_theorem_6_contDiffOn_open
+alias pure_theorem_6_unified_with_lieb_diagonal := FunkHeckeEx.pure_theorem_6_unified_with_lieb_diagonal
+alias pure_diagonal_hessian_exact := ConformalPure.pure_diagonal_hessian_exact
 
-open Real
+/-! ### Proposition 16. The order direction, coefficients, eq:four-squares and eq:diag-curv -/
 
-/-- The logarithmic curvature on the open diagonal is a positive series
-and equals one quarter of the variance of the logarithm under the beta law. -/
-theorem pure_diagonal_hessian_exact (hn : 1 ≤ n) :
-    let C := fun a : ℝ => if h : a ∈ Ioo (0:ℝ) (n:ℝ)
-      then (sharpSWConstant (liebDiagonalExponents n hn a h.1 h.2)).toReal
-      else 0
-    let L := fun a => log (C a)
-    let U := Ioo (0:ℝ) (n:ℝ)
-    AnalyticOnNhd ℝ C U ∧ AnalyticOnNhd ℝ L U ∧
-    ContDiffOn ℝ ∞ C U ∧ ContDiffOn ℝ ∞ L U ∧
-    ∀ a ∈ U,
-      let p := a/2
-      let q := (n:ℝ)/2
-      let μ := volume.withDensity fun x =>
-        ENNReal.ofReal ((Gamma p * Gamma q / Gamma (p+q))⁻¹ *
-          (Ioo (0:ℝ) 1).indicator (fun t => t^(p-1) * (1-t)^(q-1)) x)
-      let R := fun k : ℕ => 1 / (p+k)^2 - 1 / (p+q+k)^2
-      C a = π ^ (((n:ℝ)-a)/2) * Gamma p / Gamma (((n:ℝ)+a)/2) *
-        (Gamma n / Gamma q) ^ (a/n) ∧
-      Summable R ∧ (∀ k, 0 < R k) ∧
-      deriv (deriv L) a = (1/4:ℝ) * ∑' k, R k ∧
-      deriv (deriv L) a = (1/4:ℝ) * ∫ x, (log x - ∫ t, log t ∂μ)^2 ∂μ ∧
-      0 < deriv (deriv L) a :=
-  ConformalEndpoint.bare_diagonal_hessian_exact hn
+alias pure_prop_conformal_hessian_order := ConformalHessian.pure_prop_conformal_hessian_order
+alias pure_prop_conformal_hessian_coefficients := ConformalHessian.pure_prop_conformal_hessian_coefficients
+alias pure_prop_conformal_hessian_four_squares := ConformalHessian.pure_prop_conformal_hessian_four_squares
+alias pure_prop_conformal_hessian_diag_curv := ConformalHessian.pure_prop_conformal_hessian_diag_curv
 
-end Diagonal
+/-! ## Propositions 1–8, Lemmas 1–3 and Corollary 1 -/
+
+alias pure_prop_1_sym := PaperProps1.pure_prop_1_sym
+alias pure_lem_1_rad_comp := PaperProps1.pure_lem_1_rad_comp
+alias pure_prop_2_tails := PaperProps1.pure_prop_2_tails
+alias pure_prop_3_reg_op := PaperProps1.pure_prop_3_reg_op
+alias pure_prop3_spatial_smoothness := ParityPolish.pure_prop3_spatial_smoothness
+alias pure_lem_2_and_prop_4_hardy := PaperProps1.pure_lem_2_and_prop_4_hardy
+alias pure_cor_1_rad_simp := PaperProps1.pure_cor_1_rad_simp
+alias pure_prop_5_angular := PaperProps1.pure_prop_5_angular
+alias pure_lem_3_and_prop_6_pq_ge_1 := PaperProps1.pure_lem_3_and_prop_6_pq_ge_1
+alias pure_prop_7_morse_comp := PaperProps1.pure_prop_7_morse_comp
+alias pure_prop_8_chart := PaperProps1.pure_prop_8_chart
+
+/-! ## Propositions 9–13, Lemmas 4–8, Remarks 1–2 and Appendix A (Proposition 17, TP₂) -/
+
+alias pure_rem_1_admissibility_necessity := PaperProps2.pure_rem_1_admissibility_necessity
+alias pure_lem_4_5_6_and_prop_9_left_edge := PaperProps2.pure_lem_4_5_6_and_prop_9_left_edge
+alias pure_prop_10_sublinear_strip := PaperProps2.pure_prop_10_sublinear_strip
+alias pure_prop_11_bounded_idx := PaperProps2.pure_prop_11_bounded_idx
+alias pure_lem_7_and_prop_12_local_const := PaperProps2.pure_lem_7_and_prop_12_local_const
+alias pure_prop_13_nonradial_comp := PaperProps2.pure_prop_13_nonradial_comp
+alias pure_lem_8_vanishing_weights := PaperProps2.pure_lem_8_vanishing_weights
+alias pure_rem_2_dual_dist := PaperProps2.pure_rem_2_dual_dist
+alias pure_prop_17_app_tp2 := PaperProps2.pure_prop_17_app_tp2
 
 /-! ## Admissibility and examples -/
 

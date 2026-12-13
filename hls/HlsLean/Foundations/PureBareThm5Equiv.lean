@@ -1,5 +1,5 @@
 import HlsLean.PureBareThm5Defs
-import HlsLean.Foundations.PureBareEquiv
+import HlsLean.Foundations.PureBareCoreEquiv
 import HlsLean.Foundations.SmallWeightAndStrip
 
 /-!
@@ -18,7 +18,7 @@ open scoped ENNReal RealInnerProductSpace InnerProductSpace InnerProduct
 
 namespace HlsLean.PureBareThm5Equiv
 
-open PureBareEquiv (toBare)
+open PureBareCoreEquiv (toBare theorem_0_stein_weiss_bound_and_lieb_existence)
 open private real_and_complex_ext from HlsLean.Foundations.BareSurfaceExtras
 
 variable {n : ℕ}
@@ -395,7 +395,7 @@ theorem nonnegative_distances {e : BareExponents n} {f g : RF n} (h : UnitNonneg
 private theorem embed_deficit {e : BareExponents n} {f g : RF n} (h : UnitR e f g) :
     bianchiEgnellDeficitComplex e (fun x => f x) (fun y => g y) = bianchiEgnellDeficit e f g := by
   unfold bianchiEgnellDeficitComplex bianchiEgnellDeficit
-  rw [PureBareEquiv.swFunctionalComplex_eq, ComplexExt.norm_swFunctionalComplex_ofReal (toBare e)
+  rw [PureBareCoreEquiv.swFunctionalComplex_eq, ComplexExt.norm_swFunctionalComplex_ofReal (toBare e)
     (ComplexExt.swProd_real_integrable_of_memLp (toBare e) h.1 h.2.1)]
   rfl
 
@@ -774,7 +774,7 @@ run_cmd do
     `bareMazurDistSqComplex_eq, `ratiosReal_eq, `ratiosComplex_eq, `ratioFamilies_eq,
     `c_best_eq, `c_loc_eq, `c_best_toReal, `c_loc_toReal]
   let rhs : Array Name := #[
-    `HlsLean.PureBareEquiv.toBare, `HlsLean.Bare.BareExponents, `HlsLean.Bare.IsUnweightedSymmetric,
+    `HlsLean.PureBareCoreEquiv.toBare, `HlsLean.Bare.BareExponents, `HlsLean.Bare.IsUnweightedSymmetric,
     `HlsLean.Bare.IsWeighted, `HlsLean.Bare.IsBareExtremal, `HlsLean.Bare.IsRadialDecreasing,
     `HlsLean.Bare.IsBarePotentialSystem, `HlsLean.Bare.IsCenteredNormalization,
     `HlsLean.Bare.swKernel, `HlsLean.Bare.bianchiEgnellDeficit,
