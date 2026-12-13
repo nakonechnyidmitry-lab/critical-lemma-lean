@@ -713,6 +713,14 @@ theorem radial_spectral_gap_of_law {n : ℕ} (E : Exponents n) {x : TailsAndChar
 
 /-! ## Section 3: Theorem 1 — Unconditional Weighted & Unweighted Physical Uniqueness (`α ≤ 2`) -/
 
+/-- The canonical fiber potential pair `physicalPairOfFields e x` and its normalized density pair
+`optimizerOfFields e x` satisfy `Bare.IsCenteredNormalization e.toBare` by definition. -/
+theorem fields_normalized {n : ℕ} (e : Exponents n) (x : TailsAndChart.Fields) :
+    let u := physicalPairOfFields e x
+    let f := optimizerOfFields e x
+    Bare.IsCenteredNormalization e.toBare u.1 u.2 f.1 f.2 :=
+  ⟨by intro y z h; simp [physicalPairOfFields, h], ae_of_all _ fun _ => ⟨rfl, rfl⟩⟩
+
 /-- **100% Zero-Hypothesis Unconditional Unweighted Physical Uniqueness (`e.β = e.γ = 0, e.α ≤ 2`):**
 snaps `EdgeExtraction.CenterProof.unweighted_centering` directly into
 `Unconditional.physical_uniqueness_of_centering`, covering ALL `1 < p, r < ∞` on the critical
@@ -731,6 +739,23 @@ theorem unconditional_unweighted_physical_uniqueness {n : ℕ} (e : Exponents n)
     (unweightedRepresentatives e ho hβ hγ hcen).optimizer x,
     hsol, hmorse, hext, horb_sol, horb_opt⟩
 
+/-- Strengthened sibling of `unconditional_unweighted_physical_uniqueness` also exporting the
+explicit centered normalization link `Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2`. -/
+theorem unconditional_unweighted_physical_uniqueness_linked {n : ℕ} (e : Exponents n)
+    (ho : e.α ≤ 2) (hβ : e.β = 0) (hγ : e.γ = 0) :
+    ∃ (u₀ f₀ : Pair n),
+      e.solves u₀ ∧ HasRadialMorseOne e u₀ ∧ e.extremal f₀ ∧
+      Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧
+      (∀ u, e.solves u → HasRadialMorseOne e u → e.orbit e.a e.b u₀ u) ∧
+      (∀ f, e.extremal f → e.orbit ((n : ℝ) / e.p) ((n : ℝ) / e.r) f₀ f) := by
+  have hcen : UnweightedCentering e := fun hu =>
+    EdgeExtraction.CenterProof.unweighted_centering e hβ hγ hu
+  obtain ⟨x, hsol, hmorse, hext, _, _, horb_sol, horb_opt⟩ :=
+    Unconditional.physical_uniqueness_of_centering e ho hβ hγ hcen
+  exact ⟨(unweightedRepresentatives e ho hβ hγ hcen).solution x,
+    (unweightedRepresentatives e ho hβ hγ hcen).optimizer x,
+    hsol, hmorse, hext, fields_normalized e x, horb_sol, horb_opt⟩
+
 /-- **100% Zero-Hypothesis Unconditional Weighted Physical Uniqueness (`0 < e.β + e.γ, e.α ≤ 2`):**
 pure bare-Mathlib form of `Unconditional.unconditional_weighted_physical_uniqueness`, covering ALL
 admissible weighted exponents with `e.α ≤ 2` (INCLUDING sublinear `min(P, Q) < 1`). -/
@@ -745,6 +770,21 @@ theorem unconditional_weighted_physical_uniqueness_bare {n : ℕ} (e : Exponents
   exact ⟨(weightedRepresentatives e ho hw).solution x,
     (weightedRepresentatives e ho hw).optimizer x,
     hsol, hmorse, hext, horb_sol, horb_opt⟩
+
+/-- Strengthened sibling of `unconditional_weighted_physical_uniqueness_bare` also exporting the
+explicit centered normalization link `Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2`. -/
+theorem unconditional_weighted_physical_uniqueness_linked {n : ℕ} (e : Exponents n)
+    (ho : e.α ≤ 2) (hw : 0 < e.β + e.γ) :
+    ∃ (u₀ f₀ : Pair n),
+      e.solves u₀ ∧ HasRadialMorseOne e u₀ ∧ e.extremal f₀ ∧
+      Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧
+      (∀ u, e.solves u → HasRadialMorseOne e u → e.orbit e.a e.b u₀ u) ∧
+      (∀ f, e.extremal f → e.orbit ((n : ℝ) / e.p) ((n : ℝ) / e.r) f₀ f) := by
+  obtain ⟨x, hsol, hmorse, hext, _, _, horb_sol, horb_opt⟩ :=
+    Unconditional.unconditional_weighted_physical_uniqueness e ho hw
+  exact ⟨(weightedRepresentatives e ho hw).solution x,
+    (weightedRepresentatives e ho hw).optimizer x,
+    hsol, hmorse, hext, fields_normalized e x, horb_sol, horb_opt⟩
 
 /-- **Unified Theorem 1 (`e.α ≤ 2`, ALL admissible weighted AND unweighted exponents, INCLUDING
 sublinear `min(P, Q) < 1`):** nonnegative unit extremizers form a single geometric orbit, and their
@@ -809,6 +849,54 @@ theorem unconditional_pointwise_radial_gap_bare {n : ℕ} (e : Exponents n) (ho 
     radial_spectral_gap_of_law e hx_fib D hD rfl hm_eq (le_refl (e.P * e.Q * D.third))
   exact ⟨physicalPairOfFields e x, optimizerOfFields e x, e.P * e.Q * D.third, ψ,
     hthird_lt, (solves_of_fiber e hx_fib).1, hext_x, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩
+
+/-- Strengthened sibling of `unconditional_pointwise_radial_gap_bare` explicitly exporting
+`Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧ HasRadialMorseOne e u₀`. -/
+theorem unconditional_pointwise_radial_gap_linked {n : ℕ} (e : Exponents n) (ho : e.α ≤ 2) :
+    ∃ (u₀ f₀ : Pair n) (b : ℝ) (ψ : ℝ → ℝ),
+      b < 1 ∧ e.solves u₀ ∧ e.extremal f₀ ∧
+      Bare.IsCenteredNormalization e.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧
+      HasRadialMorseOne e u₀ ∧
+      Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
+      0 < (∫ y : Space n, ψ ‖y‖ ^ 2 * u₀.1 y ^ (e.P + 1)) ∧
+      (∫ y : Space n, ψ ‖y‖ * u₀.1 y ^ (e.P + 1)) = 0 ∧
+      e.P * e.Q *
+        (∫ w : Space n,
+          (e.potential e.γ e.β (fun y => u₀.1 y ^ e.P * ψ ‖y‖) w / u₀.2 w) ^ 2 *
+            u₀.2 w ^ (e.Q + 1)) =
+        ∫ y : Space n, ψ ‖y‖ ^ 2 * u₀.1 y ^ (e.P + 1) ∧
+      ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
+        (∫ y : Space n, h ‖y‖ * u₀.1 y ^ (e.P + 1)) = 0 →
+        (∫ y : Space n, h ‖y‖ * ψ ‖y‖ * u₀.1 y ^ (e.P + 1)) = 0 →
+        e.P * e.Q *
+          (∫ w : Space n,
+            (e.potential e.γ e.β (fun y => u₀.1 y ^ e.P * h ‖y‖) w / u₀.2 w) ^ 2 *
+              u₀.2 w ^ (e.Q + 1)) ≤
+          b * ∫ y : Space n, h ‖y‖ ^ 2 * u₀.1 y ^ (e.P + 1) := by
+  obtain ⟨_, x, _, hopt, _, _⟩ := unconditional_global_hls_uniqueness e ho 1
+  have hx_mem : x ∈ (unconditionalPath e ho).opt 1 := by rw [hopt]; exact mem_singleton x
+  have hx_sol1 : x ∈ (unconditionalPath e ho).sol 1 := (unconditionalPath e ho).euler 1 hx_mem
+  have hx_fib : x ∈ TailsAndChart.fiber (cylOfExponents e) := by
+    have h1 : x ∈ TailsAndChart.fiber (cylOfExponents (pathExponents e 1)) := by
+      rw [cylOfExponents_pathExponents e 1]; exact hx_sol1
+    rwa [pathExponents_one e] at h1
+  have hext_x : e.extremal (optimizerOfFields e x) := by
+    have h2 : (pathExponents e 1).extremal (optimizerOfFields (pathExponents e 1) x) := hx_mem.2
+    simpa only [pathExponents_one e] using h2
+  let D := radialOfFiber e ho hx_fib (fiberDecreasing_unconditional e x hx_fib)
+  let hD := radialLaw_of_fiber e ho hx_fib (fiberDecreasing_unconditional e x hx_fib)
+  have hvar : e.P * e.Q * D.second ≤ 1 :=
+    extremal_fiber_second_variation e hx_fib hext_x D hD rfl
+  have hid := Riesz.steinWeiss e.admissible
+  have hdil := fiber_dilation_eigen e hx_fib D hD rfl
+  obtain ⟨hm_eq, hthird_lt⟩ :=
+    MorseCompactness.extremizer_morse_exact D hid.P_pos hid.Q_pos e.product hvar hdil
+  obtain ⟨ψ, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
+    radial_spectral_gap_of_law e hx_fib D hD rfl hm_eq (le_refl (e.P * e.Q * D.third))
+  exact ⟨physicalPairOfFields e x, optimizerOfFields e x, e.P * e.Q * D.third, ψ,
+    hthird_lt, (solves_of_fiber e hx_fib).1, hext_x, fields_normalized e x,
+    hasRadialMorseOne_of_radialLaw_second e hx_fib D hD rfl hm_eq.le,
+    hψm, hψb, hψpos, hψcen, hψsat, hgap⟩
 
 /-- **Theorem 2(ii) (Pure Bare-Mathlib Uniform Radial Spectral Gap Across the Entire Unweighted
 Critical Hyperbola, `0 < α < min(2, n)`):**
@@ -933,6 +1021,128 @@ theorem unconditional_uniform_radial_gap_bare (n : ℕ) {α : ℝ} (ho : α < 2)
   exact ⟨physicalPairOfFields z.E z.x, optimizerOfFields z.E z.x, ψ,
     (solves_of_fiber z.E hx_fib).1, hext_opt, horb_z, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩
 
+/-- Strengthened sibling of `unconditional_uniform_radial_gap_bare` explicitly exporting
+`Bare.IsCenteredNormalization E.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧ HasRadialMorseOne E u₀`. -/
+theorem unconditional_uniform_radial_gap_linked (n : ℕ) {α : ℝ} (ho : α < 2) :
+    ∃ b < (1 : ℝ), ∀ (E : Exponents n) (f : Pair n),
+      E.α = α → E.β = 0 → E.γ = 0 → E.extremal f →
+      ∃ (u₀ f₀ : Pair n) (ψ : ℝ → ℝ),
+        E.solves u₀ ∧ E.extremal f₀ ∧
+        Bare.IsCenteredNormalization E.toBare u₀.1 u₀.2 f₀.1 f₀.2 ∧
+        HasRadialMorseOne E u₀ ∧
+        E.orbit ((n : ℝ) / E.p) ((n : ℝ) / E.r) f₀ f ∧
+        Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
+        0 < (∫ y : Space n, ψ ‖y‖ ^ 2 * u₀.1 y ^ (E.P + 1)) ∧
+        (∫ y : Space n, ψ ‖y‖ * u₀.1 y ^ (E.P + 1)) = 0 ∧
+        E.P * E.Q *
+          (∫ w : Space n,
+            (E.potential E.γ E.β (fun y => u₀.1 y ^ E.P * ψ ‖y‖) w / u₀.2 w) ^ 2 *
+              u₀.2 w ^ (E.Q + 1)) =
+          ∫ y : Space n, ψ ‖y‖ ^ 2 * u₀.1 y ^ (E.P + 1) ∧
+        ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
+          (∫ y : Space n, h ‖y‖ * u₀.1 y ^ (E.P + 1)) = 0 →
+          (∫ y : Space n, h ‖y‖ * ψ ‖y‖ * u₀.1 y ^ (E.P + 1)) = 0 →
+          E.P * E.Q *
+            (∫ w : Space n,
+              (E.potential E.γ E.β (fun y => u₀.1 y ^ E.P * h ‖y‖) w / u₀.2 w) ^ 2 *
+                u₀.2 w ^ (E.Q + 1)) ≤
+            b * ∫ y : Space n, h ‖y‖ ^ 2 * u₀.1 y ^ (E.P + 1) := by
+  obtain ⟨b, hb_lt, hunif⟩ := EdgeExtraction.uniform_gap_of_extremal n ho
+  refine ⟨b, hb_lt, fun E f hα hβ hγ hf => ?_⟩
+  obtain ⟨z, hzE, horb_z, hscaled⟩ := hunif E f hα hβ hγ hf
+  cases hzE
+  have hx_fib : z.x ∈ TailsAndChart.fiber (cylOfExponents z.E) := z.sol
+  have ho_le : z.E.α ≤ 2 := (z.order.trans_lt ho).le
+  let D := (z.extremizer ho).D
+  let hD : TailsAndChart.RadialLaw D (cylOfExponents z.E) (TailsAndChart.fields z.x) :=
+    (z.extremizer ho).law
+  have hM_eq : hD.M = ∫ t, z.x.1 t ^ (z.E.P + 1) := rfl
+  have hm_eq : z.E.P * z.E.Q * D.second = 1 := by
+    let hpt := (z.extremizer ho).point ho
+    exact (hpt.params.morse hpt.rows hpt.law hpt.variation).1
+  have hthird_le : z.E.P * z.E.Q * D.third ≤ b := hscaled
+  obtain ⟨ψ, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
+    radial_spectral_gap_of_law z.E hx_fib D hD hM_eq hm_eq hthird_le
+  have horb_z' : z.E.orbit ((n : ℝ) / z.E.p) ((n : ℝ) / z.E.r) (optimizerOfFields z.E z.x) f := horb_z
+  have hext_opt : z.E.extremal (optimizerOfFields z.E z.x) := by
+    obtain ⟨_, _, _, hu, hnn, _, _, _, _⟩ := optimizerOfFields_props z.E hx_fib
+    obtain ⟨ρ, hρ, x₀, _, h1, h2⟩ := horb_z'
+    have hpair_eq : z.E.pairing (optimizerOfFields z.E z.x) = z.E.pairing f := by
+      have hdim : Module.finrank ℝ (Space n) = n := by simp [Space]
+      have hsub_sum : (n : ℝ) / z.E.p + (n : ℝ) / z.E.r + ((n : ℝ) - z.E.α) = 2 * (n : ℝ) := by
+        have hh := z.E.admissible.hyperbola
+        rw [z.left, z.right, zero_add, zero_add] at hh
+        have hn0 : (n : ℝ) ≠ 0 := (zero_lt_one.trans_le z.E.admissible.dim).ne'
+        field_simp [hn0] at hh ⊢
+        linarith
+      unfold Exponents.pairing Exponents.potential riesz
+      simp only [z.left, z.right, neg_zero, Real.rpow_zero, one_mul, mul_one]
+      have hinner : ∀ x : Space n,
+          (∫ y : Space n, ‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * f.2 y) =
+            ρ ^ ((n : ℝ) / z.E.r + ((n : ℝ) - z.E.α) - (n : ℝ)) *
+              ∫ w : Space n, ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) *
+                (optimizerOfFields z.E z.x).2 w := fun x => by
+        have hae_y : (fun y : Space n => ‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * f.2 y) =ᵐ[volume]
+            fun y => ρ ^ ((n : ℝ) / z.E.r + ((n : ℝ) - z.E.α)) *
+              (‖ρ • (x - x₀) - ρ • (y - x₀)‖ ^ (-((n : ℝ) - z.E.α)) *
+                (optimizerOfFields z.E z.x).2 (ρ • (y - x₀))) := by
+          filter_upwards [h2] with y hy
+          rw [hy]
+          have hsub : ρ • (x - x₀) - ρ • (y - x₀) = ρ • (x - y) := by
+            rw [← smul_sub, sub_sub_sub_cancel_right]
+          rw [hsub, norm_smul, Real.norm_of_nonneg hρ.le, Real.mul_rpow hρ.le (norm_nonneg _),
+            Real.rpow_add hρ]
+          have hcan : ρ ^ ((n : ℝ) - z.E.α) * ρ ^ (-((n : ℝ) - z.E.α)) = 1 := by
+            rw [← Real.rpow_add hρ, add_neg_cancel, Real.rpow_zero]
+          calc ‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * (ρ ^ ((n : ℝ) / z.E.r) * (optimizerOfFields z.E z.x).2 (ρ • (y - x₀)))
+              = ρ ^ ((n : ℝ) / z.E.r) * (1 * (‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 (ρ • (y - x₀)))) := by ring
+            _ = ρ ^ ((n : ℝ) / z.E.r) * ((ρ ^ ((n : ℝ) - z.E.α) * ρ ^ (-((n : ℝ) - z.E.α))) *
+                  (‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 (ρ • (y - x₀)))) := by rw [hcan]
+            _ = ρ ^ ((n : ℝ) / z.E.r) * ρ ^ ((n : ℝ) - z.E.α) *
+                  (ρ ^ (-((n : ℝ) - z.E.α)) * ‖x - y‖ ^ (-((n : ℝ) - z.E.α)) *
+                    (optimizerOfFields z.E z.x).2 (ρ • (y - x₀))) := by ring
+        rw [integral_congr_ae hae_y, integral_const_mul,
+          integral_sub_right_eq_self (fun y => ‖ρ • (x - x₀) - ρ • y‖ ^ (-((n : ℝ) - z.E.α)) *
+            (optimizerOfFields z.E z.x).2 (ρ • y)) x₀,
+          Measure.integral_comp_smul_of_nonneg (hR := hρ.le) volume
+            (fun w => ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w) ρ,
+          hdim, smul_eq_mul, ← Real.rpow_natCast, ← Real.rpow_neg hρ.le, ← mul_assoc,
+          ← Real.rpow_add hρ, ← sub_eq_add_neg]
+      have hae_x : (fun x : Space n => f.1 x * ∫ y : Space n, ‖x - y‖ ^ (-((n : ℝ) - z.E.α)) * f.2 y) =ᵐ[volume]
+          fun x => ρ ^ (n : ℝ) *
+            ((optimizerOfFields z.E z.x).1 (ρ • (x - x₀)) *
+              ∫ w : Space n, ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) *
+                (optimizerOfFields z.E z.x).2 w) := by
+        filter_upwards [h1] with x hx1
+        have hexp : (n : ℝ) / z.E.p + ((n : ℝ) / z.E.r + ((n : ℝ) - z.E.α) - (n : ℝ)) = (n : ℝ) := by
+          linarith
+        rw [hx1, hinner x]
+        calc ρ ^ ((n : ℝ) / z.E.p) * (optimizerOfFields z.E z.x).1 (ρ • (x - x₀)) *
+              (ρ ^ ((n : ℝ) / z.E.r + ((n : ℝ) - z.E.α) - (n : ℝ)) *
+                ∫ w : Space n, ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w)
+            = (ρ ^ ((n : ℝ) / z.E.p) * ρ ^ ((n : ℝ) / z.E.r + ((n : ℝ) - z.E.α) - (n : ℝ))) *
+              ((optimizerOfFields z.E z.x).1 (ρ • (x - x₀)) *
+                ∫ w : Space n, ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w) := by ring
+          _ = ρ ^ (n : ℝ) *
+              ((optimizerOfFields z.E z.x).1 (ρ • (x - x₀)) *
+                ∫ w : Space n, ‖ρ • (x - x₀) - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w) := by
+              rw [← Real.rpow_add hρ, hexp]
+      symm
+      rw [integral_congr_ae hae_x, integral_const_mul,
+        integral_sub_right_eq_self (fun x => (optimizerOfFields z.E z.x).1 (ρ • x) *
+          ∫ w : Space n, ‖ρ • x - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w) x₀,
+        Measure.integral_comp_smul_of_nonneg (hR := hρ.le) volume
+          (fun u => (optimizerOfFields z.E z.x).1 u *
+            ∫ w : Space n, ‖u - w‖ ^ (-((n : ℝ) - z.E.α)) * (optimizerOfFields z.E z.x).2 w) ρ,
+        hdim, smul_eq_mul, Real.rpow_natCast, ← mul_assoc, mul_inv_cancel₀ (pow_pos hρ n).ne', one_mul]
+    refine ⟨hu, ae_of_all _ hnn, fun g hg => ?_⟩
+    rw [hpair_eq]
+    exact hf.2.2 g hg
+  exact ⟨physicalPairOfFields z.E z.x, optimizerOfFields z.E z.x, ψ,
+    (solves_of_fiber z.E hx_fib).1, hext_opt, fields_normalized z.E z.x,
+    hasRadialMorseOne_of_radialLaw_second z.E hx_fib D hD hM_eq hm_eq.le,
+    horb_z, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩
+
 /-! ## Section 5: Theorem 3 — Global Classification (`P, Q ≥ 1, α ≤ 2`, Weighted & Unweighted) -/
 
 /-- **Theorem 3(i) Unweighted Global Classification (`e.β = e.γ = 0, 1 ≤ e.P, 1 ≤ e.Q, e.α ≤ 2`):**
@@ -1021,12 +1231,12 @@ theorem unconditional_classification_half_dim {n : ℕ} (e : Exponents n)
 /-! ## Section 6: Theorem 4 — Quantitative Bianchi–Egnell Stability & Exponent Sharpness -/
 
 /-- **Theorem 4 Unconditional Quantitative Stability Package (ALL admissible `e`, `0 < α < n`):**
-1. Global two-sided upper bound `deficit e z ≤ 4 * distanceSq e z` on all nonnegative unit pairs;
+1. Global upper bound `deficit e z ≤ 4 * distanceSq e z` on all nonnegative unit pairs;
 2. Explicit two-sided one-slot stability (`c * distanceSq ≤ deficit ≤ 4 * distanceSq` and
    `c' * powerDistance ≤ deficit`) with explicit `c = min (κ p) (κ r) > 0`;
-3. Unconditional strong compactness of radial and rearranged minimizing sequences;
-4. Exact local-to-global Bianchi–Egnell equivalence on radial and nonnegative unit spheres;
-5. Separate optimality of BOTH sharp exponents `max 2 p` and `max 2 r` even for nonnegative pairs. -/
+3. Subsequential distance decay `distanceSq → 0` for radial decreasing near-extremizers;
+4. Local-to-global Bianchi–Egnell equivalence on radial and nonnegative unit spheres;
+5. Sharpness of the scalar Mazur comparison exponents `max 2 p` and `max 2 r` on triples. -/
 theorem unconditional_stability_package {n : ℕ} (e : Exponents n) :
     (∀ z, SmoothDependence.PositiveUnit e z →
       SmoothDependence.deficit e z ≤ 4 * SmoothDependence.distanceSq e z) ∧
@@ -1367,12 +1577,15 @@ theorem hasRadialMorseOne_iff_bare {n : ℕ} (e : BareExponents n)
   simp_rw [integral_swKernel_mul_eq_potential_swap]
   rfl
 
-/-- Sharp Stein–Weiss / HLS boundedness and Lieb existence in pure `HlsLean.Bare` vocabulary
-(valid for EVERY `n ≥ 1`, EVERY `0 < α < n`, ALL admissible weighted and unweighted exponents). -/
+/-- Sharp Stein–Weiss / HLS boundedness, product integrability, and Lieb existence in pure
+`HlsLean.Bare` vocabulary (valid for EVERY `n ≥ 1`, EVERY `0 < α < n`, ALL admissible weighted
+and unweighted exponents). -/
 theorem bare_stein_weiss_bound_and_lieb_existence {n : ℕ} (e : BareExponents n) :
     (0 < sharpSWConstant e ∧ sharpSWConstant e < ⊤) ∧
     (∀ f g : EuclideanSpace ℝ (Fin n) → ℝ,
       MemLp f (ENNReal.ofReal e.p) volume → MemLp g (ENNReal.ofReal e.q) volume →
+      Integrable (fun z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
+        f z.1 * g z.2 * swKernel n e.α e.β e.γ z.1 z.2) (volume.prod volume) ∧
       ‖swFunctional n e.α e.β e.γ f g‖ₑ ≤
         sharpSWConstant e * eLpNorm f (ENNReal.ofReal e.p) volume *
           eLpNorm g (ENNReal.ofReal e.q) volume) ∧
@@ -1382,8 +1595,13 @@ theorem bare_stein_weiss_bound_and_lieb_existence {n : ℕ} (e : BareExponents n
   obtain ⟨⟨F, G⟩, hext, _, hradF, hradG, _⟩ := Unconditional.unconditional_lieb_existence e.toGlobal
   refine ⟨sharpSWConstant_pos_and_lt_top e, fun f g hf hg => ?_, F, G,
     (isBareExtremal_iff_global_extremal e F G).mpr hext, ?_, ?_⟩
-  · rw [swFunctional_eq_global_pairing, sharpSWConstant_eq_global_sharp]
-    exact hpair hf hg
+  · refine ⟨?_, ?_⟩
+    · have hi := SteinWeiss.integrable_product (μ := volume) (LiebExistence.admissible_finrank e.toGlobal) hf hg
+      refine hi.congr (ae_of_all _ fun z => ?_)
+      simp only [swKernel, BareExponents.toGlobal, Space, finrank_euclideanSpace_fin, sub_eq_neg_add]
+      ring
+    · rw [swFunctional_eq_global_pairing, sharpSWConstant_eq_global_sharp]
+      exact hpair hf hg
   · exact ⟨fun x y hxy => by
       by_cases hx : x = 0
       · have hy : y = 0 := norm_eq_zero.mp (by rw [← hxy, hx, norm_zero])
@@ -1397,70 +1615,64 @@ theorem bare_stein_weiss_bound_and_lieb_existence {n : ℕ} (e : BareExponents n
       · have hy : y ≠ 0 := fun h0 => hx (norm_eq_zero.mp (by rw [hxy, h0, norm_zero]))
         exact le_antisymm (hradG.2 y x hy hxy.ge) (hradG.2 x y hx hxy.le), hradG.2⟩
 
-/-- **Bare Theorem 1 (Weighted, `0 < e.β + e.γ, e.α ≤ 2`, ALL `1 < p, q < ∞` including sublinear):**
-pure `HlsLean.Bare` uniqueness of extremizers and exhaustion of radial Morse-index-1 solutions. -/
+/-- **Bare Theorem 1 (Weighted, `0 < e.β + e.γ, 0 < e.α < n, e.α ≤ 2`, ALL `1 < p, q < ∞`
+including sublinear):** pure `HlsLean.Bare` uniqueness of extremizers, explicit centered
+normalization & Morse-1 witness, and exhaustion of solutions satisfying `RadialMorseTest`. -/
 theorem bare_theorem_1_weighted {n : ℕ} (e : BareExponents n)
     (ho : IsLowOrder e) (hw : IsWeighted e) :
     ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ),
       IsBarePotentialSystem e U₀ V₀ ∧
       IsBareExtremal e F₀ G₀ ∧
-      (∀ U V, IsBarePotentialSystem e U V →
-        (∃ x₀ : EuclideanSpace ℝ (Fin n), (0 < e.β + e.γ → x₀ = 0) ∧
-          (∀ᵐ y, U (y + x₀) = U (-y + x₀)) ∧
-          ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
-            (∫ y, h ‖y - x₀‖ * U y ^ (e.P + 1)) = 0 →
-            e.P * e.Q *
-              (∫ z, ((∫ y, swKernel n e.α e.γ e.β z y * (U y ^ e.P * h ‖y - x₀‖)) / V z) ^ 2 *
-                V z ^ (e.Q + 1)) ≤
-            ∫ y, h ‖y - x₀‖ ^ 2 * U y ^ (e.P + 1)) →
+      IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧
+      RadialMorseTest e U₀ V₀ ∧
+      (∀ U V, IsBarePotentialSystem e U V → RadialMorseTest e U V →
         SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ F G, IsBareExtremal e F G → SameNormalizedOrbit e F₀ G₀ F G) := by
-  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, hsol, _, hext, horb_sol, horb_opt⟩ :=
-    unconditional_weighted_physical_uniqueness_bare e.toGlobal ho hw
+  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, hsol, hmorse, hext, hlink, horb_sol, horb_opt⟩ :=
+    unconditional_weighted_physical_uniqueness_linked e.toGlobal ho hw
   refine ⟨U₀, V₀, F₀, G₀,
     (isBarePotentialSystem_iff_global_solves e U₀ V₀).mpr hsol,
     (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext,
+    BareExponents.toBare_toGlobal e ▸ hlink,
+    (hasRadialMorseOne_iff_bare e U₀ V₀).mp hmorse,
     fun U V hUV hm => (samePotentialOrbit_iff_global_orbit e U₀ V₀ U V).mpr
       (horb_sol (U, V) ((isBarePotentialSystem_iff_global_solves e U V).mp hUV)
         ((hasRadialMorseOne_iff_bare e U V).mpr hm)),
     fun F G hFG => (sameNormalizedOrbit_iff_global_orbit e F₀ G₀ F G).mpr
       (horb_opt (F, G) ((isBareExtremal_iff_global_extremal e F G).mp hFG))⟩
 
-/-- **Bare Theorem 1 (Unweighted, `e.β = 0 ∧ e.γ = 0, e.α ≤ 2`, ALL `1 < p, q < ∞` including
-sublinear):** pure `HlsLean.Bare` uniqueness of extremizers and exhaustion of radial Morse-1
-solutions up to common dilation and translation. -/
+/-- **Bare Theorem 1 (Unweighted, `e.β = 0 ∧ e.γ = 0, 0 < e.α < n, e.α ≤ 2`, ALL `1 < p, q < ∞`
+including sublinear):** pure `HlsLean.Bare` uniqueness of extremizers, explicit centered
+normalization & Morse-1 witness, and exhaustion of solutions satisfying `RadialMorseTest`. -/
 theorem bare_theorem_1_unweighted {n : ℕ} (e : BareExponents n)
     (ho : IsLowOrder e) (huw : IsUnweightedSymmetric e) :
     ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ),
       IsBarePotentialSystem e U₀ V₀ ∧
       IsBareExtremal e F₀ G₀ ∧
-      (∀ U V, IsBarePotentialSystem e U V →
-        (∃ x₀ : EuclideanSpace ℝ (Fin n), (0 < e.β + e.γ → x₀ = 0) ∧
-          (∀ᵐ y, U (y + x₀) = U (-y + x₀)) ∧
-          ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
-            (∫ y, h ‖y - x₀‖ * U y ^ (e.P + 1)) = 0 →
-            e.P * e.Q *
-              (∫ z, ((∫ y, swKernel n e.α e.γ e.β z y * (U y ^ e.P * h ‖y - x₀‖)) / V z) ^ 2 *
-                V z ^ (e.Q + 1)) ≤
-            ∫ y, h ‖y - x₀‖ ^ 2 * U y ^ (e.P + 1)) →
+      IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧
+      RadialMorseTest e U₀ V₀ ∧
+      (∀ U V, IsBarePotentialSystem e U V → RadialMorseTest e U V →
         SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ F G, IsBareExtremal e F G → SameNormalizedOrbit e F₀ G₀ F G) := by
-  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, hsol, _, hext, horb_sol, horb_opt⟩ :=
-    unconditional_unweighted_physical_uniqueness e.toGlobal ho huw.1 huw.2
+  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, hsol, hmorse, hext, hlink, horb_sol, horb_opt⟩ :=
+    unconditional_unweighted_physical_uniqueness_linked e.toGlobal ho huw.1 huw.2
   refine ⟨U₀, V₀, F₀, G₀,
     (isBarePotentialSystem_iff_global_solves e U₀ V₀).mpr hsol,
     (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext,
+    BareExponents.toBare_toGlobal e ▸ hlink,
+    (hasRadialMorseOne_iff_bare e U₀ V₀).mp hmorse,
     fun U V hUV hm => (samePotentialOrbit_iff_global_orbit e U₀ V₀ U V).mpr
       (horb_sol (U, V) ((isBarePotentialSystem_iff_global_solves e U V).mp hUV)
         ((hasRadialMorseOne_iff_bare e U V).mpr hm)),
     fun F G hFG => (sameNormalizedOrbit_iff_global_orbit e F₀ G₀ F G).mpr
       (horb_opt (F, G) ((isBareExtremal_iff_global_extremal e F G).mp hFG))⟩
 
-/-- **Bare Theorem 2(i) (Pointwise Radial Morse-Index-1 & Strict Spectral Gap, ALL `e.α ≤ 2`,
-weighted AND unweighted, superlinear AND sublinear).** -/
+/-- **Bare Theorem 2(i) (Centered radial second-variation gap on a normalized extremizer
+representative, ALL `0 < e.α < n` with `e.α ≤ 2`, weighted and unweighted).** -/
 theorem bare_theorem_2_pointwise_radial_gap {n : ℕ} (e : BareExponents n) (ho : IsLowOrder e) :
     ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ) (b : ℝ) (ψ : ℝ → ℝ),
       b < 1 ∧ IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
+      IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
       Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
       0 < (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ ^ 2 * U₀ y ^ (e.P + 1)) ∧
       (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ * U₀ y ^ (e.P + 1)) = 0 ∧
@@ -1477,11 +1689,13 @@ theorem bare_theorem_2_pointwise_radial_gap {n : ℕ} (e : BareExponents n) (ho 
             ((∫ y, swKernel n e.α e.γ e.β w y * (U₀ y ^ e.P * h ‖y‖)) / V₀ w) ^ 2 *
               V₀ w ^ (e.Q + 1)) ≤
           b * ∫ y : EuclideanSpace ℝ (Fin n), h ‖y‖ ^ 2 * U₀ y ^ (e.P + 1) := by
-  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, b, ψ, hb, hsol, hext, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
-    unconditional_pointwise_radial_gap_bare e.toGlobal ho
+  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, b, ψ, hb, hsol, hext, hlink, hmorse, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
+    unconditional_pointwise_radial_gap_linked e.toGlobal ho
   refine ⟨U₀, V₀, F₀, G₀, b, ψ, hb,
     (isBarePotentialSystem_iff_global_solves e U₀ V₀).mpr hsol,
     (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext,
+    BareExponents.toBare_toGlobal e ▸ hlink,
+    (hasRadialMorseOne_iff_bare e U₀ V₀).mp hmorse,
     hψm, hψb, hψpos, hψcen, ?_, ?_⟩
   · simpa only [integral_swKernel_mul_eq_potential_swap, BareExponents.toGlobal,
       Global.Exponents.P, Global.Exponents.Q, BareExponents.P, BareExponents.Q] using hψsat
@@ -1490,13 +1704,14 @@ theorem bare_theorem_2_pointwise_radial_gap {n : ℕ} (e : BareExponents n) (ho 
       Global.Exponents.P, Global.Exponents.Q, BareExponents.P, BareExponents.Q] using
         hgap h hh_m hh_b hh_cen hh_orth
 
-/-- **Bare Theorem 2(ii) (Uniform Radial Spectral Gap Across the Entire Unweighted Critical
-Hyperbola, `0 < α < min(2, n)`).** -/
+/-- **Bare Theorem 2(ii) (Uniform centered radial second-variation gap on a normalized extremizer
+representative across the unweighted critical hyperbola, fixed `0 < α < n` with `α < 2`).** -/
 theorem bare_theorem_2_uniform_radial_gap (n : ℕ) {α : ℝ} (ho : α < 2) :
     ∃ b < (1 : ℝ), ∀ (e : BareExponents n) (F G : EuclideanSpace ℝ (Fin n) → ℝ),
       e.α = α → IsUnweightedSymmetric e → IsBareExtremal e F G →
       ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ) (ψ : ℝ → ℝ),
         IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
+        IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
         SameNormalizedOrbit e F₀ G₀ F G ∧
         Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
         0 < (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ ^ 2 * U₀ y ^ (e.P + 1)) ∧
@@ -1514,13 +1729,15 @@ theorem bare_theorem_2_uniform_radial_gap (n : ℕ) {α : ℝ} (ho : α < 2) :
               ((∫ y, swKernel n e.α e.γ e.β w y * (U₀ y ^ e.P * h ‖y‖)) / V₀ w) ^ 2 *
                 V₀ w ^ (e.Q + 1)) ≤
             b * ∫ y : EuclideanSpace ℝ (Fin n), h ‖y‖ ^ 2 * U₀ y ^ (e.P + 1) := by
-  obtain ⟨b, hb, hunif⟩ := unconditional_uniform_radial_gap_bare n ho
+  obtain ⟨b, hb, hunif⟩ := unconditional_uniform_radial_gap_linked n ho
   refine ⟨b, hb, fun e F G hα huw hFG => ?_⟩
-  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, ψ, hsol, hext, horb, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
+  obtain ⟨⟨U₀, V₀⟩, ⟨F₀, G₀⟩, ψ, hsol, hext, hlink, hmorse, horb, hψm, hψb, hψpos, hψcen, hψsat, hgap⟩ :=
     hunif e.toGlobal (F, G) hα huw.1 huw.2 ((isBareExtremal_iff_global_extremal e F G).mp hFG)
   refine ⟨U₀, V₀, F₀, G₀, ψ,
     (isBarePotentialSystem_iff_global_solves e U₀ V₀).mpr hsol,
     (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext,
+    BareExponents.toBare_toGlobal e ▸ hlink,
+    (hasRadialMorseOne_iff_bare e U₀ V₀).mp hmorse,
     (sameNormalizedOrbit_iff_global_orbit e F₀ G₀ F G).mpr horb,
     hψm, hψb, hψpos, hψcen, ?_, ?_⟩
   · simpa only [integral_swKernel_mul_eq_potential_swap, BareExponents.toGlobal,
@@ -1531,12 +1748,16 @@ theorem bare_theorem_2_uniform_radial_gap (n : ℕ) {α : ℝ} (ho : α < 2) :
         hgap h hh_m hh_b hh_cen hh_orth
 
 /-- **Bare Theorem 3 (Global Classification of ALL Positive Finite-Energy Solutions for
-`1 ≤ P, 1 ≤ Q, α ≤ 2`, BOTH weighted AND unweighted, in both potential and density forms).** -/
+`1 ≤ P, 1 ≤ Q, 0 < α < n, α ≤ 2`, BOTH weighted AND unweighted, in both potential and density
+forms, with the explicit optimizer-to-potential normalization).** -/
 theorem bare_theorem_3_global_classification {n : ℕ} (e : BareExponents n)
     (hsup : IsSuperlinear e) (ho : IsLowOrder e) :
     ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ),
       IsBarePotentialSystem e U₀ V₀ ∧
       IsBareExtremal e F₀ G₀ ∧
+      (let E := (sharpSWConstant e).toReal ^ (-(n : ℝ) / e.δ)
+       IsBarePotentialSystem e (fun x => E ^ (1 / (e.P + 1)) * F₀ x ^ (e.p - 1))
+         (fun y => E ^ (1 / (e.Q + 1)) * G₀ y ^ (e.q - 1))) ∧
       (∀ U V, IsBarePotentialSystem e U V → SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ u₁ v₁ u₂ v₂, IsBareEulerLagrange e u₁ v₁ → IsBareEulerLagrange e u₂ v₂ →
         SameNormalizedOrbit e u₁ v₁ u₂ v₂) ∧
@@ -1545,19 +1766,24 @@ theorem bare_theorem_3_global_classification {n : ℕ} (e : BareExponents n)
     unconditional_classification_all e.toGlobal hsup.1 hsup.2 ho
   refine ⟨U₀, V₀, F₀, G₀,
     (isBarePotentialSystem_iff_global_solves e U₀ V₀).mpr hsol,
-    (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext,
+    (isBareExtremal_iff_global_extremal e F₀ G₀).mpr hext, ?_,
     fun U V hUV => (samePotentialOrbit_iff_global_orbit e U₀ V₀ U V).mpr
       (horb_sol (U, V) ((isBarePotentialSystem_iff_global_solves e U V).mp hUV)),
     fun u₁ v₁ u₂ v₂ h1 h2 => ?_,
     fun F G hFG => (sameNormalizedOrbit_iff_global_orbit e F₀ G₀ F G).mpr
       (horb_opt (F, G) ((isBareExtremal_iff_global_extremal e F G).mp hFG))⟩
-  have ho1 := horb_sol _ h1.toGlobalSolves
-  have ho2 := horb_sol _ h2.toGlobalSolves
-  exact sameNormalizedOrbit_of_potentialOrbit_rpow h1.1 h2.1
-    (orbit_trans e.toGlobal (orbit_symm e.toGlobal ho1) ho2)
+  · apply (isBarePotentialSystem_iff_global_solves e _ _).mpr
+    have h := (extremal_to_solves_unconditional e.toGlobal hext).1
+    rw [(extremal_pairing_eq_sharpConst e.toGlobal hext).1] at h
+    rw [sharpSWConstant_eq_global_sharp]
+    exact h
+  · have ho1 := horb_sol _ h1.toGlobalSolves
+    have ho2 := horb_sol _ h2.toGlobalSolves
+    exact sameNormalizedOrbit_of_potentialOrbit_rpow h1.1 h2.1
+      (orbit_trans e.toGlobal (orbit_symm e.toGlobal ho1) ho2)
 
-/-- **Bare Theorem 4 (Quantitative Bianchi–Egnell Stability & Exponent Sharpness, ALL admissible
-`BareExponents n`, `0 < α < n`).** -/
+/-- **Bare Theorem 4 (Quantitative Bianchi–Egnell Stability & Scalar Mazur Comparison Sharpness,
+ALL admissible `BareExponents n`, `0 < α < n`).** -/
 theorem bare_theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) :
     (∀ f g : EuclideanSpace ℝ (Fin n) → ℝ,
       AEMeasurable f volume → AEMeasurable g volume →
@@ -1571,7 +1797,7 @@ theorem bare_theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) 
         (∀ᵐ x, 0 ≤ f x) → (∀ᵐ x, 0 ≤ g x) →
         eLpNorm f (ENNReal.ofReal e.p) volume = 1 →
         eLpNorm g (ENNReal.ofReal e.q) volume = 1 →
-        IsBareExtremal e F G → (f = F ∨ g = G) →
+        IsBareExtremal e F G → (f =ᵐ[volume] F ∨ g =ᵐ[volume] G) →
         c * bareMazurDistSq e f g ≤ bianchiEgnellDeficit e f g ∧
         bianchiEgnellDeficit e f g ≤ 4 * bareMazurDistSq e f g ∧
         c' * bareLpPowerDist e f g ≤ bianchiEgnellDeficit e f g) ∧
@@ -1606,7 +1832,17 @@ theorem bare_theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) 
   · rw [bianchiEgnellDeficit_eq_smooth, bareMazurDistSq_eq_smooth, bareLpPowerDist_eq_smooth]
     have hpos : SmoothDependence.PositiveUnit e.toGlobal (f, g) :=
       ⟨(unitPair_iff_eLpNorm_eq_one e f g).mpr ⟨hfm, hgm, hfnorm, hgnorm⟩, hfn.and hgn⟩
-    exact (hone (f, g) (F, G) hpos ((isBareExtremal_iff_global_extremal e F G).mp hFG) heq).2
+    rcases heq with h | h
+    · have he : IsBareExtremal e f G := by
+        obtain ⟨_, hG, _, hGn, _, hGu, ht⟩ := hFG
+        refine ⟨hfm, hG, hfn, hGn, hfnorm, hGu, Eq.trans ?_ ht⟩
+        exact lintegral_congr_ae (h.mono fun x hx => by simp only [hx])
+      exact (hone (f, g) (f, G) hpos ((isBareExtremal_iff_global_extremal e f G).mp he) (.inl rfl)).2
+    · have he : IsBareExtremal e F g := by
+        obtain ⟨hF, _, hFn, _, hFu, _, ht⟩ := hFG
+        refine ⟨hF, hgm, hFn, hgn, hFu, hgnorm, Eq.trans ?_ ht⟩
+        exact lintegral_congr_ae (.of_forall fun x => lintegral_congr_ae (h.mono fun y hy => by simp only [hy]))
+      exact (hone (f, g) (F, g) hpos ((isBareExtremal_iff_global_extremal e F g).mp he) (.inr rfl)).2
   · have hrad : ∀ i, (u i, v i) ∈ {z | SmoothDependence.RadialUnit e.toGlobal z} := fun i => by
       obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := huv i
       exact ⟨(unitPair_iff_eLpNorm_eq_one e (u i) (v i)).mpr ⟨h1, h2, h3, h4⟩,
@@ -1616,9 +1852,10 @@ theorem bare_theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) 
     obtain ⟨φ, hφ, htend⟩ := hcomp (fun i => (u i, v i)) hrad hdef'
     exact ⟨φ, hφ, htend.congr fun i => (bareMazurDistSq_eq_smooth e (u (φ i)) (v (φ i))).symm⟩
 
-/-- **Bare Theorem 5 (Conformal Small-Weight Dimension Dichotomy & Unique Low-Dim Minimizer,
-ALL `n ≥ 1`):** stated directly with the explicit angle integral `h_n(u)` and slope quotient
-`log(cosh u) / (4 (1 - h_n(u)))`. -/
+/-- **Bare Theorem 5 (Dimension dichotomy for the reduced conformal quotient in §7, ALL `n ≥ 1`):**
+stated directly with the explicit angle integral `h_n(u)` (with `h_n(u) < 1` explicit) and slope
+quotient `log(cosh u) / (4 (1 - h_n(u)))`. The limits of `c_best(t)/t` and `c_loc(t)/t` are outside
+this statement. -/
 theorem bare_theorem_5_small_weight_dichotomy (n : ℕ) (hn : 1 ≤ n) :
     let h : ℝ → ℝ := fun u =>
       (∫ t in (0 : ℝ)..Real.pi, Real.sin t ^ (n - 1))⁻¹ *
@@ -1626,6 +1863,7 @@ theorem bare_theorem_5_small_weight_dichotomy (n : ℕ) (hn : 1 ≤ n) :
           Real.sin t ^ (n - 1) * (Real.cosh u + Real.sinh u * Real.cos t) ^ (-(n : ℝ) / 2)
     let Q : ℝ → ℝ := fun u => Real.log (Real.cosh u) / (4 * (1 - h u))
     let slope₀ : ℝ := ((n : ℝ) + 1) / (n : ℝ) ^ 2
+    (∀ u, 0 < u → h u < 1) ∧
     Tendsto Q (𝓝[>] 0) (𝓝 slope₀) ∧
     ((3 ≤ n ∧ IsGLB (Q '' Ioi 0) slope₀ ∧ ∀ u, 0 < u → slope₀ < Q u) ∨
      (n ≤ 2 ∧ sInf (Q '' Ioi 0) < slope₀ ∧
@@ -1643,7 +1881,7 @@ theorem bare_theorem_5_small_weight_dichotomy (n : ℕ) (hn : 1 ≤ n) :
     rfl
   have hL : Stability.loc n = slope₀ := rfl
   rw [hH, hQ, hL] at h5
-  exact h5
+  exact ⟨fun _ hu => hH ▸ Foundations.StabilityFull.overlapH_lt_one n hn hu, h5⟩
 
 /-- **Bare Theorem 6 (Sharp-Constant Strict Log-Convexity, Uniform Interior Lower Curvature,
 and Fixed-Order `C¹` Smooth Dependence):** stated directly over `E : ℝ → BareExponents n` and

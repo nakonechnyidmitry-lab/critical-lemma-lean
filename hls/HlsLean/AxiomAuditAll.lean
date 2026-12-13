@@ -3,13 +3,17 @@ import Lean.Elab.Print
 import Lean.Util.CollectAxioms
 
 /-!
-# Exhaustive Axiom Audit for `HlsLean.Main` (`HlsLean.AxiomAuditAll`)
+# Exhaustive Axiom & Type-Origin Audit for `HlsLean.Main` (`HlsLean.AxiomAuditAll`)
 
 Prints the exact axiom dependencies of EVERY top-level theorem in `HlsLean.Main`, and
-programmatically verifies via `Lean.collectAxioms` that every declaration in `HlsLean.Main`,
-`HlsLean.BareDefinitions`, and `HlsLean.Foundations.BareBridge` depends **strictly** on the
-three standard Lean 4 axioms `{propext, Classical.choice, Quot.sound}` — with zero `sorryAx`,
-zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`, and zero custom axioms.
+programmatically verifies via `Lean.collectAxioms` and module-origin inspection that:
+1. Every target in `targets` is a distinct `.thmInfo` declared in `HlsLean.Main`, and EVERY
+   theorem declared in `HlsLean.Main` is listed in `targets` (no silent omissions);
+2. Every direct constant occurring in the type of each theorem in `HlsLean.Main` originates
+   strictly from `Init.*`, `Mathlib.*`, or `HlsLean.BareDefinitions` under `HlsLean.Bare.*`;
+3. Every declaration in `HlsLean.Main`, `HlsLean.BareDefinitions`, and
+   `HlsLean.Foundations.BareBridge` has zero local axiom declarations and depends **strictly**
+   on `{propext, Classical.choice, Quot.sound}`.
 -/
 
 #print axioms HlsLean.Main.theorem_0_stein_weiss_bound_and_lieb_existence
@@ -42,6 +46,8 @@ run_cmd do
     `HlsLean.Main.theorem_7_fractional_lane_emden,
     `HlsLean.Main.nonvacuity_witness_lieb_bubble
   ]
+  unless targets.toList.Nodup do
+    throwError "Duplicate target"
   for name in targets do
     let deps ← collectAxioms name
     for a in deps do
@@ -49,10 +55,15 @@ run_cmd do
         throwError "FORBIDDEN AXIOM in {name}: {a}"
     let some info := env.find? name
       | throwError "Missing theorem {name}"
+    let .thmInfo _ := info | throwError "Expected a theorem {name}"
+    unless env.getModuleIdxFor? name == env.getModuleIdx? `HlsLean.Main do
+      throwError "Unexpected module {name}"
     for c in info.type.getUsedConstants do
-      if `HlsLean |>.isPrefixOf c then
-        unless (`HlsLean.Bare).isPrefixOf c do
-          throwError "NON-BARE INTERNAL CONSTANT in type of {name}: {c}"
+      let some i := env.getModuleIdxFor? c | throwError "No origin for {c}"
+      let m := env.header.moduleNames[i.toNat]!
+      unless (`Init).isPrefixOf m || (`Mathlib).isPrefixOf m ||
+          (m == `HlsLean.BareDefinitions && (`HlsLean.Bare).isPrefixOf c) do
+        throwError "Review type dependency {m} / {c}"
   let mut checkedMods : Array Name := #[]
   let mut totalDecls : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
@@ -61,6 +72,9 @@ run_cmd do
     checkedMods := checkedMods.push mod
     for decl in data.constants do
       let name := decl.name
+      if mod == `HlsLean.Main then
+        if let .thmInfo _ := decl then
+          unless targets.contains name do throwError "Unlisted theorem {name}"
       if let .axiomInfo _ := decl then
         throwError "FORBIDDEN LOCAL AXIOM DECLARATION in {mod}: {name}"
       let deps ← collectAxioms name
@@ -71,4 +85,4 @@ run_cmd do
   for req in #[`HlsLean.Main, `HlsLean.BareDefinitions, `HlsLean.Foundations.BareBridge] do
     unless checkedMods.contains req do
       throwError "Required module missing from audit: {req}"
-  logInfo m!"ALL-CLEAR AXIOM + BARE-TYPE AUDIT PASSED: {targets.size} main theorems (100% pure Mathlib + HlsLean.Bare types) + {totalDecls} total declarations across {checkedMods.size} modules strictly in [propext, Classical.choice, Quot.sound]"
+  logInfo m!"Checked axiom dependencies in {totalDecls} declarations across {checkedMods.size} modules and direct type origins for {targets.size} theorems."

@@ -2,31 +2,51 @@ import HlsLean.BareDefinitions
 import HlsLean.Foundations.BareBridge
 
 /-!
-# Main Unconditional Theorems — Critical HLS & Doubly-Weighted Stein–Weiss (`HlsLean.Main`)
+# Main Theorems — Critical HLS & Doubly-Weighted Stein–Weiss (`HlsLean.Main`)
 
-Top-level entry point matching `HLS_FRACTIONAL/paper/main.tex` **exclusively over bare Mathlib4
-objects** (`EuclideanSpace ℝ (Fin n)`, `MeasureTheory.volume`, `eLpNorm`, `∫`, `ContDiff`,
-`StrictConvexOn`, `deriv`, `Tendsto`, `𝓕`, `Real.Gamma`) and `HlsLean.BareDefinitions` — zero
-wrapper structures, zero bundled classical theorems, zero `sorry`, strictly standard Lean axioms
+Top-level entry point stating eleven results over Mathlib4 primitives (`EuclideanSpace ℝ (Fin n)`,
+`MeasureTheory.volume`, `eLpNorm`, `∫`, `ContDiff`, `StrictConvexOn`, `deriv`, `Tendsto`, `𝓕`,
+`Real.Gamma`) and the explicit bare vocabulary in `HlsLean.BareDefinitions` (Sections 1–2;
+`BareDefinitions.lean` also imports project code in Section 4 to translate between the bare and
+internal APIs). None of the eleven theorem signatures takes an internal analytic structure as a
+hypothesis; all depend strictly on the three standard Lean 4 axioms
 `[propext, Classical.choice, Quot.sound]` (audited in `HlsLean/AxiomAuditAll.lean`).
 
 ## Exact Formalized Scope
-- **Thm 0 (Stein–Weiss Bound & Lieb Existence):** ALL `n ≥ 1, 0 < α < n`.
-- **Thm 1 (Weighted & Unweighted Uniqueness):** ALL `n ≥ 1, 0 < α ≤ min 2 n`, ALL `1 < p, q < ∞`
-  (BOTH superlinear `P, Q ≥ 1` AND sublinear `min P Q < 1`).
-- **Thm 2 (Radial Morse-1 & Uniform Spectral Gap):** Pointwise gap for ALL `0 < α ≤ min 2 n`;
-  uniform gap `sup < 1` over the entire unweighted critical hyperbola for ALL `0 < α < min 2 n`.
-- **Thm 3 (Global Classification):** ALL `n ≥ 1, 0 < α ≤ min 2 n, 1 ≤ P, 1 ≤ Q` (weighted AND
-  unweighted, NO rearrangement or Morse-index assumption).
-- **Thm 4 (Bianchi–Egnell Stability):** ALL `n ≥ 1, 0 < α < n`: global upper bound `𝒟 ≤ 4 d²`,
-  two-sided one-slot stability (`d²` and `L^p × L^q`), radial compactness, separate exponent
-  sharpness (`max 2 p`, `max 2 q`). *(Full simultaneous two-slot global lower bound open.)*
-- **Thm 5 (Conformal Small-Weight Dichotomy):** ALL `n ≥ 1` (`n ≥ 3` vs `n ∈ {1, 2}`).
-- **Thm 6 & 6b (Log-Convexity, Curvature & `C¹`):** Strict log-convexity and positive curvature on
-  every nonzero affine line for ALL `0 < α < n`; `C¹` smoothness along fixed-order `α ≤ 2, P, Q ≥ 1`.
-- **Thm 7 (Paper Thm 3(iii), Fractional Lane–Emden):** ALL `n ≥ 1, 0 < α < n`, full hyperbola.
-- *Open extensions not yet closed in `Foundations/`:* `2 < α < n` transfer (Thms 1–3), full
-  two-slot global lower bound (Thm 4), `C^∞`/analyticity (Thm 6).
+Throughout, `n ≥ 1` and `0 < α < n`, with all `BareExponents` admissibility restrictions in force.
+Low order means `α ≤ 2` (with `α < n` always enforced); the uniform unweighted gap assumes `α < 2`.
+
+- **Thm 0 (Stein–Weiss Bound & Lieb Existence):** Real bound, product integrability, and
+  nonnegative radial-decreasing attainment for ALL `n ≥ 1, 0 < α < n`.
+- **Thm 1 (Weighted & Unweighted Uniqueness):** For ALL `0 < α < n` with `α ≤ 2` and ALL
+  admissible `1 < p, q < ∞` (superlinear `P, Q ≥ 1` and sublinear `min P Q < 1`): uniqueness of
+  nonnegative unit extremizers up to the geometric symmetry action, together with an explicit
+  centered normalized Morse-1 witness (`IsCenteredNormalization` + `RadialMorseTest`) whose orbit
+  exhausts all positive finite-energy solutions satisfying `RadialMorseTest`.
+- **Thm 2 (Centered Radial Second-Variation Gap):** Pointwise radial gap on a centered normalized
+  extremizer representative for ALL `0 < α < n` with `α ≤ 2` (weighted/unweighted); uniform gap
+  `b < 1` over the unweighted critical hyperbola at each fixed `0 < α < n` with `α < 2`.
+  No nonradial kernel dimension or endpoint limits are asserted here.
+- **Thm 3 (Global Classification):** For ALL `0 < α < n` with `α ≤ 2` and `1 ≤ P, 1 ≤ Q` (weighted
+  and unweighted, no rearrangement or Morse assumption), all positive finite-energy solutions form
+  a single orbit, with the explicit optimizer-to-potential normalization exported.
+- **Thm 4 (Quantitative Stability & Scalar Mazur Sharpness):** For ALL `0 < α < n`: nonnegative
+  real unit pairs satisfy `𝒟 ≤ 4 d²`; with one optimizer slot fixed (`f =ᵐ F ∨ g =ᵐ G`),
+  `c d² ≤ 𝒟 ≤ 4 d²` and `c' L ≤ 𝒟`; radial decreasing near-extremizers have a subsequence with
+  `d² → 0`; the last two clauses establish sharpness of the scalar Mazur comparison on triples.
+- **Thm 5 (Reduced Conformal Quotient Dichotomy):** Dimension dichotomy (`n ≥ 3` vs `n ∈ {1, 2}`)
+  for the reduced conformal quotient in §7 (with `h u < 1` explicit). The limits of `c_best(t)/t`
+  and `c_loc(t)/t` are outside this statement.
+- **Thm 6 & 6b (Log-Convexity, Lower Support & Fixed-Order `C¹`):** Strict log-convexity on
+  nonconstant affine segments and positive lower quadratic support at interior points for ALL
+  `0 < α < n` (the second-derivative bound is conditional on existence of the derivatives); `C¹`
+  dependence along `C¹` curves with locally constant order `α ≤ 2` and `P, Q ≥ 1` nearby.
+- **Thm 7 (Paper Thm 3(iii), Fractional Lane–Emden):** Unweighted distributional equivalence on
+  the full critical hyperbola for ALL `0 < α < n`.
+
+-- Outside this export are the full kernel and edge limits, remaining classification
+-- ranges, unrestricted two-slot stability, signed/complex versions, sharp HLS powers,
+-- the exact local coefficient, weight limits, and the full smoothness/Hessian theorem.
 -/
 
 noncomputable section
@@ -36,11 +56,14 @@ open scoped ENNReal ContDiff FourierTransform
 
 namespace HlsLean.Main
 
-/-- **Theorem 0 (Sharp Stein–Weiss Bound & Lieb Existence, ALL `n ≥ 1, 0 < α < n`).** -/
+/-- **Theorem 0 (Real Stein–Weiss Bound, Product Integrability & Nonnegative Radial Attainment,
+ALL `n ≥ 1, 0 < α < n`).** -/
 theorem theorem_0_stein_weiss_bound_and_lieb_existence {n : ℕ} (e : BareExponents n) :
     (0 < sharpSWConstant e ∧ sharpSWConstant e < ⊤) ∧
     (∀ f g : EuclideanSpace ℝ (Fin n) → ℝ,
       MemLp f (ENNReal.ofReal e.p) volume → MemLp g (ENNReal.ofReal e.q) volume →
+      Integrable (fun z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
+        f z.1 * g z.2 * swKernel n e.α e.β e.γ z.1 z.2) (volume.prod volume) ∧
       ‖swFunctional n e.α e.β e.γ f g‖ₑ ≤
         sharpSWConstant e * eLpNorm f (ENNReal.ofReal e.p) volume *
           eLpNorm g (ENNReal.ofReal e.q) volume) ∧
@@ -48,49 +71,44 @@ theorem theorem_0_stein_weiss_bound_and_lieb_existence {n : ℕ} (e : BareExpone
       IsBareExtremal e F G ∧ IsRadialDecreasing F ∧ IsRadialDecreasing G) :=
   HlsLean.BareBridge.bare_stein_weiss_bound_and_lieb_existence e
 
-/-- **Theorem 1 — Weighted Uniqueness (`paper/main.tex` Thm 1, `0 < β + γ, 0 < α ≤ min 2 n`,
-ALL `1 < p, q < ∞` including sublinear `min P Q < 1`).** -/
+/-- **Theorem 1 — Weighted Uniqueness (`paper/main.tex` Thm 1, `0 < β + γ, 0 < α < n, α ≤ 2`,
+ALL admissible `1 < p, q < ∞` including sublinear `min P Q < 1`):** exports a centered normalized
+extremizer/potential witness satisfying `RadialMorseTest`, uniqueness of nonnegative unit
+extremizers up to common dilation, and exhaustion of solutions satisfying `RadialMorseTest`. -/
 theorem theorem_1_weighted_hls_uniqueness {n : ℕ} (e : BareExponents n)
     (ho : IsLowOrder e) (hw : IsWeighted e) :
     ∃ U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ,
       IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
-      (∀ U V, IsBarePotentialSystem e U V →
-        (∃ x₀ : EuclideanSpace ℝ (Fin n), (0 < e.β + e.γ → x₀ = 0) ∧
-          (∀ᵐ y, U (y + x₀) = U (-y + x₀)) ∧
-          ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
-            (∫ y, h ‖y - x₀‖ * U y ^ (e.P + 1)) = 0 →
-            e.P * e.Q * (∫ z, ((∫ y, swKernel n e.α e.γ e.β z y *
-              (U y ^ e.P * h ‖y - x₀‖)) / V z) ^ 2 * V z ^ (e.Q + 1)) ≤
-            ∫ y, h ‖y - x₀‖ ^ 2 * U y ^ (e.P + 1)) →
+      IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
+      (∀ U V, IsBarePotentialSystem e U V → RadialMorseTest e U V →
         SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ F G, IsBareExtremal e F G → SameNormalizedOrbit e F₀ G₀ F G) :=
   HlsLean.BareBridge.bare_theorem_1_weighted e ho hw
 
-/-- **Theorem 1 — Unweighted Uniqueness (`paper/main.tex` Thm 1, `β = γ = 0, 0 < α ≤ min 2 n`,
-ALL `1 < p, q < ∞` including sublinear `min P Q < 1`).** -/
+/-- **Theorem 1 — Unweighted Uniqueness (`paper/main.tex` Thm 1, `β = γ = 0, 0 < α < n, α ≤ 2`,
+ALL admissible `1 < p, q < ∞` including sublinear `min P Q < 1`):** exports a centered normalized
+extremizer/potential witness satisfying `RadialMorseTest`, uniqueness of nonnegative unit
+extremizers up to common dilation and translation, and exhaustion of solutions satisfying
+`RadialMorseTest`. -/
 theorem theorem_1_unweighted_hls_uniqueness {n : ℕ} (e : BareExponents n)
     (ho : IsLowOrder e) (huw : IsUnweightedSymmetric e) :
     ∃ U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ,
       IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
-      (∀ U V, IsBarePotentialSystem e U V →
-        (∃ x₀ : EuclideanSpace ℝ (Fin n), (0 < e.β + e.γ → x₀ = 0) ∧
-          (∀ᵐ y, U (y + x₀) = U (-y + x₀)) ∧
-          ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
-            (∫ y, h ‖y - x₀‖ * U y ^ (e.P + 1)) = 0 →
-            e.P * e.Q * (∫ z, ((∫ y, swKernel n e.α e.γ e.β z y *
-              (U y ^ e.P * h ‖y - x₀‖)) / V z) ^ 2 * V z ^ (e.Q + 1)) ≤
-            ∫ y, h ‖y - x₀‖ ^ 2 * U y ^ (e.P + 1)) →
+      IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
+      (∀ U V, IsBarePotentialSystem e U V → RadialMorseTest e U V →
         SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ F G, IsBareExtremal e F G → SameNormalizedOrbit e F₀ G₀ F G) :=
   HlsLean.BareBridge.bare_theorem_1_unweighted e ho huw
 
-/-- **Theorem 2 (`paper/main.tex` Thm 2(i)–(ii): Radial Morse-1 & Uniform Spectral Gap):**
-Pointwise radial gap on `{1, ψ}ᗮ` for ALL `α ≤ 2` (weighted/unweighted, super/sublinear), plus a
-uniform gap `b(n, α) < 1` over the entire unweighted critical hyperbola for ALL `α < min 2 n`. -/
+/-- Centered radial second-variation gap on a normalized extremizer representative.
+The pointwise bound holds for ALL `0 < α < n` with `α ≤ 2` (weighted and unweighted);
+the uniform bound is for zero weights at each fixed `0 < α < n` with `α < 2`.
+No nonradial kernel dimension or endpoint limits are asserted here. -/
 theorem theorem_2_nondegeneracy_morse_index (n : ℕ) :
     (∀ (e : BareExponents n), IsLowOrder e →
       ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ) (b : ℝ) (ψ : ℝ → ℝ),
         b < 1 ∧ IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
+        IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
         Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
         0 < (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ ^ 2 * U₀ y ^ (e.P + 1)) ∧
         (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ * U₀ y ^ (e.P + 1)) = 0 ∧
@@ -108,6 +126,7 @@ theorem theorem_2_nondegeneracy_morse_index (n : ℕ) :
         e.α = α → IsUnweightedSymmetric e → IsBareExtremal e F G →
         ∃ (U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ) (ψ : ℝ → ℝ),
           IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
+          IsCenteredNormalization e U₀ V₀ F₀ G₀ ∧ RadialMorseTest e U₀ V₀ ∧
           SameNormalizedOrbit e F₀ G₀ F G ∧ Measurable ψ ∧ (∃ B : ℝ, ∀ r, |ψ r| ≤ B) ∧
           0 < (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ ^ 2 * U₀ y ^ (e.P + 1)) ∧
           (∫ y : EuclideanSpace ℝ (Fin n), ψ ‖y‖ * U₀ y ^ (e.P + 1)) = 0 ∧
@@ -124,22 +143,27 @@ theorem theorem_2_nondegeneracy_morse_index (n : ℕ) :
   ⟨fun e ho => HlsLean.BareBridge.bare_theorem_2_pointwise_radial_gap e ho,
    fun _ ho => HlsLean.BareBridge.bare_theorem_2_uniform_radial_gap n ho⟩
 
-/-- **Theorem 3 (`paper/main.tex` Thm 3(i): Global Classification, `1 ≤ P, 1 ≤ Q, α ≤ 2`):**
-Every positive finite-energy solution (weighted OR unweighted, NO rearrangement or Morse assumption)
-belongs to the unique extremizer orbit. -/
+/-- **Theorem 3 (`paper/main.tex` Thm 3(i): Global Classification, `1 ≤ P, 1 ≤ Q, 0 < α < n, α ≤ 2`):**
+Every positive finite-energy solution (weighted or unweighted, with no rearrangement or Morse
+assumption) belongs to the single orbit of the extremizer potentials, with the explicit
+optimizer-to-potential normalization exported directly. -/
 theorem theorem_3_global_classification {n : ℕ} (e : BareExponents n)
     (hsup : IsSuperlinear e) (ho : IsLowOrder e) :
     ∃ U₀ V₀ F₀ G₀ : EuclideanSpace ℝ (Fin n) → ℝ,
       IsBarePotentialSystem e U₀ V₀ ∧ IsBareExtremal e F₀ G₀ ∧
+      (let E := (sharpSWConstant e).toReal ^ (-(n : ℝ) / e.δ)
+       IsBarePotentialSystem e (fun x => E ^ (1 / (e.P + 1)) * F₀ x ^ (e.p - 1))
+         (fun y => E ^ (1 / (e.Q + 1)) * G₀ y ^ (e.q - 1))) ∧
       (∀ U V, IsBarePotentialSystem e U V → SamePotentialOrbit e U₀ V₀ U V) ∧
       (∀ u₁ v₁ u₂ v₂, IsBareEulerLagrange e u₁ v₁ → IsBareEulerLagrange e u₂ v₂ →
         SameNormalizedOrbit e u₁ v₁ u₂ v₂) ∧
       (∀ F G, IsBareExtremal e F G → SameNormalizedOrbit e F₀ G₀ F G) :=
   HlsLean.BareBridge.bare_theorem_3_global_classification e hsup ho
 
-/-- **Theorem 4 (`paper/main.tex` Thm 4: Quantitative Bianchi–Egnell Stability, ALL `0 < α < n`):**
-Global upper bound `𝒟 ≤ 4 d²`, two-sided one-slot stability (`d²` and `L^p × L^q`), radial
-compactness, and separate sharpness of `max 2 p` and `max 2 q`. -/
+/-- Nonnegative real unit pairs satisfy `𝒟 ≤ 4 d²`.
+With one optimizer slot fixed (`f =ᵐ F ∨ g =ᵐ G`), `𝒟 ≥ c d²` and `𝒟 ≥ c' L`.
+Radial decreasing near-extremizers have a subsequence with `d² → 0`.
+The last clauses concern sharpness of the scalar Mazur comparison on triples. -/
 theorem theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) :
     (∀ f g : EuclideanSpace ℝ (Fin n) → ℝ,
       AEMeasurable f volume → AEMeasurable g volume → (∀ᵐ x, 0 ≤ f x) → (∀ᵐ x, 0 ≤ g x) →
@@ -148,7 +172,7 @@ theorem theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) :
     (∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ ∀ f g F G : EuclideanSpace ℝ (Fin n) → ℝ,
       AEMeasurable f volume → AEMeasurable g volume → (∀ᵐ x, 0 ≤ f x) → (∀ᵐ x, 0 ≤ g x) →
       eLpNorm f (ENNReal.ofReal e.p) volume = 1 → eLpNorm g (ENNReal.ofReal e.q) volume = 1 →
-      IsBareExtremal e F G → (f = F ∨ g = G) →
+      IsBareExtremal e F G → (f =ᵐ[volume] F ∨ g =ᵐ[volume] G) →
       c * bareMazurDistSq e f g ≤ bianchiEgnellDeficit e f g ∧
       bianchiEgnellDeficit e f g ≤ 4 * bareMazurDistSq e f g ∧
       c' * bareLpPowerDist e f g ≤ bianchiEgnellDeficit e f g) ∧
@@ -169,7 +193,8 @@ theorem theorem_4_bianchi_egnell_stability {n : ℕ} (e : BareExponents n) :
         C' * (2 * (y ^ (e.q / 2) - z ^ (e.q / 2)) ^ 2) < ((2 * |y - z| ^ e.q) ^ (1 / e.q)) ^ s) :=
   HlsLean.BareBridge.bare_theorem_4_bianchi_egnell_stability e
 
-/-- **Theorem 5 (`paper/main.tex` Thm 5: Conformal Small-Weight Dichotomy, ALL `n ≥ 1`).** -/
+/-- Dimension dichotomy for the reduced conformal quotient in §7 (ALL `n ≥ 1`).
+The limits of `c_best(t)/t` and `c_loc(t)/t` are outside this statement. -/
 theorem theorem_5_small_weight_dichotomy (n : ℕ) (hn : 1 ≤ n) :
     let h : ℝ → ℝ := fun u =>
       (∫ t in (0 : ℝ)..Real.pi, Real.sin t ^ (n - 1))⁻¹ *
@@ -177,13 +202,17 @@ theorem theorem_5_small_weight_dichotomy (n : ℕ) (hn : 1 ≤ n) :
           Real.sin t ^ (n - 1) * (Real.cosh u + Real.sinh u * Real.cos t) ^ (-(n : ℝ) / 2)
     let Q : ℝ → ℝ := fun u => Real.log (Real.cosh u) / (4 * (1 - h u))
     let slope₀ : ℝ := ((n : ℝ) + 1) / (n : ℝ) ^ 2
+    (∀ u, 0 < u → h u < 1) ∧
     Tendsto Q (𝓝[>] 0) (𝓝 slope₀) ∧
     ((3 ≤ n ∧ IsGLB (Q '' Ioi 0) slope₀ ∧ ∀ u, 0 < u → slope₀ < Q u) ∨
      (n ≤ 2 ∧ sInf (Q '' Ioi 0) < slope₀ ∧
        ∃! uStar : ℝ, 0 < uStar ∧ ∀ u : ℝ, 0 < u → u ≠ uStar → Q uStar < Q u)) :=
   HlsLean.BareBridge.bare_theorem_5_small_weight_dichotomy n hn
 
-/-- **Theorem 6 (`paper/main.tex` Thm 6: Strict Log-Convexity & Positive Curvature, ALL `0 < α < n`).** -/
+/-- Strict log-convexity on nonconstant affine segments and positive lower
+quadratic support at interior points (ALL `0 < α < n`). The second derivative bound is conditional.
+The `C¹` result below (`theorem_6b_sharp_constant_smooth_C1`) concerns `C¹` curves with locally
+constant order `0 < α < n, α ≤ 2` and both `P` and `Q` at least one on a neighborhood. -/
 theorem theorem_6_sharp_constant_convexity_hessian {n : ℕ}
     {I : Set ℝ} {E : ℝ → BareExponents n} {v₁ v₂ v₃ v₄ : ℝ} (hi : Convex ℝ I)
     (haff : ∀ t ∈ I, ∀ u ∈ I,
@@ -200,7 +229,8 @@ theorem theorem_6_sharp_constant_convexity_hessian {n : ℕ}
         κ ≤ deriv (deriv (fun u => Real.log (sharpSWConstant (E u)).toReal)) t)) :=
   HlsLean.BareBridge.bare_theorem_6_sharp_constant_convexity_hessian hi haff hv
 
-/-- **Theorem 6b (`C¹` Smooth Dependence of `C_♯` and `log C_♯` along fixed-order `α ≤ 2, P, Q ≥ 1`).** -/
+/-- `C¹` dependence of `C_♯` and `log C_♯` along `C¹` curves with locally constant order
+`0 < α < n, α ≤ 2` and `P, Q ≥ 1` on a neighborhood of `t`. -/
 theorem theorem_6b_sharp_constant_smooth_C1 {n : ℕ} {E : ℝ → BareExponents n} {t : ℝ}
     (ho : IsLowOrder (E t)) (hl : ∀ᶠ u in 𝓝 t, (E u).α = (E t).α)
     (hsup : ∀ᶠ u in 𝓝 t, IsSuperlinear (E u))
@@ -230,7 +260,8 @@ theorem theorem_7_fractional_lane_emden {n : ℕ} {α P Q : ℝ}
       (U =ᵐ[volume] rieszPot (fun x => V x ^ Q) ∧ V =ᵐ[volume] rieszPot (fun x => U x ^ P)) :=
   HlsLean.BareBridge.bare_theorem_7_fractional_lane_emden ha han hp hq crit pu pv hu hv
 
-/-- **Non-Vacuity Witness (Lieb Bubble & Sublinear Admissible Domains, ALL `n ≥ 1, 0 < α < n`).** -/
+/-- Positive finite diagonal test function for every admissible `n, α`,
+plus weighted and unweighted sublinear examples in dimension three. -/
 theorem nonvacuity_witness_lieb_bubble (n : ℕ) (hn : 1 ≤ n) (α : ℝ)
     (hα0 : 0 < α) (hαn : α < n) :
     (∃ e : BareExponents 3, 0 < e.β + e.γ ∧ IsSublinear e ∧ e.α < 2) ∧

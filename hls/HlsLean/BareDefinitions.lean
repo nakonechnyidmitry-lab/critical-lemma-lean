@@ -22,14 +22,17 @@ the critical Hardy–Littlewood–Sobolev (HLS) and doubly-weighted Stein–Weis
 * **Sections 1–2** define `BareExponents`, `swKernel`, `swKernelENNReal`, `swFunctional`,
   `swFunctionalENNReal`, `sharpSWConstant`, `IsBareExtremal`, `IsBareEulerLagrange`,
   `IsBarePotentialSystem`, `IsRadialDecreasing`, `IsStrictlyRadialDecreasing`,
-  `SameSymmetryOrbit`, `SameNormalizedOrbit`, `SamePotentialOrbit`, `bianchiEgnellDeficit`,
-  `bareMazurMap`, `bareMazurDistSq`, `bareLpPowerDist`, and the regime predicates
-  (`IsUnweightedSymmetric`, `IsWeighted`, `IsSublinear`, `IsSuperlinear`, `IsDiagonalLieb`,
-  `IsFractional`, `IsLowOrder`) using **exclusively standard Mathlib4 primitives**
-  (`EuclideanSpace ℝ (Fin n)`, `MeasureTheory.volume`, `∫`, `∫⁻`, `eLpNorm`, `Real.rpow`,
-  `‖·‖`, `sInf`, `⨆`, `MemLp`) — zero internal wrapper records, zero bundled theorems, and
-  zero Bochner junk-value loopholes (the sharp constant and extremizer attainment are defined
-  via extended Lebesgue integrals `∫⁻` in `ℝ≥0∞`).
+  `SameSymmetryOrbit`, `SameNormalizedOrbit`, `SamePotentialOrbit`, `IsCenteredNormalization`,
+  `RadialMorseTest`, `bianchiEgnellDeficit`, `bareMazurMap`, `bareMazurDistSq`,
+  `bareLpPowerDist`, and the regime predicates (`IsUnweightedSymmetric`, `IsWeighted`,
+  `IsSublinear`, `IsSuperlinear`, `IsDiagonalLieb`, `IsFractional`, `IsLowOrder`) using
+  standard Mathlib4 primitives and earlier bare definitions on `EuclideanSpace ℝ (Fin n)`
+  with `MeasureTheory.volume` (extended Lebesgue integrals `∫⁻` in `ℝ≥0∞` are used for
+  `sharpSWConstant` and `IsBareExtremal` to avoid Bochner non-integrability defaults).
+* **Note on imports:** this file also imports project code (`HlsLean.GlobalUniqueness`) in order
+  to provide the Section 4 API translation lemmas between `HlsLean.Bare` and `HlsLean.Global`.
+  The public signatures in `HlsLean.Main` reference only Mathlib4 constants and Sections 1–2
+  definitions from `HlsLean.Bare` (audited in `HlsLean/AxiomAuditAll.lean`).
 * **Section 3** proves explicit **non-vacuity witnesses** from scratch:
   - `bareExponents_nonempty` (unweighted Lieb diagonal `p = q = 2n / (n + α)` for all `1 ≤ n`,
     `0 < α < n`),
@@ -121,7 +124,9 @@ def swKernelENNReal (n : ℕ) (α β γ : ℝ) (x y : EuclideanSpace ℝ (Fin n)
   ‖x‖ₑ ^ (-β) * ‖x - y‖ₑ ^ (-(n : ℝ) + α) * ‖y‖ₑ ^ (-γ)
 
 /-- The concrete bilinear Stein–Weiss integral functional on `ℝⁿ`:
-`ℐ_{α,β,γ}(f, g) = ∫ x, ∫ y, f(x) * g(y) * ‖x‖^(-β) * ‖x - y‖^(-(n - α)) * ‖y‖^(-γ) dy dx`. -/
+`ℐ_{α,β,γ}(f, g) = ∫ x, ∫ y, f(x) * g(y) * ‖x‖^(-β) * ‖x - y‖^(-(n - α)) * ‖y‖^(-γ) dy dx`.
+Intended on admissible `MemLp` inputs; the real Bochner integral alone does not validate
+arbitrary input functions. -/
 def swFunctional (n : ℕ) (α β γ : ℝ) (f g : EuclideanSpace ℝ (Fin n) → ℝ) : ℝ :=
   ∫ x, ∫ y, f x * g y * swKernel n α β γ x y
 
@@ -222,6 +227,33 @@ def SamePotentialOrbit {n : ℕ} (e : BareExponents n)
     0 < lam ∧ (0 < e.β + e.γ → x₀ = 0) ∧
     (∀ᵐ x, U₂ x = lam ^ e.a * U₁ (lam • (x - x₀))) ∧
     (∀ᵐ x, V₂ x = lam ^ e.b * V₁ (lam • (x - x₀)))
+
+/-- Centered radial normalization linking a coefficient-one potential pair `(U, V)` to its
+unit-norm density pair `(F, G)`: `(U, V)` is radial about `0`, and `F = m^(-1/p) U^P`,
+`G = m^(-1/q) V^Q` a.e. where `m = ∫ U^(P+1)`. -/
+def IsCenteredNormalization {n : ℕ} (e : BareExponents n)
+    (U V F G : EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
+  let m := ∫ x, U x ^ (e.P + 1)
+  (∀ x y, ‖x‖ = ‖y‖ → U x = U y ∧ V x = V y) ∧
+  ∀ᵐ x, F x = m ^ (-(1 / e.p)) * U x ^ e.P ∧ G x = m ^ (-(1 / e.q)) * V x ^ e.Q
+
+/-- Centered radial second-variation (Morse-index-1) test for a potential pair `(U, V)`:
+there exists a center `x₀` (forced to `0` when `β + γ > 0`) about which `U` is antipodally
+symmetric and every bounded measurable centered radial test `h ‖· - x₀‖` satisfies
+`P * Q * ∫ (S^*(U^P h) / V)^2 V^{Q+1} ≤ ∫ h^2 U^{P+1}`. -/
+def RadialMorseTest {n : ℕ} (e : BareExponents n)
+    (U V : EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
+  ∃ x₀ : EuclideanSpace ℝ (Fin n), (0 < e.β + e.γ → x₀ = 0) ∧
+    (∀ᵐ y, U (y + x₀) = U (-y + x₀)) ∧
+    ∀ h : ℝ → ℝ, Measurable h → (∃ B : ℝ, ∀ r, |h r| ≤ B) →
+      (∫ y, h ‖y - x₀‖ * U y ^ (e.P + 1)) = 0 →
+      e.P * e.Q * (∫ z, ((∫ y, swKernel n e.α e.γ e.β z y *
+        (U y ^ e.P * h ‖y - x₀‖)) / V z) ^ 2 * V z ^ (e.Q + 1)) ≤
+      ∫ y, h ‖y - x₀‖ ^ 2 * U y ^ (e.P + 1)
+
+-- Use the real functional on admissible MemLp inputs. The deficit and distances
+-- below are intended for nonnegative measurable unit pairs up to a.e. equality;
+-- the real Bochner integrals alone do not validate arbitrary input functions.
 
 /-- The exact Bianchi–Egnell stability deficit `𝒟(f, g) = 1 - |ℐ_{α,β,γ}(f, g)| / C_♯`. -/
 def bianchiEgnellDeficit {n : ℕ} (e : BareExponents n)
