@@ -1221,6 +1221,197 @@ open private Data Data.mk Data.e Data.K Data.big Data.self Data.transpose Data.u
   arc_limit swap_orbit swap_system scaled Limit.dual
   from HlsLean.Foundations.Theorem3iiStripCompletion
 
+section Physical
+open Real (exp exp_pos)
+open private exp_int from HlsLean.Foundations.Theorem3iiStripCompletion
+
+private def ExpBound (u : C₀(ℝ, ℝ)) : Prop :=
+  ∃ C > 0, ∃ k > 0, ∀ t, ‖u t‖ ≤ C * exp (-k * |t|)
+
+/- Absorb the possible linear factor at resonance in half the decay rate. -/
+private lemma expBound_of_tail {u : C₀(ℝ, ℝ)} {a b q C : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hq : 0 < q) (hC : 0 < C) (hu : ∀ t, 0 < u t)
+    (bound : ∀ t, u t ≤ C * (if 0 ≤ t then TailsAndChart.tail b (q*a) t
+                             else TailsAndChart.tail a (q*b) (-t))) : ExpBound u := by
+  let k := min (min b (q*a)) (min a (q*b)) / 2
+  have hk : 0 < k := half_pos (lt_min (lt_min hb (mul_pos hq ha)) (lt_min ha (mul_pos hq hb)))
+  have aux {d s x : ℝ} (h : 2*k ≤ min d s) (hx : 0 ≤ x) :
+      TailsAndChart.tail d s x ≤ (1 + 1/k) * exp (-k*x) := by
+    have base := (TailsAndChart.tail_sandwich (le_max_left 1 (d-s)) (le_max_right _ _) hx).2
+    have lin : 1 + x ≤ (1 + 1/k) * exp (k*x) := by
+      rw [add_mul,one_mul,one_div,inv_mul_eq_div]
+      exact add_le_add (Real.one_le_exp_iff.mpr (mul_nonneg hk.le hx))
+        ((le_div_iff₀ hk).mpr (by linarith [Real.add_one_le_exp (k*x)]))
+    refine base.trans ((mul_le_mul_of_nonneg_right lin (exp_pos _).le).trans ?_)
+    rw [mul_assoc, ← Real.exp_add]
+    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by
+      nlinarith only [mul_le_mul_of_nonneg_right h hx])) (by positivity)
+  refine ⟨C * (1 + 1/k), by positivity, k, hk, fun t => ?_⟩
+  rw [Real.norm_of_nonneg (hu t).le, mul_assoc]
+  refine (bound t).trans (mul_le_mul_of_nonneg_left ?_ hC.le)
+  have eq : 2*k = min (min b (q*a)) (min a (q*b)) := by unfold k; ring
+  split
+  · rename_i ht
+    rw [abs_of_nonneg ht]
+    exact aux (eq.trans_le (min_le_left _ _)) ht
+  · rename_i ht
+    rw [abs_of_neg (lt_of_not_ge ht)]
+    exact aux (eq.trans_le (min_le_right _ _)) (neg_nonneg.mpr (le_of_not_ge ht))
+
+/- The singleton case of the spherical tail estimates underlying Proposition 2.
+Only the limiting solution needs a bound, in both orientations. -/
+private lemma limit_tails {e : BareExponents n} {z : Pair} (h : IsUnweightedSymmetric e)
+    (a : e.α < 2) (t : normalized e z) : ExpBound z.1 ∧ ExpBound z.2 := by
+  have tails := TailsAndChart.spherical_tails (p := fun _ : Unit => cylOfExponents e.toGlobal)
+    (l := fun _ => (n:ℝ) - e.α) (Z := fun _ => z)
+    (SecantSpectrum.standardPole_unit e.hn) (fun _ => e.A_pos) (fun _ => e.B_pos)
+    (fun _ => ⟨e.P_pos,e.Q_pos,e.PQ_gt_one⟩) continuous_const continuous_const
+    continuous_const continuous_const (fun _ => e.lam_pos) (fun _ => sub_lt_self _ e.hα_pos)
+    continuous_const (fun _ _ _ => rfl) continuous_const (fun _ => (normalized_iff h a).mp t)
+  obtain ⟨_,_,C,hC,ht⟩ := tails.2
+  exact ⟨expBound_of_tail e.A_pos e.B_pos e.Q_pos hC t.1 (fun s => (ht () s).1.2),
+    expBound_of_tail e.B_pos e.A_pos e.P_pos hC t.2.1 (fun s => (ht () s).2.2)⟩
+
+/- A moving physical exponent tilts the limiting profile by exp ((aᵢ-a)t).
+The exponents of the norms stay above one, so the tilted error to that power
+has a single integrable exponential majorant for all sufficiently large i. -/
+private lemma tilt_error {s d : ℕ → ℝ} {p : ℝ} {u : C₀(ℝ, ℝ)}
+    (hs : ∀ i, 1 ≤ s i) (hp : 0 < p) (ls : Tendsto s atTop (𝓝 p))
+    (ld : Tendsto d atTop (𝓝 0)) (hu : ExpBound u) :
+    Tendsto (fun i => eLpNorm (fun t => (exp (d i * t) - 1) * u t)
+      (ENNReal.ofReal (s i)) volume) atTop (𝓝 0) := by
+  obtain ⟨C,hC,k,hk,b⟩ := hu
+  let D := fun i t => (exp (d i * t) - 1) * u t
+  let H := fun i t => ‖D i t‖ ^ s i
+  have hm (i) : Continuous (D i) := by unfold D; fun_prop
+  have hH (i) : AEStronglyMeasurable (H i) volume :=
+    ((hm i).norm.measurable.pow_const _).aestronglyMeasurable
+  have pos (i) : 0 < s i := zero_lt_one.trans_le (hs i)
+  let M := (2*C) ^ p + 1
+  have lk := half_pos hk
+  let B := fun t => M * exp (-(k/2)*|t|)
+  have ib : Integrable B := exp_int lk M
+  have lm := (tendsto_const_nhds (x := 2*C)).rpow ls (Or.inl (by positivity))
+  have dom : ∀ᶠ i in atTop, ∀ᵐ t, ‖H i t‖ ≤ B t := by
+    filter_upwards [ld.eventually (Ioo_mem_nhds (neg_lt_zero.mpr lk) lk),
+      lm.eventually (gt_mem_nhds (lt_add_one _))] with i hi mi
+    have di : |d i| ≤ k/2 := abs_le.mpr ⟨hi.1.le, hi.2.le⟩
+    filter_upwards with t
+    have r : ‖D i t‖ ≤ 2*C * exp (-(k/2)*|t|) := by
+      have h1 : exp (d i*t) ≤ exp (k/2*|t|) := Real.exp_le_exp.mpr
+        ((le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_right di (abs_nonneg _)))
+      have h2 := Real.one_le_exp_iff.mpr (mul_nonneg lk.le (abs_nonneg t))
+      have h3 : ‖exp (d i*t) - 1‖ ≤ 2 * exp (k/2*|t|) := by
+        refine (norm_sub_le _ _).trans ?_
+        rw [Real.norm_of_nonneg (exp_pos _).le, norm_one, two_mul]
+        exact add_le_add h1 h2
+      unfold D
+      rw [norm_mul]
+      refine (mul_le_mul h3 (b t) (norm_nonneg _) (by positivity)).trans_eq ?_
+      rw [mul_mul_mul_comm, ← Real.exp_add, show k/2*|t| + -k*|t| = -(k/2)*|t| by ring]
+    unfold H B
+    rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
+    refine (Real.rpow_le_rpow (norm_nonneg _) r (pos i).le).trans ?_
+    rw [Real.mul_rpow (by positivity) (exp_pos _).le]
+    have he := Real.rpow_le_rpow_of_exponent_ge (exp_pos _)
+      (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr lk.le)
+        (abs_nonneg t))) (hs i)
+    rw [Real.rpow_one] at he
+    exact mul_le_mul mi.le he (by positivity) (by unfold M; positivity)
+  have lim (t : ℝ) : Tendsto (fun i => H i t) atTop (𝓝 0) := by
+    have l : Tendsto (fun i => D i t) atTop (𝓝 0) := by
+      simpa only [zero_mul, Real.exp_zero, sub_self] using
+        (((ld.mul_const t).rexp.sub_const 1).mul_const (u t))
+    simpa only [norm_zero, Real.zero_rpow hp.ne'] using l.norm.rpow ls (Or.inr hp)
+  have l := tendsto_integral_filter_of_dominated_convergence (f := fun _ => 0) B
+    (.of_forall hH) dom ib (ae_of_all _ lim)
+  rw [integral_zero] at l
+  have result := (ENNReal.continuous_ofReal.tendsto _).comp
+    (l.rpow (ls.inv₀ hp.ne') (Or.inr (inv_pos.mpr hp)))
+  rw [Real.zero_rpow (inv_pos.mpr hp).ne', ENNReal.ofReal_zero] at result
+  refine result.congr' ?_
+  filter_upwards [dom] with i bound
+  have int := ib.mono' (hH i) bound
+  have pn := (ENNReal.ofReal_pos.mpr (pos i)).ne'
+  have mem := (integrable_norm_rpow_iff (hm i).aestronglyMeasurable pn ENNReal.ofReal_ne_top).mp
+    (by rw [ENNReal.toReal_ofReal (pos i).le]; exact int)
+  rw [mem.eLpNorm_eq_integral_rpow_norm pn ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal (pos i).le]
+  rfl
+
+/- Polar integration with the Jacobian cancelled before taking the root.
+The identity also holds when either extended norm is infinite. -/
+private lemma polar_norm (hn : 1 ≤ n) {s a : ℝ} (hs : 0 < s) (ha : a*s = n)
+    {f : ℝ → ℝ} (hf : Continuous f) :
+    eLpNorm (fun y : Space n => exp (-(a * Real.log ‖y‖)) * f (Real.log ‖y‖))
+      (ENNReal.ofReal s) volume =
+    ENNReal.ofReal ((area n) ^ (1/s)) * eLpNorm f (ENNReal.ofReal s) volume := by
+  have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let g := fun r => ‖exp (-(a * Real.log r)) * f (Real.log r)‖ₑ ^ s
+  have mg : Measurable g :=
+    ((Real.measurable_log.const_mul a).neg.exp.mul
+      (hf.measurable.comp Real.measurable_log)).enorm.pow_const _
+  have cancel (t : ℝ) : ENNReal.ofReal (exp ((n : ℝ)*t)) * g (exp t) = ‖f t‖ₑ ^ s := by
+    unfold g
+    rw [Real.log_exp, Real.enorm_eq_ofReal_abs, abs_mul, Real.abs_exp,
+      ENNReal.ofReal_rpow_of_nonneg (mul_nonneg (exp_pos _).le (abs_nonneg _)) hs.le,
+      ← ENNReal.ofReal_mul (exp_pos _).le, Real.mul_rpow (exp_pos _).le (abs_nonneg _),
+      ← Real.exp_mul, ← mul_assoc, ← Real.exp_add,
+      show (n:ℝ)*t + -(a*t)*s = 0 by linear_combination -t * ha, Real.exp_zero, one_mul,
+      Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hs.le]
+  have h0 := (ENNReal.ofReal_pos.mpr hs).ne'
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h0 ENNReal.ofReal_ne_top,
+      eLpNorm_eq_lintegral_rpow_enorm_toReal h0 ENNReal.ofReal_ne_top,
+      ENNReal.toReal_ofReal hs.le, ← ENNReal.ofReal_rpow_of_nonneg (area_pos hn).le (by positivity),
+      area, ofReal_measureReal]
+  change (∫⁻ y : Space n, g ‖y‖) ^ (1/s) = _
+  rw [lintegral_radial_log mg, ENNReal.mul_rpow_of_nonneg _ _ (by positivity)]
+  simp_rw [cancel]
+
+private def physical (n : ℕ) (a : ℕ → ℝ) (w : ℕ → C₀(ℝ,ℝ)) (b : ℝ) (u : C₀(ℝ,ℝ)) :=
+  Tendsto (fun i => eLpNorm
+    (radial (n := n) (n / (a i + 1)) (w i) - radial (n / (b + 1)) u)
+    (ENNReal.ofReal (a i + 1)) volume) atTop (𝓝 0)
+
+private lemma physical_limit (hn : 1 ≤ n) {a : ℕ → ℝ} {w : ℕ → C₀(ℝ,ℝ)} {b : ℝ} {u : C₀(ℝ,ℝ)}
+    (pa : ∀ i, 0 < a i) (pb : 0 < b) (ha : Tendsto a atTop (𝓝 b))
+    (h : PureBare.EnergyLimit a w b u) (hu : ExpBound u) : physical n a w b u := by
+  let s := fun i => a i + 1
+  have hs (i) : 1 ≤ s i := le_add_of_nonneg_left (pa i).le
+  have ps (i) := zero_lt_one.trans_le (hs i)
+  have p := add_pos pb one_pos
+  have ls : Tendsto s atTop (𝓝 (b+1)) := ha.add_const 1
+  let d := fun i => n / s i - n / (b+1)
+  have ld : Tendsto d atTop (𝓝 0) := by
+    have l : Tendsto (fun i => (n:ℝ) / s i) atTop (𝓝 (n / (b+1))) := tendsto_const_nhds.div ls p.ne'
+    simpa only [sub_self] using l.sub_const (n / (b+1))
+  let F := fun i t => w i t - u t
+  let G := fun i t => (exp (d i * t) - 1) * u t
+  have cf (i) : Continuous (F i) := (w i).continuous.sub u.continuous
+  have cg (i) : Continuous (G i) := by unfold G; fun_prop
+  have lim : Tendsto (fun i => eLpNorm (F i - G i) (ENNReal.ofReal (s i)) volume) atTop (𝓝 0) := by
+    have sum := h.2.2.2.add (tilt_error hs p ls ld hu)
+    rw [add_zero] at sum
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds sum (fun i => bot_le)
+      (fun i => eLpNorm_sub_le (cf i).aestronglyMeasurable (cg i).aestronglyMeasurable
+        (ENNReal.one_le_ofReal.mpr (hs i)))
+  have coeff := (ENNReal.continuous_ofReal.tendsto _).comp
+    ((tendsto_const_nhds (x := area n)).rpow
+      ((tendsto_const_nhds (x := (1:ℝ))).div ls p.ne') (Or.inl (area_pos hn).ne'))
+  have result := ENNReal.Tendsto.mul coeff (Or.inr ENNReal.zero_ne_top) lim (Or.inr ENNReal.ofReal_ne_top)
+  rw [mul_zero] at result
+  refine result.congr fun i => ?_
+  have eq : radial (n := n) (n / s i) (w i) - radial (n / (b+1)) u =
+      fun y => exp (-(n / s i * Real.log ‖y‖)) * (F i - G i) (Real.log ‖y‖) := by
+    funext y
+    simp only [Pi.sub_apply, radial, F, G, d]
+    generalize Real.log ‖y‖ = t
+    rw [show -((n:ℝ)/(b+1)*t) = -(n/s i*t) + (n/s i - n/(b+1))*t by ring, Real.exp_add]
+    ring
+  exact (polar_norm hn (ps i) (div_mul_cancel₀ (n:ℝ) (ps i).ne')
+    ((cf i).sub (cg i))).symm.trans (congrArg (fun f => eLpNorm f (ENNReal.ofReal (s i)) volume) eq.symm)
+
+end Physical
+
 private def strong (a : ℕ → ℝ) (w : ℕ → C₀(ℝ,ℝ)) (b : ℝ) (u : C₀(ℝ,ℝ)) :=
   PureBare.EnergyLimit a w b u ∧
   Tendsto (fun i => eLpNorm (fun t => w i t ^ (a i+1) / (∫ s, w i s ^ (a i+1)) -
@@ -1233,18 +1424,25 @@ private theorem both_strong {E : ℕ → BareExponents n} {e : BareExponents n} 
     (p : Tendsto (fun i => (E i).P) atTop (𝓝 e.P))
     (q : Tendsto (fun i => (E i).Q) atTop (𝓝 e.Q))
     (l : Tendsto x atTop (𝓝 z)) (m : Tendsto (fun i => mass (E i) (x i)) atTop (𝓝 (mass e z))) :
-    strong (fun i => (E i).P) (fun i => (x i).1) e.P z.1 ∧
-    strong (fun i => (E i).Q) (fun i => (x i).2) e.Q z.2 := by
+    (strong (fun i => (E i).P) (fun i => (x i).1) e.P z.1 ∧
+     strong (fun i => (E i).Q) (fun i => (x i).2) e.Q z.2) ∧
+    (physical n (fun i => (E i).P) (fun i => (x i).1) e.P z.1 ∧
+     physical n (fun i => (E i).Q) (fun i => (x i).2) e.Q z.2) := by
   obtain ⟨r,u,_,_,_,_,_,eq⟩ := fiber_regular_and_energy e.toGlobal ((normalized_iff h a).mp t)
   have g i := fiber_regular_and_energy (E i).toGlobal ((normalized_iff (hw i) (ha i)).mp (s i))
   have m' : Tendsto (fun i => ∫ t, (x i).1 t ^ ((E i).P + 1)) atTop (𝓝 (∫ t, z.1 t ^ (e.P+1))) := by
     simpa only [mass,mul_div_cancel_left₀ _ (area_pos e.hn).ne'] using m.div_const (area n)
-  refine ⟨varying (fun i => (E i).P_pos) e.P_pos p l.fst_nhds (fun i => (s i).1)
-    r (fun i => (g i).1.energy) m', varying (fun i => (E i).Q_pos) e.Q_pos q l.snd_nhds
-      (fun i => (s i).2.1) u (fun i => (g i).2.1.energy) ?_⟩
-  change (∫ t, z.1 t ^ (e.P+1)) = ∫ t, z.2 t ^ (e.Q+1) at eq
-  rw [← eq]
-  exact m'.congr fun i => (g i).2.2.2.2.2.2.2
+  have first := varying (fun i => (E i).P_pos) e.P_pos p l.fst_nhds (fun i => (s i).1)
+    r (fun i => (g i).1.energy) m'
+  have second := varying (fun i => (E i).Q_pos) e.Q_pos q l.snd_nhds
+    (fun i => (s i).2.1) u (fun i => (g i).2.1.energy) (by
+      change (∫ t, z.1 t ^ (e.P+1)) = ∫ t, z.2 t ^ (e.Q+1) at eq
+      rw [← eq]
+      exact m'.congr fun i => (g i).2.2.2.2.2.2.2)
+  obtain ⟨leftTail,rightTail⟩ := limit_tails h a t
+  exact ⟨⟨first,second⟩,
+    physical_limit e.hn (fun i => (E i).P_pos) e.P_pos p first.1 leftTail,
+    physical_limit e.hn (fun i => (E i).Q_pos) e.Q_pos q second.1 rightTail⟩
 
 variable {α : ℝ} {K : Set (ℝ × ℝ)} {M : ℕ}
 
@@ -1262,6 +1460,8 @@ private def StrongOutcome (α : ℝ) (K : Set (ℝ × ℝ)) (M : ℕ) (E : ℕ �
       Tendsto x atTop (𝓝 z) ∧
       (strong (fun i => (E (φ i)).P) (fun i => (x i).1) e.P z.1 ∧
        strong (fun i => (E (φ i)).Q) (fun i => (x i).2) e.Q z.2) ∧
+      (physical n (fun i => (E (φ i)).P) (fun i => (x i).1) e.P z.1 ∧
+       physical n (fun i => (E (φ i)).Q) (fun i => (x i).2) e.Q z.2) ∧
       IsBarePotentialSystem e (radial e.a z.1) (radial e.b z.2) ∧
       indexAtMost e (radial e.a z.1) (radial e.b z.2) M ∧
       Tendsto (fun i => energy (E (φ i)) (U (φ i))) atTop (𝓝 (energy e (radial e.a z.1))) ∧
@@ -1302,13 +1502,12 @@ private theorem compact_right (hp : 0 < α) (ho : α < min 2 (n:ℝ))
       (energy_eq_mass (Data.uw (D (φ i))) (Data.low (D (φ i))) (r (φ i))).1.symm
   refine ⟨ι ∘ φ,(Data.e d),x ∘ φ,z,T,A,v.comp sm,h,(Data.uw d),
     hc.isClosed.mem_of_tendsto p (Eventually.of_forall fun i => k (ι (φ i))),
-    min_le_of_right_le (Data.small d),p,?_,?_,?_,Limit.fields L,?_,
+    min_le_of_right_le (Data.small d),p,?_,?_,?_,Limit.fields L,extra.1,extra.2,
     normalized_solves (Data.uw d) (Data.low d) (Limit.sol L),rIndex,en,?_,?_,
     Limit.compact L,Limit.ops L,scaled p (Limit.ops L)⟩
   · exact fun i => (r (φ i)).2
   · exact fun i y => ⟨(Limit.mem L i).1 y,(Limit.mem L i).2.1 y⟩
   · exact fun y => ⟨(Limit.sol L).1 y,(Limit.sol L).2.1 y⟩
-  · exact extra
   · intro i
     have hi := Limit.reps L i
     simp only [Data.K,Data.e,Function.comp_apply,D] at hi
@@ -1345,7 +1544,8 @@ private theorem compact_left (hp : 0 < α) (ho : α < min 2 (n:ℝ))
     v.comp sm,h,⟨(Data.uw d).2,(Data.uw d).1⟩,hc.isClosed.mem_of_tendsto p (Eventually.of_forall fun _ => k _),
     min_le_of_left_le (Data.small d),p,fun i => swap_orbit (r (φ i)).2,
     fun i y => ⟨((Limit.mem L) i).2.1 y,((Limit.mem L) i).1 y⟩,fun y => ⟨(Limit.sol L).2.1 y,(Limit.sol L).1 y⟩,
-    (Limit.fields L).snd_nhds.prodMk_nhds (Limit.fields L).fst_nhds,extra.symm,swap_system (normalized_solves (Data.uw d) (Data.low d) (Limit.sol L)),?_,?_,
+    (Limit.fields L).snd_nhds.prodMk_nhds (Limit.fields L).fst_nhds,
+    extra.1.symm,extra.2.symm,swap_system (normalized_solves (Data.uw d) (Data.low d) (Limit.sol L)),?_,?_,
     fun i => (Data.transpose (D (φ i))) ((Limit.mem L) i) ((Limit.reps L) i),(Data.transpose d) (Limit.sol L) (Limit.rep L),
     Scout3HS.isCompactOperator_adjoint A (Limit.compact L),(Limit.dual L),scaled p (Limit.dual L)⟩
   · have j' : ¬ (Data.e d).swap.Q ≤ 1 := (Data.big d).not_ge
@@ -1388,6 +1588,8 @@ private theorem full_compactness (hp : 0 < α) (ho : α < min 2 (n:ℝ))
       Tendsto x atTop (𝓝 z) ∧
       (strong (fun i => (E (φ i)).P) (fun i => (x i).1) e.P z.1 ∧
        strong (fun i => (E (φ i)).Q) (fun i => (x i).2) e.Q z.2) ∧
+      (physical n (fun i => (E (φ i)).P) (fun i => (x i).1) e.P z.1 ∧
+       physical n (fun i => (E (φ i)).Q) (fun i => (x i).2) e.Q z.2) ∧
       IsBarePotentialSystem e (radial e.a z.1) (radial e.b z.2) ∧
       indexAtMost e (radial e.a z.1) (radial e.b z.2) M ∧
       Tendsto (fun i => energy (E (φ i)) (U (φ i))) atTop (𝓝 (energy e (radial e.a z.1))) ∧
@@ -1397,7 +1599,7 @@ private theorem full_compactness (hp : 0 < α) (ho : α < min 2 (n:ℝ))
       hasKernel A (Function.swap (kernel e z)) ∧ IsCompactOperator A ∧
       Tendsto T atTop (𝓝 A) ∧
       Tendsto (fun i => √((E (φ i)).P * (E (φ i)).Q) • T i) atTop (𝓝 (√(e.P*e.Q) • A)) := by
-  obtain ⟨φ,e,x,z,T,A,v,r,t,m,j,l,o,f,g,p,eL,q,w,c,d⟩ := compact hp ho hc a u k s b
+  obtain ⟨φ,e,x,z,T,A,v,r,t,m,j,l,o,f,g,p,eL,phys,q,w,c,d⟩ := compact hp ho hc a u k s b
   choose ρ y pos _ left_eq right_eq using o
   have i : Tendsto (fun i => (E (φ i)).p) atTop (𝓝 e.p) := by
     simpa only [BareExponents.P,one_div,inv_inv,sub_add_cancel] using
@@ -1406,7 +1608,7 @@ private theorem full_compactness (hp : 0 < α) (ho : α < min 2 (n:ℝ))
     simpa only [BareExponents.Q,one_div,inv_inv,sub_add_cancel] using
       (l.snd_nhds.inv₀ e.Q_pos.ne').add_const 1
   refine ⟨φ,e,x,z,T,A,ρ,y,v,r,t,m,j,l,i.prodMk_nhds i',
-    fun n => ⟨pos n,left_eq n,right_eq n⟩,f,g,p,eL,q,w,c,?_,d⟩
+    fun n => ⟨pos n,left_eq n,right_eq n⟩,f,g,p,eL,phys,q,w,c,?_,d⟩
   have both {e : BareExponents n} {F G : Space n → ℝ}
       (eα : e.α = α) (uw : IsUnweightedSymmetric e) (sys : IsBarePotentialSystem e F G) :
       energy e F = ∫ w, G w ^ (e.Q+1) := by
@@ -1423,7 +1625,8 @@ section Strip
 open PureBare
 
 /-- One subsequence and a common normalization for both potentials, integral operators,
-variable-exponent norms and probability densities on the log line. -/
+variable-exponent norms on physical space and on the log line, and probability
+densities on the log line. -/
 theorem pure_theorem_3ii_strong_varying_Lp (n : ℕ) :
     let energyLimit (a : ℕ → ℝ) (w : ℕ → C₀(ℝ,ℝ)) (b : ℝ) (u : C₀(ℝ,ℝ)) :=
       EnergyLimit a w b u ∧
@@ -1482,6 +1685,12 @@ theorem pure_theorem_3ii_strong_varying_Lp (n : ℕ) :
           Tendsto x atTop (𝓝 z) ∧
           (energyLimit (fun i => (E (φ i)).P) (fun i => (x i).1) e.P z.1 ∧
            energyLimit (fun i => (E (φ i)).Q) (fun i => (x i).2) e.Q z.2) ∧
+          (Tendsto (fun i => eLpNorm
+              (radial (E (φ i)).a (x i).1 - radial e.a z.1)
+              (ENNReal.ofReal ((E (φ i)).P + 1)) volume) atTop (𝓝 0) ∧
+           Tendsto (fun i => eLpNorm
+              (radial (E (φ i)).b (x i).2 - radial e.b z.2)
+              (ENNReal.ofReal ((E (φ i)).Q + 1)) volume) atTop (𝓝 0)) ∧
           IsBarePotentialSystem e (radial e.a z.1) (radial e.b z.2) ∧
           indexAtMost e (radial e.a z.1) (radial e.b z.2) M ∧
           Tendsto (fun i => energy (E (φ i)) (U (φ i))) atTop (𝓝 (energy e (radial e.a z.1))) ∧

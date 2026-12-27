@@ -1203,8 +1203,7 @@ private theorem harmonics (v : E) :
       ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (‖v‖^2/5))
     refine h.fderiv.trans ?_
     ext y
-    simp only [A,sub_apply,smul_apply,
-      ContinuousLinearMap.smulRight_apply,two_smul,smul_eq_mul,Nat.reduceSub,pow_one]
+    simp only [A,sub_apply,smul_apply,two_smul,smul_eq_mul,Nat.reduceSub,pow_one]
     change (L x + L x)*L y - ‖v‖^2/5 * (J x y + J x y) =
       L x * L y + L x * L y - ‖v‖^2/5 * (J x y + J x y)
     ring
